@@ -1,0 +1,1215 @@
+/* ==========================================================================
+   Virtual 3D Red Panda Companion Styles
+   Medindia Medical Word Quest - Interactive 3D Red Panda Pet System
+   ========================================================================== */
+
+:root {
+    --rp-primary: #ea580c;        /* Vibrant reddish-orange */
+    --rp-primary-dark: #c2410c;   /* Rich rust */
+    --rp-cream: #ffedd5;          /* Warm cream muzzle/chest */
+    --rp-chocolate: #451a03;      /* Dark chocolate paws */
+    --rp-bubble-bg: rgba(255, 255, 255, 0.96);
+    --rp-bubble-border: rgba(234, 88, 12, 0.28);
+    --rp-bubble-shadow: 0 14px 36px rgba(15, 23, 42, 0.16), 0 3px 10px rgba(234, 88, 12, 0.15);
+}
+
+/* Floating Companion Container (Mounted on left side) */
+#doc-companion-widget {
+    position: fixed;
+    left: 22px;
+    right: auto;
+    bottom: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    pointer-events: none; /* Children opt-in to pointer events */
+    font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0;
+    padding: 0;
+}
+
+#doc-companion-widget * {
+    box-sizing: border-box;
+}
+
+/* Call-Companion Floating Button (Mobile only, hidden on desktop) */
+#doc-btn-call-companion {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Dialogue / Speech Bubble (Dismissible independently of Red Panda Pet)
+   -------------------------------------------------------------------------- */
+.doc-speech-bubble {
+    pointer-events: auto;
+    position: relative;
+    max-width: 310px;
+    margin-bottom: 10px;
+    margin-left: 12px;
+    margin-right: 0;
+    padding: 13px 16px;
+    background: var(--rp-bubble-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid var(--rp-bubble-border);
+    border-radius: 20px 20px 20px 4px;
+    box-shadow: var(--rp-bubble-shadow);
+    transform-origin: bottom left;
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0;
+    transform: scale(0.9) translateY(8px);
+}
+
+.doc-speech-bubble.active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.doc-speech-bubble.hidden {
+    display: none !important;
+}
+
+/* Bubble Tail */
+.doc-speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 36px;
+    right: auto;
+    width: 14px;
+    height: 14px;
+    background: var(--rp-bubble-bg);
+    border-right: 1.5px solid var(--rp-bubble-border);
+    border-bottom: 1.5px solid var(--rp-bubble-border);
+    transform: rotate(45deg);
+}
+
+/* Bubble Header */
+.doc-bubble-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(234, 88, 12, 0.15);
+}
+
+.doc-name-tag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--rp-primary-dark);
+}
+
+.doc-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 7px;
+    background: linear-gradient(135deg, #ea580c, #f97316);
+    color: #ffffff;
+    border-radius: 9999px;
+    font-size: 0.62rem;
+    font-weight: 800;
+}
+
+/* Waveform Audio Indicator */
+.doc-wave-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5px;
+    height: 12px;
+    margin-left: 2px;
+}
+
+.doc-wave-bar {
+    width: 2.5px;
+    height: 3.5px;
+    background: var(--rp-primary);
+    border-radius: 2px;
+    transition: height 0.15s ease;
+}
+
+.doc-wave-indicator.speaking .doc-wave-bar:nth-child(1) {
+    animation: waveBounce 0.55s infinite ease-in-out alternate;
+}
+.doc-wave-indicator.speaking .doc-wave-bar:nth-child(2) {
+    animation: waveBounce 0.68s infinite ease-in-out alternate 0.12s;
+}
+.doc-wave-indicator.speaking .doc-wave-bar:nth-child(3) {
+    animation: waveBounce 0.48s infinite ease-in-out alternate 0.24s;
+}
+
+@keyframes waveBounce {
+    0% { height: 3px; }
+    100% { height: 12px; background: #ea580c; }
+}
+
+.doc-bubble-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.doc-bubble-btn {
+    background: transparent;
+    border: none;
+    padding: 3px;
+    cursor: pointer;
+    color: #64748b;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.doc-bubble-btn:hover {
+    color: var(--rp-primary);
+    background: rgba(234, 88, 12, 0.12);
+}
+
+.doc-speech-text {
+    font-size: 0.85rem;
+    line-height: 1.42;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3D Red Panda Stage (Transparent, Seamless, Permanently Visible)
+   -------------------------------------------------------------------------- */
+.doc-stage-card {
+    pointer-events: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+/* Soft Contact Ground Shadow */
+.doc-pedestal {
+    position: absolute;
+    bottom: 2px;
+    width: 104px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(69, 26, 3, 0.28) 0%, rgba(69, 26, 3, 0.10) 55%, transparent 75%);
+    pointer-events: none;
+    transform: rotateX(60deg);
+    animation: softShadowPulse 3.6s infinite alternate ease-in-out;
+    transition: transform 0.25s ease, opacity 0.25s ease, width 0.25s ease;
+}
+
+@keyframes softShadowPulse {
+    0% { transform: rotateX(60deg) scale(0.95); opacity: 0.70; }
+    100% { transform: rotateX(60deg) scale(1.08); opacity: 0.95; }
+}
+
+/* 3D Avatar Viewport */
+.doc-avatar-viewport {
+    position: relative;
+    width: 135px;
+    height: 165px;
+    perspective: 800px;
+    transform-style: preserve-3d;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    background: transparent !important;
+    overflow: visible;
+}
+
+/* Character Rig with Natural 3D Hover & Animation State Bindings */
+.doc-character-rig {
+    position: relative;
+    width: 130px;
+    height: 160px;
+    transform-style: preserve-3d;
+    transition: transform 0.15s ease-out;
+    animation: rpFloatIdle 3.8s infinite ease-in-out;
+    background: transparent !important;
+    transform-origin: bottom center;
+}
+
+/* Default Idle Breathing Float */
+@keyframes rpFloatIdle {
+    0% { transform: translateY(0px) rotateZ(0deg) scale(1, 1); }
+    50% { transform: translateY(-6px) rotateZ(0.8deg) scale(1.01, 1.02); }
+    100% { transform: translateY(0px) rotateZ(0deg) scale(1, 1); }
+}
+
+/* Canvas Wrapper with Zero Halo */
+.doc-character-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: transparent !important;
+    filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.22));
+}
+
+.doc-character-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    pointer-events: none;
+    background: transparent !important;
+    transition: filter 0.3s ease;
+}
+
+/* Expression & Special Effect Layers */
+.doc-overlay-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: transparent !important;
+}
+
+/* --------------------------------------------------------------------------
+   Natural Blinking Overlays for Red Panda's Eyes
+   -------------------------------------------------------------------------- */
+.rp-blink-overlay {
+    position: absolute;
+    top: 45px;
+    left: 45px;
+    width: 48px;
+    height: 18px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.rp-blink-lid {
+    width: 16px;
+    height: 100%;
+    background: #ffedd5;
+    border-radius: 50% 50% 30% 30%;
+    border-bottom: 2px solid #ea580c;
+}
+
+.doc-character-rig.blinking .rp-blink-overlay,
+.doc-character-rig.blink .rp-blink-overlay {
+    opacity: 0.95;
+    animation: rpBlinkSnap 0.18s ease-in-out;
+}
+
+@keyframes rpBlinkSnap {
+    0% { transform: scaleY(0.1); opacity: 0; }
+    50% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(0.1); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   Thinking Indicator
+   -------------------------------------------------------------------------- */
+.doc-thinking-bubble {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    font-size: 18px;
+    opacity: 0;
+    transform: scale(0.6) translateY(6px);
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.25));
+}
+
+.doc-character-rig.thinking .doc-thinking-bubble,
+.doc-character-rig.think .doc-thinking-bubble {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Special Visual Effects (Sparkles, Dust, Confetti, Trail, Glow)
+   -------------------------------------------------------------------------- */
+
+/* Star Sparkles for Correct Word / Celebration */
+.rp-sparkles-wrap {
+    position: absolute;
+    inset: -14px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.doc-character-rig.success .rp-sparkles-wrap,
+.doc-character-rig.correctAnswer .rp-sparkles-wrap,
+.doc-character-rig.bonusWord .rp-sparkles-wrap,
+.doc-character-rig.celebrationDance .rp-sparkles-wrap,
+.doc-character-rig.levelComplete .rp-sparkles-wrap,
+.doc-character-rig.gameComplete .rp-sparkles-wrap {
+    opacity: 1;
+}
+
+.doc-sparkle {
+    position: absolute;
+    font-size: 16px;
+    animation: rpSparkleFloat 1.2s infinite ease-out;
+}
+
+.doc-sparkle-1 { top: 10px; left: 6px; animation-delay: 0s; }
+.doc-sparkle-2 { top: 6px; right: 8px; animation-delay: 0.25s; }
+.doc-sparkle-3 { bottom: 44px; right: -2px; animation-delay: 0.5s; }
+.doc-sparkle-4 { top: 50%; left: -6px; animation-delay: 0.75s; }
+
+@keyframes rpSparkleFloat {
+    0% { transform: scale(0.4) rotate(0deg); opacity: 0; }
+    50% { transform: scale(1.3) rotate(60deg); opacity: 1; filter: drop-shadow(0 0 6px #f59e0b); }
+    100% { transform: scale(0.5) rotate(120deg) translateY(-18px); opacity: 0; }
+}
+
+/* Dust Puffs Beneath Paws During Run / Dash / SkidStop */
+.rp-dust-container {
+    position: absolute;
+    bottom: 0px;
+    left: 20px;
+    right: 20px;
+    height: 18px;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.rp-dust-puff {
+    position: absolute;
+    bottom: 2px;
+    width: 14px;
+    height: 10px;
+    background: rgba(203, 213, 225, 0.75);
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.3);
+}
+
+.doc-character-rig.run .rp-dust-puff-1,
+.doc-character-rig.walk .rp-dust-puff-1,
+.doc-character-rig.sprint .rp-dust-puff-1,
+.doc-character-rig.dash .rp-dust-puff-1 {
+    left: 10px;
+    animation: rpDustPuffAnim 0.45s infinite ease-out;
+}
+
+.doc-character-rig.run .rp-dust-puff-2,
+.doc-character-rig.sprint .rp-dust-puff-2,
+.doc-character-rig.dash .rp-dust-puff-2 {
+    right: 15px;
+    animation: rpDustPuffAnim 0.45s infinite ease-out 0.22s;
+}
+
+@keyframes rpDustPuffAnim {
+    0% { transform: scale(0.4) translateY(0); opacity: 0.8; }
+    100% { transform: scale(1.4) translateY(-10px) translateX(-8px); opacity: 0; }
+}
+
+/* Confetti Shower for Level & Game Complete */
+.rp-confetti-container {
+    position: absolute;
+    inset: -30px;
+    pointer-events: none;
+    opacity: 0;
+    overflow: visible;
+}
+
+.doc-character-rig.levelComplete .rp-confetti-container,
+.doc-character-rig.gameComplete .rp-confetti-container {
+    opacity: 1;
+}
+
+.rp-confetti-piece {
+    position: absolute;
+    width: 6px;
+    height: 9px;
+    border-radius: 2px;
+    animation: rpConfettiFall 1.8s infinite ease-in-out;
+}
+
+.rp-confetti-1 { left: 10%; background: #ef4444; animation-delay: 0s; }
+.rp-confetti-2 { left: 30%; background: #3b82f6; animation-delay: 0.3s; }
+.rp-confetti-3 { left: 55%; background: #10b981; animation-delay: 0.6s; }
+.rp-confetti-4 { left: 75%; background: #f59e0b; animation-delay: 0.15s; }
+.rp-confetti-5 { left: 90%; background: #8b5cf6; animation-delay: 0.45s; }
+
+@keyframes rpConfettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(180px) rotate(720deg); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   Dedicated Rig Animation Keyframes
+   -------------------------------------------------------------------------- */
+
+/* A. Personality & Idle Variations */
+.doc-character-rig.lookAround {
+    animation: rpLookAround 2.6s ease-in-out !important;
+}
+@keyframes rpLookAround {
+    0% { transform: rotateY(0deg) rotateZ(0deg); }
+    25% { transform: rotateY(-18deg) rotateZ(-3deg); }
+    55% { transform: rotateY(18deg) rotateZ(3deg); }
+    80% { transform: rotateY(-8deg) rotateZ(-1deg); }
+    100% { transform: rotateY(0deg) rotateZ(0deg); }
+}
+
+.doc-character-rig.earTwitch {
+    animation: rpEarTwitch 1.2s ease-in-out !important;
+}
+@keyframes rpEarTwitch {
+    0%, 100% { transform: rotateZ(0deg); }
+    20% { transform: rotateZ(-4deg) scale(1.02, 0.98); }
+    40% { transform: rotateZ(4deg) scale(0.98, 1.02); }
+    60% { transform: rotateZ(-3deg); }
+    80% { transform: rotateZ(2deg); }
+}
+
+.doc-character-rig.tailWag {
+    animation: rpTailWag 1.8s infinite ease-in-out !important;
+}
+@keyframes rpTailWag {
+    0%, 100% { transform: rotateZ(0deg) translateY(0); }
+    25% { transform: rotateZ(-6deg) translateY(-2px); }
+    50% { transform: rotateZ(6deg) translateY(-1px); }
+    75% { transform: rotateZ(-4deg) translateY(-2px); }
+}
+
+.doc-character-rig.wave,
+.doc-character-rig.greeting {
+    animation: rpWaveGreeting 2.4s ease-in-out !important;
+}
+@keyframes rpWaveGreeting {
+    0%, 100% { transform: translateY(0) rotateZ(0deg); }
+    15% { transform: translateY(-8px) rotateZ(-6deg) scale(1.05); }
+    30% { transform: translateY(-10px) rotateZ(6deg) scale(1.05); }
+    45% { transform: translateY(-8px) rotateZ(-6deg) scale(1.05); }
+    60% { transform: translateY(-10px) rotateZ(6deg) scale(1.05); }
+    80% { transform: translateY(-4px) rotateZ(0deg); }
+}
+
+.doc-character-rig.thinking,
+.doc-character-rig.think {
+    animation: rpThinking 2.8s ease-in-out !important;
+}
+@keyframes rpThinking {
+    0%, 100% { transform: rotateZ(0deg) translateY(0); }
+    20% { transform: rotateZ(-8deg) translateY(-3px) scale(0.98, 1.02); }
+    50% { transform: rotateZ(-9deg) translateY(-4px) rotateX(6deg); }
+    80% { transform: rotateZ(-6deg) translateY(-2px); }
+}
+
+.doc-character-rig.stretch {
+    animation: rpStretch 2.5s ease-in-out !important;
+}
+@keyframes rpStretch {
+    0%, 100% { transform: scale(1, 1) translateY(0); }
+    25% { transform: scale(1.08, 0.88) translateY(6px); } /* Bow down front */
+    55% { transform: scale(0.92, 1.15) translateY(-14px) rotateX(-8deg); } /* Arch up tall */
+    80% { transform: scale(1.02, 0.98) translateY(0); }
+}
+
+.doc-character-rig.happyBounce,
+.doc-character-rig.hop {
+    animation: rpHopBounce 1.4s ease-in-out !important;
+}
+@keyframes rpHopBounce {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    20% { transform: translateY(4px) scale(1.08, 0.90); } /* Pre-jump squash */
+    45% { transform: translateY(-24px) scale(0.92, 1.12); } /* Peak stretch */
+    70% { transform: translateY(3px) scale(1.06, 0.92); } /* Land squash */
+    85% { transform: translateY(-4px) scale(0.98, 1.02); }
+}
+
+/* B. Running & Movement Animations */
+.doc-character-rig.walk {
+    animation: rpWalkCycle 1.2s infinite ease-in-out !important;
+}
+@keyframes rpWalkCycle {
+    0%, 100% { transform: translateY(0) rotateZ(0deg); }
+    25% { transform: translateY(-6px) rotateZ(4deg) translateX(3px); }
+    50% { transform: translateY(0) rotateZ(0deg); }
+    75% { transform: translateY(-6px) rotateZ(-4deg) translateX(-3px); }
+}
+
+.doc-character-rig.run {
+    animation: rpRunCycle 0.65s infinite ease-in-out !important;
+}
+@keyframes rpRunCycle {
+    0%, 100% { transform: translateY(0) rotateZ(0deg) scale(1, 1); }
+    25% { transform: translateY(-12px) rotateZ(6deg) scale(0.96, 1.08); }
+    50% { transform: translateY(2px) rotateZ(0deg) scale(1.06, 0.94); }
+    75% { transform: translateY(-12px) rotateZ(-6deg) scale(0.96, 1.08); }
+}
+
+.doc-character-rig.sprint {
+    animation: rpSprintCycle 0.45s infinite ease-in-out !important;
+}
+@keyframes rpSprintCycle {
+    0%, 100% { transform: translateY(0) rotateZ(-4deg) scale(1, 1); }
+    50% { transform: translateY(-16px) rotateZ(6deg) scale(0.94, 1.12); }
+}
+
+.doc-character-rig.dash {
+    animation: rpDash 1.2s ease-in-out !important;
+}
+@keyframes rpDash {
+    0% { transform: translateX(0) scale(1, 1); }
+    20% { transform: translateX(-15px) scale(0.9, 1.1) rotateZ(-8deg); }
+    50% { transform: translateX(25px) scale(1.15, 0.92) rotateZ(12deg); }
+    75% { transform: translateX(-6px) scale(1.05, 0.95); }
+    100% { transform: translateX(0) scale(1, 1); }
+}
+
+.doc-character-rig.skidStop {
+    animation: rpSkidStop 1.2s ease-out !important;
+}
+@keyframes rpSkidStop {
+    0% { transform: translateX(20px) rotateZ(12deg); }
+    40% { transform: translateX(-8px) rotateZ(-12deg) scale(1.12, 0.88); }
+    70% { transform: translateX(4px) rotateZ(4deg); }
+    100% { transform: translateX(0) rotateZ(0deg) scale(1, 1); }
+}
+
+.doc-character-rig.runIn {
+    animation: rpRunIn 1.4s ease-out !important;
+}
+@keyframes rpRunIn {
+    0% { transform: translateX(120px) scale(0.8) rotateZ(10deg); opacity: 0; }
+    60% { transform: translateX(-10px) scale(1.05) rotateZ(-6deg); opacity: 1; }
+    80% { transform: translateX(4px) scale(0.98); }
+    100% { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+.doc-character-rig.runOut {
+    animation: rpRunOut 1.8s ease-in-out !important;
+}
+@keyframes rpRunOut {
+    0% { transform: translateX(0) scale(1); }
+    30% { transform: translateX(-25px) scale(0.95, 1.05) rotateZ(-8deg); }
+    60% { transform: translateX(35px) scale(1.05, 0.95) rotateZ(10deg); }
+    100% { transform: translateX(0) scale(1); }
+}
+
+/* C. Jumping & Acrobatics */
+.doc-character-rig.jump,
+.doc-character-rig.success,
+.doc-character-rig.correctAnswer {
+    animation: rpHighJump 1.6s ease-in-out !important;
+}
+@keyframes rpHighJump {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    15% { transform: translateY(6px) scale(1.14, 0.86); } /* Squash take-off */
+    45% { transform: translateY(-42px) scale(0.90, 1.18) rotateZ(2deg); } /* Apex stretch */
+    70% { transform: translateY(4px) scale(1.12, 0.88); } /* Land squash */
+    85% { transform: translateY(-6px) scale(0.98, 1.02); }
+}
+
+.doc-character-rig.doubleJump {
+    animation: rpDoubleJump 2.0s ease-in-out !important;
+}
+@keyframes rpDoubleJump {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    12% { transform: translateY(4px) scale(1.1, 0.9); }
+    30% { transform: translateY(-28px) scale(0.92, 1.12); }
+    48% { transform: translateY(2px) scale(1.12, 0.88); }
+    68% { transform: translateY(-52px) scale(0.88, 1.20) rotateZ(4deg); } /* Second higher leap */
+    86% { transform: translateY(5px) scale(1.14, 0.86); }
+}
+
+.doc-character-rig.spinJump,
+.doc-character-rig.shuffle {
+    animation: rpSpinJump 1.8s ease-in-out !important;
+}
+@keyframes rpSpinJump {
+    0% { transform: translateY(0) rotateY(0deg) scale(1, 1); }
+    18% { transform: translateY(6px) rotateY(45deg) scale(1.1, 0.9); }
+    50% { transform: translateY(-40px) rotateY(180deg) scale(0.92, 1.15); }
+    80% { transform: translateY(4px) rotateY(360deg) scale(1.12, 0.88); }
+    100% { transform: translateY(0) rotateY(360deg) scale(1, 1); }
+}
+
+.doc-character-rig.backflip {
+    animation: rpBackflip 1.8s ease-in-out !important;
+}
+@keyframes rpBackflip {
+    0% { transform: translateY(0) rotateX(0deg) scale(1, 1); }
+    15% { transform: translateY(6px) scale(1.12, 0.88); }
+    50% { transform: translateY(-48px) rotateX(-180deg) scale(0.9, 1.1); }
+    85% { transform: translateY(4px) rotateX(-360deg) scale(1.12, 0.88); }
+    100% { transform: translateY(0) rotateX(-360deg) scale(1, 1); }
+}
+
+.doc-character-rig.celebrationDance,
+.doc-character-rig.levelComplete {
+    animation: rpCelebrationDance 2.8s infinite ease-in-out !important;
+}
+@keyframes rpCelebrationDance {
+    0%, 100% { transform: translateY(0) rotateZ(0deg) scale(1, 1); }
+    15% { transform: translateY(-16px) rotateZ(-12deg) scale(1.06, 1.04); }
+    30% { transform: translateY(2px) rotateZ(0deg) scale(1.04, 0.96); }
+    45% { transform: translateY(-16px) rotateZ(12deg) scale(1.06, 1.04); }
+    60% { transform: translateY(-24px) rotateZ(-8deg) scale(0.95, 1.12); }
+    75% { transform: translateY(4px) rotateZ(0deg) scale(1.1, 0.9); }
+    90% { transform: translateY(-8px) rotateZ(6deg); }
+}
+
+.doc-character-rig.gameComplete {
+    animation: rpGameVictory 3.2s infinite ease-in-out !important;
+}
+@keyframes rpGameVictory {
+    0%, 100% { transform: translateY(0) rotateY(0deg) scale(1, 1); }
+    20% { transform: translateY(-38px) rotateY(180deg) scale(0.92, 1.16); }
+    40% { transform: translateY(4px) rotateY(360deg) scale(1.14, 0.88); }
+    60% { transform: translateY(-26px) rotateZ(-14deg) scale(1.08, 1.04); }
+    80% { transform: translateY(-26px) rotateZ(14deg) scale(1.08, 1.04); }
+}
+
+.doc-character-rig.encouragement,
+.doc-character-rig.encourage {
+    animation: rpEncouragement 2.2s ease-in-out !important;
+}
+@keyframes rpEncouragement {
+    0%, 100% { transform: rotateZ(0deg) translateY(0); }
+    20% { transform: rotateZ(-6deg) translateY(-2px); }
+    40% { transform: rotateZ(6deg) translateY(-6px) scale(1.04); }
+    60% { transform: rotateZ(-4deg) translateY(-3px); }
+    80% { transform: rotateZ(4deg) translateY(-1px); }
+}
+
+.doc-character-rig.bonusWord {
+    animation: rpBonusWord 2.2s ease-in-out !important;
+}
+@keyframes rpBonusWord {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    15% { transform: translateY(6px) scale(1.15, 0.85); }
+    45% { transform: translateY(-46px) scale(0.88, 1.22) rotateZ(-6deg); }
+    75% { transform: translateY(4px) scale(1.12, 0.88); }
+}
+
+.doc-character-rig.levelStart {
+    animation: rpLevelStart 2.4s ease-in-out !important;
+}
+@keyframes rpLevelStart {
+    0% { transform: scale(0.9) translateY(10px); }
+    30% { transform: scale(1.05) translateY(-20px) rotateZ(-6deg); }
+    60% { transform: scale(1.05) translateY(-16px) rotateZ(6deg); }
+    85% { transform: scale(0.98) translateY(2px); }
+    100% { transform: scale(1) translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   Quick Companion Dock Controls
+   -------------------------------------------------------------------------- */
+.doc-controls-dock {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+    padding: 4px 7px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(234, 88, 12, 0.28);
+    border-radius: 9999px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.doc-ctrl-btn {
+    background: none;
+    border: none;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    color: #475569;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.doc-ctrl-btn:hover {
+    color: var(--rp-primary);
+    background: rgba(234, 88, 12, 0.14);
+    transform: scale(1.08);
+}
+
+.doc-ctrl-btn:active {
+    transform: scale(0.92);
+}
+
+.doc-ctrl-btn.active {
+    color: var(--rp-primary);
+    background: rgba(234, 88, 12, 0.18);
+}
+
+.doc-ctrl-btn.btn-customize {
+    background: linear-gradient(135deg, #ea580c, #f97316);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(234, 88, 12, 0.35);
+}
+
+.doc-ctrl-btn.btn-customize:hover {
+    background: linear-gradient(135deg, #c2410c, #ea580c);
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+/* --------------------------------------------------------------------------
+   Minimized / Dock-Collapsed State (Red Panda stays PERMANENTLY 100% visible)
+   -------------------------------------------------------------------------- */
+#doc-companion-widget.dock-collapsed .doc-speech-bubble {
+    display: none !important;
+}
+
+#doc-companion-widget.dock-collapsed .doc-controls-dock {
+    opacity: 0.45;
+    transform: scale(0.85);
+}
+
+#doc-companion-widget.dock-collapsed:hover .doc-controls-dock {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* The Avatar itself remains 100% visible, fully rendered, never hidden */
+#doc-companion-widget.dock-collapsed .doc-avatar-viewport {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Customization Modal (Red Panda Style & Pet Studio)
+   -------------------------------------------------------------------------- */
+#doc-customizer-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    font-family: 'Outfit', 'Inter', sans-serif;
+}
+
+#doc-customizer-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.doc-customizer-card {
+    width: 100%;
+    max-width: 660px;
+    max-height: 90vh;
+    background: #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#doc-customizer-modal.active .doc-customizer-card {
+    transform: scale(1);
+}
+
+.doc-customizer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border-bottom: 1px solid #fed7aa;
+}
+
+.doc-customizer-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.doc-customizer-title h2 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #431407;
+    margin: 0;
+}
+
+.doc-customizer-subtitle {
+    font-size: 0.78rem;
+    color: #78350f;
+    margin-top: 2px;
+}
+
+.doc-customizer-body {
+    display: flex;
+    flex-direction: row;
+    overflow-y: auto;
+    padding: 20px;
+    gap: 22px;
+}
+
+/* Customizer Preview Column */
+.doc-preview-pane {
+    flex: 0 0 195px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #ffedd5 0%, #fef3c7 100%);
+    border-radius: 20px;
+    padding: 16px;
+    border: 1.5px solid #fdba74;
+}
+
+.doc-preview-stage {
+    position: relative;
+    width: 140px;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+}
+
+.doc-preview-stage .doc-character-rig {
+    animation: rpFloatIdle 3s infinite ease-in-out;
+}
+
+.doc-preview-tag {
+    margin-top: 10px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #ea580c;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 4px 10px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Customizer Tabs & Options */
+.doc-options-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.doc-tabs-row {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1.5px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+.doc-tab-btn {
+    background: transparent;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.doc-tab-btn:hover {
+    color: #ea580c;
+    background: #fff7ed;
+}
+
+.doc-tab-btn.active {
+    color: #ffffff;
+    background: #ea580c;
+    box-shadow: 0 4px 10px rgba(234, 88, 12, 0.25);
+}
+
+.doc-tab-content {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.doc-tab-content.active {
+    display: flex;
+}
+
+.doc-section-heading {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #475569;
+    margin: 0;
+}
+
+.doc-swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+    gap: 10px;
+}
+
+.doc-option-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.doc-option-card:hover {
+    border-color: #fb923c;
+    background: #fff7ed;
+    transform: translateY(-2px);
+}
+
+.doc-option-card.selected {
+    border-color: #ea580c;
+    background: #fff7ed;
+    box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.35);
+}
+
+.doc-color-indicator {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    margin-bottom: 6px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.doc-option-name {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.doc-option-desc {
+    font-size: 0.65rem;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+/* Customizer Footer */
+.doc-customizer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+.doc-btn-reset {
+    background: transparent;
+    border: 1px solid #cbd5e1;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.doc-btn-reset:hover {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.doc-btn-apply {
+    background: linear-gradient(135deg, #ea580c, #f97316);
+    color: #ffffff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+    transition: all 0.2s ease;
+}
+
+.doc-btn-apply:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Mobile Adjustments (Contextual Visibility on Left Side)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    #doc-companion-widget {
+        left: 10px;
+        right: auto;
+        bottom: 72px; /* Sits comfortably above bottom controls on the left */
+        align-items: flex-start;
+        transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.28s;
+    }
+
+    /* Mobile Contextual Visibility: Hidden when inactive */
+    #doc-companion-widget.mobile-inactive {
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        transform: translateY(18px) scale(0.88);
+    }
+
+    /* Mobile Contextual Visibility: Visible when active */
+    #doc-companion-widget.mobile-active {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: none; /* Children opt-in */
+        transform: translateY(0) scale(1);
+    }
+
+    /* Mobile Call-Companion Button */
+    #doc-btn-call-companion {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        left: 14px;
+        bottom: 76px;
+        z-index: 9998;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ea580c, #f97316);
+        border: 2px solid #ffedd5;
+        color: #ffffff;
+        font-size: 22px;
+        line-height: 1;
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgba(234, 88, 12, 0.45), 0 2px 6px rgba(0, 0, 0, 0.15);
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, box-shadow 0.2s ease, visibility 0.25s;
+        touch-action: manipulation;
+    }
+
+    #doc-btn-call-companion:hover {
+        transform: scale(1.08);
+        box-shadow: 0 6px 20px rgba(234, 88, 12, 0.55);
+    }
+
+    #doc-btn-call-companion:active {
+        transform: scale(0.92);
+    }
+
+    #doc-btn-call-companion:focus-visible {
+        outline: 3px solid #008BCB;
+        outline-offset: 2px;
+    }
+
+    #doc-btn-call-companion.hidden {
+        display: none !important;
+    }
+
+    .doc-speech-bubble {
+        max-width: 240px;
+        font-size: 0.78rem;
+        padding: 9px 12px;
+        margin-left: 4px;
+        margin-right: 0;
+        border-radius: 20px 20px 20px 4px;
+        transform-origin: bottom left;
+    }
+
+    .doc-speech-bubble::after {
+        left: 28px;
+        right: auto;
+    }
+
+    .doc-avatar-viewport {
+        width: 100px;
+        height: 130px;
+    }
+
+    .doc-character-rig {
+        width: 96px;
+        height: 125px;
+    }
+
+    .doc-pedestal {
+        width: 82px;
+        height: 13px;
+    }
+
+    .rp-blink-overlay {
+        top: 36px;
+        left: 33px;
+        width: 36px;
+        height: 14px;
+    }
+
+    .rp-blink-lid {
+        width: 12px;
+    }
+
+    .doc-customizer-body {
+        flex-direction: column;
+        padding: 14px;
+        gap: 16px;
+    }
+
+    .doc-preview-pane {
+        flex: none;
+        width: 100%;
+        padding: 12px;
+    }
+
+    .doc-preview-stage {
+        height: 140px;
+    }
+
+    .doc-swatch-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #doc-companion-widget,
+    #doc-btn-call-companion,
+    .doc-speech-bubble,
+    .doc-character-rig {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+

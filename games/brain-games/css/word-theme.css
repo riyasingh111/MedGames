@@ -1,0 +1,44 @@
+/* Dark theme and phone layout for the medical word games. Loaded after the game's own styles. */
+html[data-theme="dark"]{color-scheme:dark;--wg-page:#0E1526}
+html[data-theme="dark"] body[data-start-mode],html[data-theme="dark"] #main-wrapper,html[data-theme="dark"] #main{background:#0E1526!important;color:#EEF2FC}
+html[data-theme="dark"] .bg-white,html[data-theme="dark"] .bg-surface{background-color:#1C2642!important}
+html[data-theme="dark"] .bg-slate-50,html[data-theme="dark"] .bg-slate-100,html[data-theme="dark"] [class*="bg-slate-50/"],html[data-theme="dark"] .bg-background{background-color:#151E36!important}
+html[data-theme="dark"] .bg-blue-50,html[data-theme="dark"] .bg-emerald-50,html[data-theme="dark"] .bg-amber-50,html[data-theme="dark"] .bg-sky-50{background-color:#243152!important}
+html[data-theme="dark"] [class*="from-blue-50"],html[data-theme="dark"] [class*="from-emerald-50"],html[data-theme="dark"] [class*="from-amber-50"],html[data-theme="dark"] [class*="from-slate-50"]{background-image:none!important;background-color:#243152!important}
+html[data-theme="dark"] :is(.text-slate-900,.text-slate-800,.text-slate-700,.text-on-surface,.text-dark-blue,.text-blue-900,.text-emerald-900,.text-amber-900){color:#EEF2FC!important}
+html[data-theme="dark"] :is(.text-slate-600,.text-slate-500,.text-slate-400,.text-on-surface-variant){color:#B4BFDA!important}
+html[data-theme="dark"] :is(.text-emerald-700,.text-emerald-600){color:#6EE7A8!important}
+html[data-theme="dark"] :is(.text-amber-800,.text-amber-700){color:#FCD679!important}
+html[data-theme="dark"] :is(.text-blue-600,.text-primary){color:#8CC7FF!important}
+html[data-theme="dark"] :is(.border-slate-100,.border-slate-200,.border-blue-200,.border-emerald-200,.border-amber-200,[class*="border-slate-"]){border-color:#33405F!important}
+html[data-theme="dark"] :is(.hc-hint-rain-stream,.hc-clues-panel,.hc-mobile-modal-sheet,.hc-grid-card,.hc-wheel-card,.hc-stage,.hc-board-card,.hc-panel,.hc-card,.cw-card,.cw-clue-panel,.modal-card){background:#1C2642!important;border-color:#33405F!important;color:#EEF2FC!important}
+html[data-theme="dark"] :is(.hc-rain-card,.hc-mobile-hint-card,.hc-rain-card:hover){background:#243152!important;border-color:#3A486B!important}
+html[data-theme="dark"] :is(.hc-rain-card-clue,.hc-mobile-hint-clue,.hc-rain-title,.hc-rain-card-num,.hc-mobile-hint-num,.hc-modal-title,.hc-notice-text,.hc-mobile-hint-answer){color:#EEF2FC!important}
+html[data-theme="dark"] :is(.hc-rain-card-len,.hc-mobile-hint-len,.hc-depleted-msg){color:#B4BFDA!important}
+html[data-theme="dark"] :is(.hc-mobile-modal-header,.hc-mobile-hints-notice,.hc-modal-lifelines-badge,.hc-rain-badge,.hc-notice-tag,.hc-rain-card-dir,.hc-mobile-hint-dir){background:#2A3860!important;border-color:#3A486B!important;color:#A9D8FF!important}
+html[data-theme="dark"] .hc-rain-header{border-color:#33405F}
+html[data-theme="dark"] .ws-page{--ws-primary:#4FB8C6;--ws-primary-dark:#BDEBF1;--ws-accent:#5CC3F5;--ws-ink:#EEF2FC;--ws-muted:#B4BFDA;--ws-line:#33405F;--ws-surface:#1C2642;--ws-bg:#0E1526}
+html[data-theme="dark"] .ws-page :is(.ws-select,.ws-btn,.ws-dialog){background:#243152;color:#EEF2FC}
+html[data-theme="dark"] .ws-page .ws-btn-primary{background:#17808E;color:#fff}
+html[data-theme="dark"] .ws-page .ws-cell{background:#2A3860}
+html[data-theme="dark"] .ws-page .ws-cell:is(.ws-found,.ws-selecting,.ws-anchor,.ws-hint,.ws-wrong){color:#0b2b30}
+html[data-theme="dark"] .ws-page .ws-cell.ws-found{background:var(--ws-c,#bbf7d0)}html[data-theme="dark"] .ws-page .ws-cell:is(.ws-selecting,.ws-anchor){background:#8fd3e8}html[data-theme="dark"] .ws-page .ws-cell.ws-hint{background:#ffe08a}html[data-theme="dark"] .ws-page .ws-cell.ws-wrong{background:#f8c9c4}
+html[data-theme="dark"] .ws-page :is(.ws-status-ok){color:#6EE7A8}html[data-theme="dark"] .ws-page .ws-status-warn{color:#FF9C90}
+/* The arcade header is not fixed on this page, so no extra space is needed above it */
+body[data-bg-page][data-start-mode]{padding-top:0!important}
+/* The End Game button had stretched across the whole screen */
+body[data-start-mode] .btn-end-game{width:auto!important;left:auto!important}
+.mg-backbar{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.mg-backbar a{min-height:40px;display:inline-flex;align-items:center}
+.wg-ads{padding:0 14px}
+.game-header:has(+.scramble-container){display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px 4px}
+.game-header:has(+.scramble-container) h2{font-size:18px;font-weight:700;margin:0}
+.game-header:has(+.scramble-container) .btn{color:#fff}
+.scramble-container .progress-container{padding:6px 16px}
+@media (max-width:767px){
+  #doc-btn-call-companion:not(.hidden){width:40px;height:40px;font-size:18px;left:10px}
+  #doc-btn-call-companion.hidden{display:none}
+  #doc-companion-widget{transform:scale(.72);transform-origin:left bottom}
+  body:has(.hc-mobile-modal-sheet) :is(#hc-mobile-hints-modal:not(.hidden))~#doc-companion-widget,body:has(#hc-mobile-hints-modal:not(.hidden)) #doc-companion-widget{display:none!important}
+}
+@media (max-width:520px){.mg-backbar-home{display:none}.mg-backbar-settings-btn{width:40px;height:40px}}

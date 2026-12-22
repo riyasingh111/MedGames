@@ -1,0 +1,23 @@
+/* Ad units and the "watch an ad for a bonus" box. Shared by the arcade and the medical word games. */
+.mi-ad{display:block;width:100%;margin:26px auto;text-align:center;clear:both;overflow:hidden;contain:content}
+.mi-ad::before{content:"Advertisement";display:block;font:600 11px/1 system-ui,sans-serif;letter-spacing:.06em;color:#7C88A3;margin-bottom:6px}
+.mi-ad ins{display:block;width:100%}
+.mi-ad--top,.mi-ad--bottom{max-width:970px;min-height:117px}
+.mi-ad--middle{max-width:970px;min-height:297px}
+.mi-ad--rail{max-width:300px;min-height:267px;margin:0 auto 18px}
+@media (max-width:760px){.mi-ad--top,.mi-ad--bottom{min-height:267px}}
+/* No ad available, or an ad blocker is on: close the gap */
+.mi-ad:has(ins[data-ad-status="unfilled"]),.ads-off .mi-ad{display:none}
+.ggrid .mi-ad{grid-column:1/-1;margin:8px auto}
+
+.mi-reward{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px;background:rgba(10,16,34,.66)}
+.mi-reward[hidden]{display:none}
+.mi-reward__box{width:min(360px,100%);background:#fff;color:#1B2547;border-radius:22px;padding:24px 20px 18px;text-align:center;display:grid;gap:10px;font-family:'Atkinson Hyperlegible',Verdana,system-ui,sans-serif}
+.mi-reward__box h3{margin:0;font:700 1.45rem/1.15 ''Exo 2'',ui-rounded,'Trebuchet MS',sans-serif}
+.mi-reward__box p{margin:0;color:#55607E;font-size:1rem;line-height:1.45}
+.mi-reward__yes{display:grid;place-items:center;border:0;border-radius:999px;min-height:52px;padding:0 20px;background:#178A4B;color:#fff;text-decoration:none;font:700 1.1rem ''Exo 2'',ui-rounded,'Trebuchet MS',sans-serif;box-shadow:0 4px 0 #0E6535;cursor:pointer}
+.mi-reward__no{border:0;background:none;color:#55607E;min-height:44px;font:inherit;text-decoration:underline;cursor:pointer}
+html[data-theme="dark"] .mi-reward__box{background:#1B2440;color:#EEF2FC}
+html[data-theme="dark"] .mi-reward__box p,html[data-theme="dark"] .mi-reward__no{color:#B4BFDA}
+
+.mi-note{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:9999;background:#0D1640;color:#fff;border:1.5px solid #35479C;border-radius:14px;padding:12px 18px;font:600 1rem/1.35 'Exo 2',system-ui,sans-serif;max-width:min(92vw,440px);text-align:center}

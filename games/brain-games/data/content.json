@@ -1,0 +1,8272 @@
+{
+ "nuri": {
+  "welcome": [
+   "Hi! I'm Nuri, a neuron and your game buddy. Pick any game to start!"
+  ],
+  "start": [
+   "Let's go! You've got this.",
+   "Brain warm-up time!",
+   "Ready, steady, think!",
+   "Ooh, I love this one!"
+  ],
+  "good": [
+   "Neuron-credible!",
+   "Nice one!",
+   "Your synapses are sparkling!",
+   "Sharp as a tack!",
+   "Wow, speedy!",
+   "Brilliant!"
+  ],
+  "oops": [
+   "Oops! Mistakes help brains learn.",
+   "So close. Try again!",
+   "No worries, keep going!",
+   "Hmm, try another way!"
+  ],
+  "level": [
+   "Level complete! You're on a roll!",
+   "Brain power unlocked!",
+   "Fantastic! Ready for the next one?"
+  ],
+  "end": [
+   "Great game! A quick stretch helps too.",
+   "Brain workout complete!",
+   "That was fun. Play again?"
+  ],
+  "best": [
+   "New best score! Woohoo!"
+  ],
+  "spin": [
+   "Spinning... where will it land?"
+  ],
+  "brk": [
+   "You've played for a while. Time for a stretch and a glass of water?"
+  ],
+  "idle": [
+   "Need a hint? Look for the hint button.",
+   "Take your time. Brains like a calm pace.",
+   "Tap me if you want a fun fact!"
+  ],
+  "tickle": [
+   "Hee hee! That tickles!",
+   "Ha ha, stop it!",
+   "Giggle giggle!",
+   "My dendrites are ticklish!"
+  ]
+ },
+ "facts": [
+  "Your brain is about 2% of your body weight but uses about 20% of its energy.",
+  "Sleep helps your brain save new memories.",
+  "Your brain has about 86 billion neurons.",
+  "A short walk can help you feel more alert.",
+  "Your brain is about 75% water, so a drink of water is a good idea.",
+  "Learning new things builds new connections between neurons.",
+  "Laughing with friends is a great way to relax.",
+  "Your heart beats about 100,000 times a day."
+ ],
+ "gameFacts": {
+  "memory-match": [
+   "Grouping things into chunks, like phone numbers, makes them easier to remember.",
+   "Sleep helps your brain save new memories."
+  ],
+  "color-clash": [
+   "This brain trick is the Stroop effect, first described in 1935.",
+   "Reading is so automatic that your brain reads the word before it checks the color."
+  ],
+  "tower-of-hanoi": [
+   "The Tower puzzle was introduced by mathematician Édouard Lucas in 1883.",
+   "With n discs, the fewest moves possible is 2ⁿ − 1."
+  ],
+  "reaction-time": [
+   "A typical reaction to something you see takes about a quarter of a second.",
+   "Being short on sleep can slow your reactions.",
+   "Reacting to a sound is usually a bit faster than reacting to a light."
+  ],
+  "slide-puzzle": [
+   "The 15 puzzle became a craze in the 1880s."
+  ],
+  "simon-says": [
+   "Most people can hold about 4 to 7 items in short-term memory."
+  ],
+  "color-vision": [
+   "About 1 in 12 men and 1 in 200 women see some colors differently."
+  ],
+  "merge-2048": [
+   "2048 is 2 multiplied by itself 11 times."
+  ],
+  "medical-run": [
+   "Hand washing with soap for 20 seconds removes most germs.",
+   "Adults need about 150 minutes of moderate activity a week."
+  ],
+  "doctor-game": [
+   "The first stethoscope, made in 1816, was a wooden tube.",
+   "A normal resting heart rate for most adults is 60 to 100 beats a minute."
+  ],
+  "what-would-you-do": [
+   "CPR given right away can double or triple the chance of surviving cardiac arrest.",
+   "In the US, 911 works from any cell phone, even without a plan."
+  ],
+  "patient-care": [
+   "Clean hands are one of the best ways to stop infections in hospitals.",
+   "Good sleep helps the body heal."
+  ],
+  "brush-teeth": [
+   "Tooth enamel is the hardest substance in the human body.",
+   "Children have 20 baby teeth. Most adults have 32 teeth, counting wisdom teeth."
+  ],
+  "pet-care": [
+   "Chocolate, grapes and onions are not safe for dogs.",
+   "Petting a dog can lower stress."
+  ],
+  "chem-sort": [
+   "About 60% of an adult’s body is water.",
+   "Water is densest at about 39 °F (4 °C)."
+  ],
+  "medical-ludo": [
+   "Playing with other people is good for your mood and your brain.",
+   "Ludo comes from pachisi, an old board game from India."
+  ],
+  "health-chess": [
+   "Chess players use planning, memory and attention at the same time.",
+   "“Checkmate” comes from the Persian words “shah mat”, which mean the king is helpless."
+  ],
+  "bubble-pop": [
+   "Aiming uses your eyes, hands and the back of your brain together.",
+   "A short break every 20 minutes rests your eyes."
+  ]
+ },
+ "foods": [
+  {
+   "id": "blueberry",
+   "icon": "🫐",
+   "name": "Blueberries",
+   "fact": "Blueberries get their deep color from plant compounds called anthocyanins."
+  },
+  {
+   "id": "walnut",
+   "icon": "🌰",
+   "name": "Walnuts",
+   "fact": "Walnuts contain plant omega-3 fats."
+  },
+  {
+   "id": "water",
+   "icon": "💧",
+   "name": "Water",
+   "fact": "Your brain is about 75% water. Glug glug!"
+  },
+  {
+   "id": "spinach",
+   "icon": "🥬",
+   "name": "Leafy greens",
+   "fact": "Leafy greens are rich in folate and vitamin K."
+  },
+  {
+   "id": "salmon",
+   "icon": "🐟",
+   "name": "Salmon",
+   "fact": "Salmon is a great source of omega-3 fats."
+  },
+  {
+   "id": "egg",
+   "icon": "🥚",
+   "name": "Eggs",
+   "fact": "Eggs contain choline, which your body uses to make a brain messenger."
+  },
+  {
+   "id": "chocolate",
+   "icon": "🍫",
+   "name": "Dark chocolate",
+   "fact": "A little dark chocolate is a treat. Small amounts are best!"
+  }
+ ],
+ "words": [
+  {
+   "w": "BRAIN",
+   "h": "The boss of your body",
+   "f": "Your brain has about 86 billion neurons. Nuri has lots of friends!"
+  },
+  {
+   "w": "HEART",
+   "h": "It never takes a day off",
+   "f": "Your heart beats about 100,000 times a day."
+  },
+  {
+   "w": "SLEEP",
+   "h": "You do it every night",
+   "f": "Sleep helps your brain store new memories."
+  },
+  {
+   "w": "APPLE",
+   "h": "Crunchy, red or green",
+   "f": "Apples float because they are about 25% air."
+  },
+  {
+   "w": "SMILE",
+   "h": "Your face does this when happy",
+   "f": "Smiling uses muscles all around your mouth and eyes."
+  },
+  {
+   "w": "LAUGH",
+   "h": "Ha ha ha!",
+   "f": "Laughing with friends is a great way to relax."
+  },
+  {
+   "w": "DANCE",
+   "h": "Move to the music",
+   "f": "Dancing mixes exercise, music and memory all at once."
+  },
+  {
+   "w": "WATER",
+   "h": "About 60% of you",
+   "f": "Even mild thirst can make it harder to focus."
+  },
+  {
+   "w": "LEMON",
+   "h": "Sour and yellow",
+   "f": "Lemons are a good source of vitamin C."
+  },
+  {
+   "w": "CARROT",
+   "h": "Orange and crunchy",
+   "f": "The first farmed carrots were purple or yellow!"
+  },
+  {
+   "w": "BANANA",
+   "h": "Yellow and bendy",
+   "f": "Botanically, a banana is a berry. A strawberry is not!"
+  },
+  {
+   "w": "NEURON",
+   "h": "A brain cell, like Nuri",
+   "f": "Neurons talk to each other with tiny electrical signals."
+  },
+  {
+   "w": "MUSCLE",
+   "h": "Helps you move",
+   "f": "You have more than 600 muscles."
+  },
+  {
+   "w": "YOGURT",
+   "h": "Creamy and cool",
+   "f": "Yogurt is made with live cultures, a kind of friendly bacteria."
+  },
+  {
+   "w": "GARDEN",
+   "h": "Where flowers grow",
+   "f": "Gardening gets you moving and outdoors."
+  },
+  {
+   "w": "SPINACH",
+   "h": "A leafy green",
+   "f": "Leafy greens are packed with vitamins like K and folate."
+  },
+  {
+   "w": "WALKING",
+   "h": "Step, step, step",
+   "f": "A short walk can help you feel more alert."
+  },
+  {
+   "w": "VITAMIN",
+   "h": "Tiny nutrients, from A to K",
+   "f": "Your skin makes vitamin D in sunlight."
+  },
+  {
+   "w": "BREATHE",
+   "h": "In... and out",
+   "f": "Slow breathing can help your body calm down."
+  },
+  {
+   "w": "PUZZLES",
+   "h": "You're playing one now!",
+   "f": "Learning new things builds new connections between neurons."
+  }
+ ],
+ "trivia": [
+  {
+   "q": "Which organ uses about 20% of your body's energy?",
+   "o": [
+    "Heart",
+    "Brain",
+    "Lungs",
+    "Stomach"
+   ],
+   "a": 1,
+   "f": "Your brain is only about 2% of your weight, but it is very hungry for energy."
+  },
+  {
+   "q": "How many bones does an adult have?",
+   "o": [
+    "106",
+    "206",
+    "306",
+    "406"
+   ],
+   "a": 1,
+   "f": "Babies are born with more, around 270. Some fuse together as they grow."
+  },
+  {
+   "q": "Which vitamin can your skin make in sunlight?",
+   "o": [
+    "Vitamin A",
+    "Vitamin C",
+    "Vitamin D",
+    "Vitamin K"
+   ],
+   "a": 2,
+   "f": "Vitamin D helps your body use calcium for strong bones."
+  },
+  {
+   "q": "Which part of the eye gives it its color?",
+   "o": [
+    "Pupil",
+    "Iris",
+    "Lens",
+    "Retina"
+   ],
+   "a": 1,
+   "f": "Iris patterns are unique. Even your left and right ones differ!"
+  },
+  {
+   "q": "What is the largest organ of the body?",
+   "o": [
+    "Liver",
+    "Brain",
+    "Skin",
+    "Lungs"
+   ],
+   "a": 2,
+   "f": "Your skin is a stretchy, waterproof shield that keeps renewing itself."
+  },
+  {
+   "q": "Which of these is a berry, botanically?",
+   "o": [
+    "Strawberry",
+    "Banana",
+    "Raspberry",
+    "Cherry"
+   ],
+   "a": 1,
+   "f": "Bananas count as berries. Strawberries and raspberries don't!"
+  },
+  {
+   "q": "Where is the smallest bone in your body?",
+   "o": [
+    "Toe",
+    "Finger",
+    "Ear",
+    "Nose"
+   ],
+   "a": 2,
+   "f": "The stirrup bone in your ear is about the size of a grain of rice."
+  },
+  {
+   "q": "What carries oxygen around your body?",
+   "o": [
+    "Red blood cells",
+    "White blood cells",
+    "Platelets",
+    "Plasma"
+   ],
+   "a": 0,
+   "f": "Red blood cells get their color from iron-rich hemoglobin."
+  },
+  {
+   "q": "Which brain part helps make new memories?",
+   "o": [
+    "Cerebellum",
+    "Hippocampus",
+    "Brainstem",
+    "Retina"
+   ],
+   "a": 1,
+   "f": "Hippocampus means seahorse in Greek, because of its curly shape."
+  },
+  {
+   "q": "How many hours of sleep do most adults need?",
+   "o": [
+    "4 to 5",
+    "5 to 6",
+    "7 to 9",
+    "10 to 12"
+   ],
+   "a": 2,
+   "f": "Sleep is when your brain tidies up and saves the day's memories."
+  },
+  {
+   "q": "What color were the first farmed carrots?",
+   "o": [
+    "Orange",
+    "Purple",
+    "Blue",
+    "Black"
+   ],
+   "a": 1,
+   "f": "Orange carrots became popular much later, in the 1600s."
+  },
+  {
+   "q": "About how much of an adult's body is water?",
+   "o": [
+    "About 20%",
+    "About 40%",
+    "About 60%",
+    "About 90%"
+   ],
+   "a": 2,
+   "f": "Water helps carry nutrients and keeps your temperature steady."
+  },
+  {
+   "q": "Which of these is NOT one of the basic tastes?",
+   "o": [
+    "Sweet",
+    "Umami",
+    "Salty",
+    "Spicy"
+   ],
+   "a": 3,
+   "f": "Spicy heat is felt by pain and heat sensors, not taste buds."
+  },
+  {
+   "q": "Roughly how many times does your heart beat in a day?",
+   "o": [
+    "1,000",
+    "10,000",
+    "100,000",
+    "1,000,000"
+   ],
+   "a": 2,
+   "f": "That adds up to billions of beats over a lifetime."
+  },
+  {
+   "q": "Which of these helps you focus right now?",
+   "o": [
+    "A short walk",
+    "Skipping water",
+    "Scrolling for an hour",
+    "Staying up late"
+   ],
+   "a": 0,
+   "f": "Even a few minutes of movement can help you feel more alert."
+  },
+  {
+   "q": "Your hands and feet together hold how many of your bones?",
+   "o": [
+    "About a tenth",
+    "About a quarter",
+    "More than half",
+    "Almost all"
+   ],
+   "a": 2,
+   "f": "That's 106 of your 206 bones!"
+  },
+  {
+   "q": "Which organ can regrow lost tissue?",
+   "o": [
+    "Liver",
+    "Heart",
+    "Brain",
+    "Lungs"
+   ],
+   "a": 0,
+   "f": "The liver can grow back after part of it is removed."
+  },
+  {
+   "q": "Which mineral is famous for building strong bones?",
+   "o": [
+    "Iron",
+    "Calcium",
+    "Zinc",
+    "Sodium"
+   ],
+   "a": 1,
+   "f": "Milk, yogurt, tofu and leafy greens all provide calcium."
+  },
+  {
+   "q": "About how many times a minute do people blink?",
+   "o": [
+    "2 to 3",
+    "15 to 20",
+    "60",
+    "100"
+   ],
+   "a": 1,
+   "f": "Blinking keeps your eyes moist and clean."
+  },
+  {
+   "q": "Which is the longest bone in your body?",
+   "o": [
+    "Spine",
+    "Femur (thigh)",
+    "Arm bone",
+    "Rib"
+   ],
+   "a": 1,
+   "f": "The thigh bone is the longest and one of the strongest bones."
+  },
+  {
+   "q": "Which fish is a great source of omega-3 fats?",
+   "o": [
+    "Salmon",
+    "White bread",
+    "Candy",
+    "Potato chips"
+   ],
+   "a": 0,
+   "f": "Oily fish like salmon, sardines and mackerel are rich in omega-3."
+  },
+  {
+   "q": "Which fruit is famous for its potassium?",
+   "o": [
+    "Banana",
+    "Lemon",
+    "Grape",
+    "Cherry"
+   ],
+   "a": 0,
+   "f": "Potassium helps your muscles and nerves work."
+  },
+  {
+   "q": "Which grow faster?",
+   "o": [
+    "Toenails",
+    "Fingernails",
+    "They're the same",
+    "Neither grows"
+   ],
+   "a": 1,
+   "f": "Fingernails grow faster than toenails."
+  },
+  {
+   "q": "How many chambers does the human heart have?",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "a": 2,
+   "f": "Two upper atria and two lower ventricles."
+  },
+  {
+   "q": "Where is your body's smallest muscle?",
+   "o": [
+    "Eyelid",
+    "Ear",
+    "Finger",
+    "Toe"
+   ],
+   "a": 1,
+   "f": "The tiny stapedius muscle in your ear helps protect it from loud sounds."
+  },
+  {
+   "q": "Which part of the brain helps you keep your balance?",
+   "o": [
+    "Cerebellum",
+    "Frontal lobe",
+    "Retina",
+    "Spinal cord"
+   ],
+   "a": 0,
+   "f": "Cerebellum means little brain in Latin."
+  },
+  {
+   "q": "Which drink is best for staying hydrated?",
+   "o": [
+    "Water",
+    "Soda",
+    "Energy drink",
+    "Syrup"
+   ],
+   "a": 0,
+   "f": "Plain water hydrates you without added sugar."
+  },
+  {
+   "q": "How many teeth does an adult usually have?",
+   "o": [
+    "20",
+    "28",
+    "32",
+    "40"
+   ],
+   "a": 2,
+   "f": "That includes four wisdom teeth, though many people don't have all of them."
+  },
+  {
+   "q": "What do mature red blood cells NOT have?",
+   "o": [
+    "Color",
+    "A nucleus",
+    "Iron",
+    "A shape"
+   ],
+   "a": 1,
+   "f": "No nucleus leaves more room to carry oxygen."
+  },
+  {
+   "q": "Which sense has a direct path to the brain's memory areas?",
+   "o": [
+    "Smell",
+    "Touch",
+    "Sight",
+    "Hearing"
+   ],
+   "a": 0,
+   "f": "That's why a scent can bring back an old memory in a flash."
+  },
+  {
+   "q": "Which of these is a whole grain?",
+   "o": [
+    "Oats",
+    "White rice",
+    "Sugar",
+    "Corn syrup"
+   ],
+   "a": 0,
+   "f": "Whole grains keep the fiber-rich outer layer."
+  },
+  {
+   "q": "Which vitamin is found in oranges and helps your immune system?",
+   "o": [
+    "Vitamin B12",
+    "Vitamin C",
+    "Vitamin D",
+    "Vitamin E"
+   ],
+   "a": 1,
+   "f": "Kiwis, peppers and strawberries are also full of vitamin C."
+  },
+  {
+   "q": "How long should you wash your hands with soap?",
+   "o": [
+    "5 seconds",
+    "20 seconds",
+    "2 minutes",
+    "1 second"
+   ],
+   "a": 1,
+   "f": "Sing “Happy Birthday” twice and you have it."
+  },
+  {
+   "q": "Which organ makes insulin?",
+   "o": [
+    "Liver",
+    "Pancreas",
+    "Kidney",
+    "Spleen"
+   ],
+   "a": 1,
+   "f": "Insulin helps sugar move from your blood into your cells."
+  },
+  {
+   "q": "What do your kidneys do?",
+   "o": [
+    "Pump blood",
+    "Filter blood",
+    "Digest food",
+    "Store air"
+   ],
+   "a": 1,
+   "f": "They make about one to two quarts of urine a day."
+  },
+  {
+   "q": "What is the hardest substance in your body?",
+   "o": [
+    "Bone",
+    "Tooth enamel",
+    "Nail",
+    "Cartilage"
+   ],
+   "a": 1,
+   "f": "Enamel cannot grow back, so brushing matters."
+  },
+  {
+   "q": "Which gas do we breathe in to live?",
+   "o": [
+    "Carbon dioxide",
+    "Helium",
+    "Oxygen",
+    "Neon"
+   ],
+   "a": 2,
+   "f": "About 21% of the air is oxygen."
+  },
+  {
+   "q": "What helps most against sunburn?",
+   "o": [
+    "Shade and sunscreen",
+    "Olive oil",
+    "Cold drinks",
+    "Perfume"
+   ],
+   "a": 0,
+   "f": "Put sunscreen on again every two hours."
+  },
+  {
+   "q": "What does a cardiologist look after?",
+   "o": [
+    "Skin",
+    "Heart",
+    "Teeth",
+    "Eyes"
+   ],
+   "a": 1,
+   "f": "“Cardio” comes from the Greek word for heart."
+  },
+  {
+   "q": "What does a dermatologist treat?",
+   "o": [
+    "Skin",
+    "Bones",
+    "Lungs",
+    "Ears"
+   ],
+   "a": 0,
+   "f": "They also treat hair and nail problems."
+  },
+  {
+   "q": "Which cells fight infection?",
+   "o": [
+    "Red blood cells",
+    "White blood cells",
+    "Skin cells",
+    "Fat cells"
+   ],
+   "a": 1,
+   "f": "They are your body’s defense team."
+  },
+  {
+   "q": "How long is an adult’s small intestine, roughly?",
+   "o": [
+    "3 feet",
+    "8 feet",
+    "20 feet",
+    "60 feet"
+   ],
+   "a": 2,
+   "f": "It is long, but narrow, which is why it is called small."
+  },
+  {
+   "q": "Which nutrient builds and repairs muscle most?",
+   "o": [
+    "Protein",
+    "Fiber",
+    "Water",
+    "Salt"
+   ],
+   "a": 0,
+   "f": "Beans, fish, eggs, tofu and chicken are good sources."
+  },
+  {
+   "q": "Do antibiotics work against the common cold?",
+   "o": [
+    "Yes, always",
+    "Only in winter",
+    "No",
+    "Only for kids"
+   ],
+   "a": 2,
+   "f": "Colds are caused by viruses. Antibiotics only work on bacteria."
+  },
+  {
+   "q": "What is a normal body temperature close to?",
+   "o": [
+    "88 °F",
+    "98.6 °F",
+    "108 °F",
+    "78 °F"
+   ],
+   "a": 1,
+   "f": "It changes a little during the day."
+  },
+  {
+   "q": "Which vessels carry blood away from the heart?",
+   "o": [
+    "Veins",
+    "Arteries",
+    "Nerves",
+    "Tendons"
+   ],
+   "a": 1,
+   "f": "Remember: A for artery, A for away."
+  },
+  {
+   "q": "How many lungs do most people have?",
+   "o": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "a": 1,
+   "f": "The left one is a bit smaller to make room for the heart."
+  },
+  {
+   "q": "What is the medical word for high blood pressure?",
+   "o": [
+    "Anemia",
+    "Hypertension",
+    "Asthma",
+    "Arthritis"
+   ],
+   "a": 1,
+   "f": "It often has no signs, so get it checked."
+  }
+ ],
+ "riddles": [
+  {
+   "q": "What has keys but can't open a single lock?",
+   "o": [
+    "A piano",
+    "A map",
+    "A janitor",
+    "A castle"
+   ],
+   "a": 0
+  },
+  {
+   "q": "What gets wetter the more it dries?",
+   "o": [
+    "A sponge",
+    "A towel",
+    "Rain",
+    "A fish"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What has hands but can't clap?",
+   "o": [
+    "A clock",
+    "A glove",
+    "A statue",
+    "A robot"
+   ],
+   "a": 0
+  },
+  {
+   "q": "What has a neck but no head?",
+   "o": [
+    "A giraffe",
+    "A bottle",
+    "A shirt",
+    "A guitar case"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What can you catch but never throw?",
+   "o": [
+    "A ball",
+    "A cold",
+    "A fish",
+    "A bus"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What has an eye but cannot see?",
+   "o": [
+    "A storm",
+    "A potato",
+    "A needle",
+    "All of these"
+   ],
+   "a": 3,
+   "n": "A storm, a potato and a needle all have an eye!"
+  },
+  {
+   "q": "What goes up but never comes down?",
+   "o": [
+    "A balloon",
+    "Your age",
+    "A rocket",
+    "Smoke"
+   ],
+   "a": 1
+  },
+  {
+   "q": "I'm tall when I'm young and short when I'm old. What am I?",
+   "o": [
+    "A tree",
+    "A candle",
+    "A pencil",
+    "A snowman"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What has to be broken before you can use it?",
+   "o": [
+    "An egg",
+    "A promise",
+    "A rule",
+    "A record"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Some months have 31 days. How many have 28 days?",
+   "o": [
+    "1",
+    "6",
+    "All 12",
+    "None"
+   ],
+   "a": 2,
+   "n": "Every month has at least 28 days!"
+  },
+  {
+   "q": "What is full of holes but still holds water?",
+   "o": [
+    "A bucket",
+    "A net",
+    "A sponge",
+    "A cloud"
+   ],
+   "a": 2
+  },
+  {
+   "q": "What question can you never truthfully answer yes to?",
+   "o": [
+    "Are you awake?",
+    "Are you asleep?",
+    "Are you hungry?",
+    "Are you here?"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What belongs to you, but other people use it more than you do?",
+   "o": [
+    "Your phone",
+    "Your name",
+    "Your car",
+    "Your house"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What has many teeth but can't bite?",
+   "o": [
+    "A comb",
+    "A shark",
+    "A zipper",
+    "A saw"
+   ],
+   "a": 0
+  },
+  {
+   "q": "What runs but never walks, has a mouth but never talks?",
+   "o": [
+    "A dog",
+    "A river",
+    "A clock",
+    "A road"
+   ],
+   "a": 1
+  },
+  {
+   "q": "The more you take, the more you leave behind. What are they?",
+   "o": [
+    "Photos",
+    "Footsteps",
+    "Breaths",
+    "Cookies"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What has a head and a tail but no body?",
+   "o": [
+    "A snake",
+    "A coin",
+    "A comet",
+    "A tadpole"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What can travel around the world while staying in a corner?",
+   "o": [
+    "A stamp",
+    "A spider",
+    "A satellite",
+    "A clock"
+   ],
+   "a": 0
+  },
+  {
+   "q": "What has legs but doesn't walk?",
+   "o": [
+    "A table",
+    "A snake",
+    "A fish",
+    "A worm"
+   ],
+   "a": 0
+  },
+  {
+   "q": "What gets bigger the more you take away from it?",
+   "o": [
+    "A pile",
+    "A hole",
+    "A debt",
+    "A shadow"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What can fill a room but takes up no space?",
+   "o": [
+    "Air",
+    "Light",
+    "Water",
+    "Furniture"
+   ],
+   "a": 1
+  },
+  {
+   "q": "If you drop me I'll crack, but smile at me and I'll smile back. What am I?",
+   "o": [
+    "A plate",
+    "A mirror",
+    "An egg",
+    "A phone"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What has words but never speaks?",
+   "o": [
+    "A parrot",
+    "A book",
+    "A radio",
+    "A mime"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What kind of band never plays music?",
+   "o": [
+    "A rubber band",
+    "A jazz band",
+    "A boy band",
+    "A brass band"
+   ],
+   "a": 0
+  },
+  {
+   "q": "What can you hold in your left hand but not in your right?",
+   "o": [
+    "A pen",
+    "Your right elbow",
+    "A cup",
+    "Your breath"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What has a thumb and four fingers but isn't alive?",
+   "o": [
+    "A glove",
+    "A statue",
+    "A robot",
+    "A puppet"
+   ],
+   "a": 0
+  },
+  {
+   "q": "What goes through cities and fields but never moves?",
+   "o": [
+    "A train",
+    "A road",
+    "The wind",
+    "A river"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What comes down but never goes up?",
+   "o": [
+    "An elevator",
+    "Rain",
+    "A ball",
+    "A kite"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What tastes better than it smells?",
+   "o": [
+    "Cheese",
+    "Your tongue",
+    "Coffee",
+    "Garlic"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Which building has the most stories?",
+   "o": [
+    "A skyscraper",
+    "A library",
+    "A hotel",
+    "A school"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What can you break without ever touching it?",
+   "o": [
+    "A promise",
+    "A window",
+    "A record",
+    "A bone"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Which word is spelled wrong in every dictionary?",
+   "o": [
+    "Misspelled",
+    "Wrong",
+    "Incorrect",
+    "Typo"
+   ],
+   "a": 1,
+   "n": "The word wrong is always spelled W-R-O-N-G!"
+  },
+  {
+   "q": "Which weighs more: a pound of feathers or a pound of bricks?",
+   "o": [
+    "Feathers",
+    "Bricks",
+    "They weigh the same",
+    "It depends"
+   ],
+   "a": 2
+  },
+  {
+   "q": "A rooster lays an egg on top of a roof. Which way does it roll?",
+   "o": [
+    "Left",
+    "Right",
+    "Down the middle",
+    "Roosters don't lay eggs"
+   ],
+   "a": 3
+  },
+  {
+   "q": "What has 13 hearts but no other organs?",
+   "o": [
+    "An octopus",
+    "A deck of cards",
+    "A valentine",
+    "A hospital"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What has one head, one foot and four legs?",
+   "o": [
+    "A bed",
+    "A chair",
+    "A table",
+    "A horse"
+   ],
+   "a": 0
+  },
+  {
+   "q": "What starts with T, ends with T, and has T in it?",
+   "o": [
+    "A tent",
+    "A teapot",
+    "A toast",
+    "A ticket"
+   ],
+   "a": 1
+  },
+  {
+   "q": "I beat about 100,000 times a day but never play a drum. What am I?",
+   "o": [
+    "A clock",
+    "Your heart",
+    "A metronome",
+    "Rain"
+   ],
+   "a": 1
+  },
+  {
+   "q": "I'm red or green, and one a day keeps the doctor away, they say. What am I?",
+   "o": [
+    "A cherry",
+    "An apple",
+    "A pepper",
+    "A grape"
+   ],
+   "a": 1
+  },
+  {
+   "q": "The more of me there is, the less you see. What am I?",
+   "o": [
+    "Darkness",
+    "Fog",
+    "Smoke",
+    "All of these"
+   ],
+   "a": 0
+  },
+  {
+   "q": "What has many rings but no fingers?",
+   "o": [
+    "A phone",
+    "A tree",
+    "A circus",
+    "A planet"
+   ],
+   "a": 1,
+   "n": "Trees grow a new ring every year."
+  },
+  {
+   "q": "What invention lets you look right through a wall?",
+   "o": [
+    "X-ray glasses",
+    "A window",
+    "A mirror",
+    "A camera"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What five-letter word becomes shorter when you add two letters to it?",
+   "o": [
+    "Short",
+    "Small",
+    "Brief",
+    "Quick"
+   ],
+   "a": 0,
+   "n": "Add -er to short and you get shorter!"
+  },
+  {
+   "q": "What can run, but never gets tired?",
+   "o": [
+    "A nose",
+    "A faucet",
+    "Both",
+    "Neither"
+   ],
+   "a": 2,
+   "n": "Noses and faucets both run!"
+  },
+  {
+   "q": "I beat all day but never win a race. What am I?",
+   "o": [
+    "A drum",
+    "A heart",
+    "A clock",
+    "An egg"
+   ],
+   "a": 1
+  },
+  {
+   "q": "I have a crown but I am not a king. I live in your mouth. What am I?",
+   "o": [
+    "A tooth",
+    "A tongue",
+    "A lip",
+    "A coin"
+   ],
+   "a": 0
+  },
+  {
+   "q": "I am full of holes but still hold water. What am I?",
+   "o": [
+    "A net",
+    "A sponge",
+    "A cup",
+    "A sieve"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What goes up when rain comes down?",
+   "o": [
+    "A kite",
+    "An umbrella",
+    "The sun",
+    "A leaf"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What belongs to you, but others use it more?",
+   "o": [
+    "Your phone",
+    "Your name",
+    "Your shoes",
+    "Your bed"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What has hands but cannot clap?",
+   "o": [
+    "A clock",
+    "A baby",
+    "A glove",
+    "A chair"
+   ],
+   "a": 0
+  },
+  {
+   "q": "I follow you all day but vanish in the dark. What am I?",
+   "o": [
+    "Your dog",
+    "Your shadow",
+    "Your phone",
+    "The moon"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What gets sharper the more you use it?",
+   "o": [
+    "A pencil",
+    "Your brain",
+    "A knife",
+    "A crayon"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Two in front, two behind, and one in the middle. How many ducks at least?",
+   "o": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "a": 0
+  }
+ ],
+ "iq": [
+  {
+   "q": "What comes next?",
+   "v": "2, 4, 8, 16, ?",
+   "t": "num",
+   "ans": 32,
+   "h": "Each number doubles.",
+   "e": "Each number is twice the one before it: 16 × 2 = 32."
+  },
+  {
+   "q": "What comes next?",
+   "v": "1, 1, 2, 3, 5, 8, ?",
+   "t": "num",
+   "ans": 13,
+   "h": "Add the two numbers before.",
+   "e": "Each number is the sum of the two before it: 5 + 8 = 13. This is the Fibonacci sequence."
+  },
+  {
+   "q": "What comes next?",
+   "v": "3, 6, 11, 18, 27, ?",
+   "t": "num",
+   "ans": 38,
+   "h": "Look at the gaps: +3, +5, +7…",
+   "e": "The gaps grow by 2: +3, +5, +7, +9, then +11. 27 + 11 = 38."
+  },
+  {
+   "q": "What comes next?",
+   "v": "1, 4, 9, 16, 25, ?",
+   "t": "num",
+   "ans": 36,
+   "h": "Think of 1×1, 2×2, 3×3…",
+   "e": "These are square numbers. 6 × 6 = 36."
+  },
+  {
+   "q": "What comes next?",
+   "v": "2, 6, 12, 20, 30, ?",
+   "t": "num",
+   "ans": 42,
+   "h": "Gaps: +4, +6, +8…",
+   "e": "The gaps grow by 2: +4, +6, +8, +10, +12. 30 + 12 = 42."
+  },
+  {
+   "q": "What comes next?",
+   "v": "100, 95, 85, 70, 50, ?",
+   "t": "num",
+   "ans": 25,
+   "h": "Subtract 5, then 10, then 15…",
+   "e": "Take away 5 more each time: 50 − 25 = 25."
+  },
+  {
+   "q": "What comes next?",
+   "v": "1, 2, 6, 24, 120, ?",
+   "t": "num",
+   "ans": 720,
+   "h": "Multiply by 2, then 3, then 4…",
+   "e": "× 2, × 3, × 4, × 5, then × 6. 120 × 6 = 720."
+  },
+  {
+   "q": "Crack the pattern",
+   "v": "5 + 3 = 28\n9 + 1 = 810\n8 + 6 = 214\n7 + 4 = ?",
+   "t": "num",
+   "ans": 311,
+   "h": "Try subtracting, then adding.",
+   "e": "First write the difference, then the sum. 7 − 4 = 3 and 7 + 4 = 11, so the answer is 311."
+  },
+  {
+   "q": "A + B = 76 and A − B = 38. What is A?",
+   "v": "",
+   "t": "num",
+   "ans": 57,
+   "h": "Add the two equations together.",
+   "e": "Adding them gives 2A = 114, so A = 57 (and B = 19)."
+  },
+  {
+   "q": "B + C = 60 and B − C = 40. What is B ÷ C?",
+   "v": "",
+   "t": "num",
+   "ans": 5,
+   "h": "First find B and C.",
+   "e": "B = 50 and C = 10, so B ÷ C = 5."
+  },
+  {
+   "q": "If 1 = 3, 2 = 3, 3 = 5, 4 = 4 and 5 = 4, then 6 = ?",
+   "v": "",
+   "t": "num",
+   "ans": 3,
+   "h": "Spell the numbers out.",
+   "e": "Count the letters: ONE has 3, THREE has 5, and SIX has 3."
+  },
+  {
+   "q": "If 3 lions catch 3 deer in 3 minutes, how long will 100 lions take to catch 100 deer?",
+   "v": "",
+   "t": "choice",
+   "o": [
+    "100 minutes",
+    "3 minutes",
+    "33 minutes",
+    "300 minutes"
+   ],
+   "a": 1,
+   "h": "How long does one lion take for one deer?",
+   "e": "Each lion catches one deer in 3 minutes, so 100 lions catch 100 deer in the same 3 minutes."
+  },
+  {
+   "q": "A bat and a ball cost $1.10 together. The bat costs $1.00 more than the ball. How much is the ball?",
+   "v": "",
+   "t": "choice",
+   "o": [
+    "10 cents",
+    "5 cents",
+    "1 cent",
+    "15 cents"
+   ],
+   "a": 1,
+   "h": "If the ball were 10 cents, the bat would be $1.10.",
+   "e": "Ball = 5¢ and bat = $1.05. Together that's $1.10, and the bat costs exactly $1.00 more."
+  },
+  {
+   "q": "5 machines make 5 widgets in 5 minutes. How long do 100 machines take to make 100 widgets?",
+   "v": "",
+   "t": "choice",
+   "o": [
+    "100 minutes",
+    "5 minutes",
+    "20 minutes",
+    "1 minute"
+   ],
+   "a": 1,
+   "h": "How long does one machine take for one widget?",
+   "e": "Each machine makes one widget in 5 minutes, so 100 machines make 100 widgets in 5 minutes."
+  },
+  {
+   "q": "Lily pads double every day. They cover the whole lake on day 48. On which day did they cover half the lake?",
+   "v": "",
+   "t": "num",
+   "ans": 47,
+   "h": "Think backwards one day.",
+   "e": "They double every day, so half the lake was covered just one day earlier: day 47."
+  },
+  {
+   "q": "Which is the odd one out?",
+   "v": "🍎 Apple · 🍌 Banana · 🥕 Carrot · 🥭 Mango",
+   "t": "choice",
+   "o": [
+    "Apple",
+    "Banana",
+    "Carrot",
+    "Mango"
+   ],
+   "a": 2,
+   "h": "Think fruit and vegetables.",
+   "e": "Carrot is a vegetable. The rest are fruits."
+  },
+  {
+   "q": "Which number is the odd one out?",
+   "v": "2, 3, 5, 9, 11",
+   "t": "choice",
+   "o": [
+    "2",
+    "5",
+    "9",
+    "11"
+   ],
+   "a": 2,
+   "h": "Think about prime numbers.",
+   "e": "9 = 3 × 3, so it's not prime. All the others are prime numbers."
+  },
+  {
+   "q": "Which is the odd one out?",
+   "v": "Square · Triangle · Circle · Cube",
+   "t": "choice",
+   "o": [
+    "Square",
+    "Triangle",
+    "Circle",
+    "Cube"
+   ],
+   "a": 3,
+   "h": "Flat or solid?",
+   "e": "A cube is a 3D solid. The others are flat shapes."
+  },
+  {
+   "q": "What comes next?",
+   "v": "🔺 🔵 🔺 🔵 🔺 ❓",
+   "t": "choice",
+   "o": [
+    "🔺",
+    "🔵",
+    "🟩",
+    "⭐"
+   ],
+   "a": 1,
+   "h": "It repeats every two.",
+   "e": "Triangle and circle take turns, so a circle comes next."
+  },
+  {
+   "q": "What comes next?",
+   "v": "🟥 🟥 🟦 🟥 🟥 🟦 🟥 🟥 ❓",
+   "t": "choice",
+   "o": [
+    "🟥",
+    "🟦",
+    "🟨",
+    "🟩"
+   ],
+   "a": 1,
+   "h": "Count the reds between blues.",
+   "e": "The pattern is red, red, blue. After two reds comes blue."
+  },
+  {
+   "q": "Which letter comes next?",
+   "v": "A, C, E, G, ?",
+   "t": "choice",
+   "o": [
+    "H",
+    "I",
+    "J",
+    "K"
+   ],
+   "a": 1,
+   "h": "Skip a letter each time.",
+   "e": "Every other letter: A, C, E, G, I."
+  },
+  {
+   "q": "Which letter comes next?",
+   "v": "Z, X, V, T, ?",
+   "t": "choice",
+   "o": [
+    "S",
+    "R",
+    "Q",
+    "U"
+   ],
+   "a": 1,
+   "h": "Going backwards, skipping one.",
+   "e": "Backwards through the alphabet, skipping one: Z, X, V, T, R."
+  },
+  {
+   "q": "Which letter comes next?",
+   "v": "J, F, M, A, M, J, J, ?",
+   "t": "choice",
+   "o": [
+    "A",
+    "S",
+    "J",
+    "O"
+   ],
+   "a": 0,
+   "h": "Think of the calendar.",
+   "e": "First letters of the months: January to July, then August."
+  },
+  {
+   "q": "Which letter comes next?",
+   "v": "M, T, W, T, F, S, ?",
+   "t": "choice",
+   "o": [
+    "M",
+    "S",
+    "T",
+    "W"
+   ],
+   "a": 1,
+   "h": "Think of the week.",
+   "e": "Days of the week: Monday to Saturday, then Sunday."
+  },
+  {
+   "q": "Mary's father has five daughters: Nana, Nene, Nini and Nono. What's the fifth daughter's name?",
+   "v": "",
+   "t": "choice",
+   "o": [
+    "Nunu",
+    "Nyny",
+    "Mary",
+    "Nina"
+   ],
+   "a": 2,
+   "h": "Read the first word again.",
+   "e": "It's Mary! She's one of her father's daughters."
+  },
+  {
+   "q": "A farmer has 17 sheep. All but 9 run away. How many are left?",
+   "v": "",
+   "t": "num",
+   "ans": 9,
+   "h": "All but 9…",
+   "e": "All but 9 ran away, so 9 are left."
+  },
+  {
+   "q": "How many times can you subtract 5 from 25?",
+   "v": "",
+   "t": "choice",
+   "o": [
+    "5 times",
+    "Once",
+    "4 times",
+    "Forever"
+   ],
+   "a": 1,
+   "h": "What's left after the first time?",
+   "e": "Just once. After that you're subtracting 5 from 20, not 25."
+  },
+  {
+   "q": "In a race, you pass the person in 2nd place. What place are you in now?",
+   "v": "",
+   "t": "choice",
+   "o": [
+    "1st",
+    "2nd",
+    "3rd",
+    "Last"
+   ],
+   "a": 1,
+   "h": "You took their spot.",
+   "e": "You take their place, so you're in 2nd."
+  },
+  {
+   "q": "Divide 30 by one half, then add 10. What do you get?",
+   "v": "",
+   "t": "num",
+   "ans": 70,
+   "h": "Dividing by a half is not halving.",
+   "e": "30 ÷ ½ = 60, and 60 + 10 = 70."
+  },
+  {
+   "q": "You have 3 apples and you take away 2. How many apples do YOU have?",
+   "v": "",
+   "t": "num",
+   "ans": 2,
+   "h": "Who's holding them?",
+   "e": "You took 2, so you have 2."
+  },
+  {
+   "q": "If CAT = 24 (C=3, A=1, T=20), what does DOG equal?",
+   "v": "",
+   "t": "num",
+   "ans": 26,
+   "h": "Each letter's place in the alphabet.",
+   "e": "D = 4, O = 15, G = 7. 4 + 15 + 7 = 26."
+  },
+  {
+   "q": "Which is heavier: a kilogram of feathers or a kilogram of iron?",
+   "v": "",
+   "t": "choice",
+   "o": [
+    "Feathers",
+    "Iron",
+    "They're equal",
+    "Depends on the room"
+   ],
+   "a": 2,
+   "h": "Read the units.",
+   "e": "Both weigh one kilogram."
+  },
+  {
+   "q": "A clock shows 3:15. What's the angle between the hands?",
+   "v": "🕒",
+   "t": "choice",
+   "o": [
+    "0°",
+    "7.5°",
+    "15°",
+    "90°"
+   ],
+   "a": 1,
+   "h": "The hour hand moves too.",
+   "e": "The hour hand has moved a quarter of the way from 3 to 4, which is 7.5°."
+  },
+  {
+   "q": "6 ÷ 2 × 3 = ?",
+   "v": "",
+   "t": "num",
+   "ans": 9,
+   "h": "Divide and multiply left to right.",
+   "e": "Go left to right: 6 ÷ 2 = 3, then 3 × 3 = 9."
+  },
+  {
+   "q": "Pick three balls that add up to 30.",
+   "v": "1 · 3 · 5 · 7 · 9 · 11 · 13 · 15",
+   "t": "choice",
+   "o": [
+    "It's impossible",
+    "6 + 11 + 13 (flip the 9)",
+    "15 + 15 + 0",
+    "7 + 9 + 13"
+   ],
+   "a": 1,
+   "h": "Three odd numbers always add to an odd number…",
+   "e": "Three odd numbers can't make 30. The trick is to turn the 9 upside down into a 6: 6 + 11 + 13 = 30."
+  },
+  {
+   "q": "What is half of 2 + 2?",
+   "v": "",
+   "t": "num",
+   "ans": 3,
+   "h": "Half comes first.",
+   "e": "Half of 2 is 1, then 1 + 2 = 3."
+  },
+  {
+   "q": "2 + 2 × 2 = ?",
+   "v": "",
+   "t": "num",
+   "ans": 6,
+   "h": "Multiply before you add.",
+   "e": "2 × 2 = 4 first, then 2 + 4 = 6."
+  },
+  {
+   "q": "You take one pill every half hour. You have 3 pills. How long until they're all gone?",
+   "v": "💊 💊 💊",
+   "t": "choice",
+   "o": [
+    "1½ hours",
+    "1 hour",
+    "2 hours",
+    "30 minutes"
+   ],
+   "a": 1,
+   "h": "When do you take the first one?",
+   "e": "Take one now, one at 30 minutes and one at 60 minutes: one hour."
+  },
+  {
+   "q": "2 is to 8 as 3 is to ?",
+   "v": "",
+   "t": "num",
+   "ans": 27,
+   "h": "2 × 2 × 2 = 8",
+   "e": "These are cubes: 3 × 3 × 3 = 27."
+  },
+  {
+   "q": "What comes next?",
+   "v": "7, 14, 28, 56, ?",
+   "t": "num",
+   "ans": 112,
+   "h": "Double it.",
+   "e": "Each number doubles: 56 × 2 = 112."
+  },
+  {
+   "q": "What comes next?",
+   "v": "1, 3, 6, 10, 15, ?",
+   "t": "num",
+   "ans": 21,
+   "h": "Add 2, then 3, then 4…",
+   "e": "Add one more each time: 15 + 6 = 21."
+  },
+  {
+   "q": "A girl has as many brothers as sisters. Her brother has twice as many sisters as brothers. How many children are in the family?",
+   "v": "",
+   "t": "choice",
+   "o": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "a": 2,
+   "h": "Try 4 girls.",
+   "e": "4 girls and 3 boys. Each girl has 3 sisters and 3 brothers; each boy has 4 sisters and 2 brothers."
+  },
+  {
+   "q": "What comes next?",
+   "v": "🌑 🌒 🌓 🌔 ❓",
+   "t": "choice",
+   "o": [
+    "🌕",
+    "🌑",
+    "🌘",
+    "🌗"
+   ],
+   "a": 0,
+   "h": "The moon is growing.",
+   "e": "The moon grows night by night to a full moon."
+  },
+  {
+   "q": "How many sides do 3 triangles and 2 squares have altogether?",
+   "v": "🔺🔺🔺 🟥🟥",
+   "t": "num",
+   "ans": 17,
+   "h": "3 + 3 + 3 + 4 + 4",
+   "e": "3 × 3 = 9 and 2 × 4 = 8. 9 + 8 = 17."
+  }
+ ],
+ "emojiPix": [
+  {
+   "e": [
+    "🍎",
+    "🍌",
+    "🍇",
+    "🍓"
+   ],
+   "w": "FRUIT"
+  },
+  {
+   "e": [
+    "🛏️",
+    "😴",
+    "🌙",
+    "💤"
+   ],
+   "w": "SLEEP"
+  },
+  {
+   "e": [
+    "❤️",
+    "💓",
+    "🩺",
+    "🫀"
+   ],
+   "w": "HEART"
+  },
+  {
+   "e": [
+    "🧠",
+    "💭",
+    "💡",
+    "🤔"
+   ],
+   "w": "THINK"
+  },
+  {
+   "e": [
+    "💧",
+    "🚰",
+    "🧊",
+    "🌊"
+   ],
+   "w": "WATER"
+  },
+  {
+   "e": [
+    "😂",
+    "🤣",
+    "😆",
+    "😹"
+   ],
+   "w": "LAUGH"
+  },
+  {
+   "e": [
+    "🎵",
+    "🎸",
+    "🎹",
+    "🥁"
+   ],
+   "w": "MUSIC"
+  },
+  {
+   "e": [
+    "🌧️",
+    "☔",
+    "🌂",
+    "⛈️"
+   ],
+   "w": "RAIN"
+  },
+  {
+   "e": [
+    "🐶",
+    "🐱",
+    "🐹",
+    "🐰"
+   ],
+   "w": "PETS"
+  },
+  {
+   "e": [
+    "⏰",
+    "⌚",
+    "⏳",
+    "🕰️"
+   ],
+   "w": "TIME"
+  },
+  {
+   "e": [
+    "🎂",
+    "🎈",
+    "🎁",
+    "🎉"
+   ],
+   "w": "PARTY"
+  },
+  {
+   "e": [
+    "📚",
+    "✏️",
+    "🎒",
+    "🏫"
+   ],
+   "w": "SCHOOL"
+  },
+  {
+   "e": [
+    "🌞",
+    "🏖️",
+    "🕶️",
+    "🍉"
+   ],
+   "w": "SUMMER"
+  },
+  {
+   "e": [
+    "❄️",
+    "⛄",
+    "🧣",
+    "🧤"
+   ],
+   "w": "WINTER"
+  },
+  {
+   "e": [
+    "🐝",
+    "🌸",
+    "🍯",
+    "🌼"
+   ],
+   "w": "HONEY"
+  },
+  {
+   "e": [
+    "🦷",
+    "🪥",
+    "😁",
+    "🦫"
+   ],
+   "w": "TEETH"
+  },
+  {
+   "e": [
+    "👃",
+    "🌹",
+    "🧄",
+    "🍪"
+   ],
+   "w": "SMELL"
+  },
+  {
+   "e": [
+    "👅",
+    "🍭",
+    "🍋",
+    "🧂"
+   ],
+   "w": "TASTE"
+  },
+  {
+   "e": [
+    "👂",
+    "🎧",
+    "🔊",
+    "📻"
+   ],
+   "w": "SOUND"
+  },
+  {
+   "e": [
+    "🦴",
+    "💀",
+    "🩻",
+    "🥛"
+   ],
+   "w": "BONES"
+  },
+  {
+   "e": [
+    "🌅",
+    "☕",
+    "🐓",
+    "🥐"
+   ],
+   "w": "MORNING"
+  },
+  {
+   "e": [
+    "🌙",
+    "⭐",
+    "🦉",
+    "🌃"
+   ],
+   "w": "NIGHT"
+  },
+  {
+   "e": [
+    "🎨",
+    "🖌️",
+    "🖍️",
+    "🌈"
+   ],
+   "w": "COLOR"
+  },
+  {
+   "e": [
+    "⚽",
+    "🏀",
+    "🎾",
+    "🏐"
+   ],
+   "w": "BALL"
+  },
+  {
+   "e": [
+    "🧩",
+    "🎲",
+    "♟️",
+    "🃏"
+   ],
+   "w": "GAMES"
+  },
+  {
+   "e": [
+    "🐟",
+    "🦈",
+    "🐙",
+    "🐳"
+   ],
+   "w": "OCEAN"
+  },
+  {
+   "e": [
+    "🍦",
+    "🍰",
+    "🍫",
+    "🍬"
+   ],
+   "w": "SWEET"
+  },
+  {
+   "e": [
+    "💪",
+    "🏋️",
+    "🥚",
+    "🦵"
+   ],
+   "w": "MUSCLE"
+  },
+  {
+   "e": [
+    "👟",
+    "🚶",
+    "🐕",
+    "🛣️"
+   ],
+   "w": "WALK"
+  },
+  {
+   "e": [
+    "🤧",
+    "🌡️",
+    "🤒",
+    "🍵"
+   ],
+   "w": "FLU"
+  },
+  {
+   "e": [
+    "🧃",
+    "🍹",
+    "🥤",
+    "🧋"
+   ],
+   "w": "DRINK"
+  },
+  {
+   "e": [
+    "🏔️",
+    "🥾",
+    "🎒",
+    "⛺"
+   ],
+   "w": "HIKE"
+  },
+  {
+   "e": [
+    "📱",
+    "💻",
+    "📺",
+    "🖥️"
+   ],
+   "w": "SCREEN"
+  },
+  {
+   "e": [
+    "🍳",
+    "🥘",
+    "🔪",
+    "🧑‍🍳"
+   ],
+   "w": "COOK"
+  },
+  {
+   "e": [
+    "🌳",
+    "🌲",
+    "🍃",
+    "🦌"
+   ],
+   "w": "FOREST"
+  },
+  {
+   "e": [
+    "🥗",
+    "🥑",
+    "🫐",
+    "🥦"
+   ],
+   "w": "HEALTHY"
+  },
+  {
+   "e": [
+    "🔑",
+    "🔒",
+    "🚪",
+    "🏠"
+   ],
+   "w": "KEY"
+  },
+  {
+   "e": [
+    "🚗",
+    "✈️",
+    "🧳",
+    "🗺️"
+   ],
+   "w": "TRAVEL"
+  },
+  {
+   "e": [
+    "🌶️",
+    "🔥",
+    "☀️",
+    "🍲"
+   ],
+   "w": "HOT"
+  },
+  {
+   "e": [
+    "🧘",
+    "🕯️",
+    "🌊",
+    "🍃"
+   ],
+   "w": "CALM"
+  },
+  {
+   "e": [
+    "👀",
+    "👓",
+    "🔭",
+    "🔍"
+   ],
+   "w": "LOOK"
+  },
+  {
+   "e": [
+    "🍞",
+    "🧀",
+    "🥚",
+    "🥓"
+   ],
+   "w": "BREAKFAST"
+  },
+  {
+   "e": [
+    "🎤",
+    "🎶",
+    "👩‍🎤",
+    "🎼"
+   ],
+   "w": "SING"
+  },
+  {
+   "e": [
+    "🌱",
+    "🌻",
+    "🪴",
+    "🧑‍🌾"
+   ],
+   "w": "GROW"
+  },
+  {
+   "e": [
+    "🤗",
+    "❤️",
+    "🧸",
+    "👪"
+   ],
+   "w": "HUG"
+  }
+ ],
+ "wordSearch": [
+  {
+   "theme": "Fruits",
+   "words": [
+    "APPLE",
+    "BANANA",
+    "MANGO",
+    "GRAPE",
+    "CHERRY",
+    "LEMON",
+    "PEACH",
+    "PLUM",
+    "KIWI",
+    "MELON",
+    "ORANGE",
+    "BERRY"
+   ]
+  },
+  {
+   "theme": "Veggies",
+   "words": [
+    "CARROT",
+    "PEAS",
+    "CORN",
+    "ONION",
+    "SPINACH",
+    "BEANS",
+    "KALE",
+    "TOMATO",
+    "POTATO",
+    "PEPPER",
+    "CABBAGE",
+    "LEEK"
+   ]
+  },
+  {
+   "theme": "Your Body",
+   "words": [
+    "HEART",
+    "LUNGS",
+    "BRAIN",
+    "LIVER",
+    "BONES",
+    "SKIN",
+    "MUSCLE",
+    "BLOOD",
+    "NERVES",
+    "KIDNEY",
+    "STOMACH",
+    "SPINE"
+   ]
+  },
+  {
+   "theme": "Brain Power",
+   "words": [
+    "NEURON",
+    "MEMORY",
+    "FOCUS",
+    "DREAM",
+    "THINK",
+    "LEARN",
+    "SLEEP",
+    "SENSE",
+    "IDEA",
+    "LOGIC",
+    "NERVE",
+    "CORTEX"
+   ]
+  },
+  {
+   "theme": "Healthy Habits",
+   "words": [
+    "WALK",
+    "WATER",
+    "SLEEP",
+    "SMILE",
+    "STRETCH",
+    "RELAX",
+    "LAUGH",
+    "DANCE",
+    "SWIM",
+    "BREATHE",
+    "READ",
+    "REST"
+   ]
+  },
+  {
+   "theme": "Sports",
+   "words": [
+    "TENNIS",
+    "SOCCER",
+    "GOLF",
+    "RUGBY",
+    "HOCKEY",
+    "CRICKET",
+    "YOGA",
+    "SKIING",
+    "BOXING",
+    "CYCLING",
+    "ROWING",
+    "KARATE"
+   ]
+  },
+  {
+   "theme": "Happy Feelings",
+   "words": [
+    "HAPPY",
+    "CALM",
+    "PROUD",
+    "BRAVE",
+    "KIND",
+    "JOY",
+    "HOPE",
+    "LOVE",
+    "CHEER",
+    "GLAD",
+    "PEACE",
+    "GRATEFUL"
+   ]
+  },
+  {
+   "theme": "Breakfast",
+   "words": [
+    "TOAST",
+    "EGGS",
+    "OATS",
+    "JUICE",
+    "MILK",
+    "HONEY",
+    "YOGURT",
+    "BAGEL",
+    "MUFFIN",
+    "CEREAL",
+    "PANCAKE",
+    "COFFEE"
+   ]
+  },
+  {
+   "theme": "Nature",
+   "words": [
+    "TREE",
+    "RIVER",
+    "CLOUD",
+    "OCEAN",
+    "FLOWER",
+    "FOREST",
+    "SUNSHINE",
+    "RAIN",
+    "LEAF",
+    "BIRD",
+    "STONE",
+    "MEADOW"
+   ]
+  },
+  {
+   "theme": "Five Senses",
+   "words": [
+    "SIGHT",
+    "SOUND",
+    "SMELL",
+    "TASTE",
+    "TOUCH",
+    "EYES",
+    "EARS",
+    "NOSE",
+    "TONGUE",
+    "SKIN",
+    "HEAR",
+    "FEEL"
+   ]
+  },
+  {
+   "theme": "Kitchen",
+   "words": [
+    "SPOON",
+    "FORK",
+    "KNIFE",
+    "PLATE",
+    "BOWL",
+    "CUP",
+    "OVEN",
+    "PAN",
+    "KETTLE",
+    "APRON",
+    "LADLE",
+    "WHISK"
+   ]
+  },
+  {
+   "theme": "Garden",
+   "words": [
+    "SEED",
+    "SOIL",
+    "ROOT",
+    "BLOOM",
+    "ROSE",
+    "TULIP",
+    "DAISY",
+    "HOSE",
+    "RAKE",
+    "SHOVEL",
+    "SPROUT",
+    "BEE"
+   ]
+  }
+ ],
+ "matchsticks": [
+  {
+   "q": "4-2=3",
+   "a": "4-2=2"
+  },
+  {
+   "q": "8-6=3",
+   "a": "8-6=2"
+  },
+  {
+   "q": "6-7=2",
+   "a": "9-7=2"
+  },
+  {
+   "q": "5+8=9",
+   "a": "9+0=9"
+  },
+  {
+   "q": "1+9=7",
+   "a": "1+6=7"
+  },
+  {
+   "q": "1+6=5",
+   "a": "1+5=6"
+  },
+  {
+   "q": "7-1=2",
+   "a": "1+1=2"
+  },
+  {
+   "q": "8+0=6",
+   "a": "8-0=8"
+  },
+  {
+   "q": "9-8=5",
+   "a": "9-0=9"
+  },
+  {
+   "q": "5-5=9",
+   "a": "5-5=0"
+  },
+  {
+   "q": "0-5=1",
+   "a": "6-5=1"
+  },
+  {
+   "q": "8-1=1",
+   "a": "0+1=1"
+  },
+  {
+   "q": "3-3=6",
+   "a": "3-3=0"
+  },
+  {
+   "q": "7-7=9",
+   "a": "7-7=0"
+  },
+  {
+   "q": "9+7=1",
+   "a": "8-7=1"
+  },
+  {
+   "q": "8-0=1",
+   "a": "9-8=1"
+  },
+  {
+   "q": "5+8=6",
+   "a": "6+0=6"
+  },
+  {
+   "q": "5+3=3",
+   "a": "6-3=3"
+  },
+  {
+   "q": "2-6=7",
+   "a": "2+5=7"
+  },
+  {
+   "q": "2+3=4",
+   "a": "2+2=4"
+  },
+  {
+   "q": "6+5=5",
+   "a": "0+5=5"
+  },
+  {
+   "q": "0-8=9",
+   "a": "0+9=9"
+  },
+  {
+   "q": "2+6=1",
+   "a": "2+5=7"
+  },
+  {
+   "q": "5+1=4",
+   "a": "3+1=4"
+  },
+  {
+   "q": "1-6=2",
+   "a": "7-5=2"
+  },
+  {
+   "q": "6-2=3",
+   "a": "6-3=3"
+  },
+  {
+   "q": "8+9=3",
+   "a": "0+9=9"
+  },
+  {
+   "q": "0+7=1",
+   "a": "8-7=1"
+  },
+  {
+   "q": "7-1=0",
+   "a": "7-1=6"
+  },
+  {
+   "q": "0-8=2",
+   "a": "8-6=2"
+  },
+  {
+   "q": "7+5=5",
+   "a": "1+5=6"
+  },
+  {
+   "q": "1+9=8",
+   "a": "1+8=9"
+  },
+  {
+   "q": "9-9=6",
+   "a": "9-9=0"
+  },
+  {
+   "q": "4+9=4",
+   "a": "4+0=4"
+  },
+  {
+   "q": "2+1=4",
+   "a": "3+1=4"
+  },
+  {
+   "q": "5+5=1",
+   "a": "6-5=1"
+  },
+  {
+   "q": "5+4=0",
+   "a": "5+4=9"
+  },
+  {
+   "q": "9+6=2",
+   "a": "8-6=2"
+  },
+  {
+   "q": "4-1=5",
+   "a": "4-1=3"
+  },
+  {
+   "q": "7+8=3",
+   "a": "1+8=9"
+  },
+  {
+   "q": "3+7=2",
+   "a": "9-7=2"
+  },
+  {
+   "q": "5+4=7",
+   "a": "3+4=7"
+  },
+  {
+   "q": "9-3=3",
+   "a": "6-3=3"
+  },
+  {
+   "q": "4+5=6",
+   "a": "4+5=9"
+  },
+  {
+   "q": "5+6=9",
+   "a": "3+6=9"
+  },
+  {
+   "q": "2+1=2",
+   "a": "2+1=3"
+  },
+  {
+   "q": "2+7=6",
+   "a": "2+7=9"
+  },
+  {
+   "q": "2-9=7",
+   "a": "2+5=7"
+  },
+  {
+   "q": "5-2=1",
+   "a": "3-2=1"
+  },
+  {
+   "q": "7+5=1",
+   "a": "7-6=1"
+  },
+  {
+   "q": "4-1=2",
+   "a": "4-1=3"
+  },
+  {
+   "q": "4+5=7",
+   "a": "4+3=7"
+  },
+  {
+   "q": "7-4=2",
+   "a": "7-4=3"
+  },
+  {
+   "q": "8-3=6",
+   "a": "8-2=6"
+  },
+  {
+   "q": "1+5=0",
+   "a": "1+5=6"
+  },
+  {
+   "q": "8+9=0",
+   "a": "8-8=0"
+  },
+  {
+   "q": "8-3=9",
+   "a": "6+3=9"
+  },
+  {
+   "q": "0-5=6",
+   "a": "0+5=5"
+  },
+  {
+   "q": "0-6=8",
+   "a": "0+6=6"
+  },
+  {
+   "q": "6-5=3",
+   "a": "6-3=3"
+  },
+  {
+   "q": "9+1=1",
+   "a": "0+1=1"
+  },
+  {
+   "q": "5+1=0",
+   "a": "5+1=6"
+  },
+  {
+   "q": "6-5=8",
+   "a": "6-6=0"
+  },
+  {
+   "q": "9-1=4",
+   "a": "3+1=4"
+  },
+  {
+   "q": "1+5=9",
+   "a": "1+5=6"
+  },
+  {
+   "q": "6-9=3",
+   "a": "8-5=3"
+  },
+  {
+   "q": "9-0=5",
+   "a": "5+0=5"
+  },
+  {
+   "q": "6-8=5",
+   "a": "6-0=6"
+  },
+  {
+   "q": "8+2=0",
+   "a": "6+2=8"
+  },
+  {
+   "q": "5+7=7",
+   "a": "6+1=7"
+  },
+  {
+   "q": "2+8=6",
+   "a": "2+6=8"
+  },
+  {
+   "q": "8-0=2",
+   "a": "8-6=2"
+  },
+  {
+   "q": "0+1=8",
+   "a": "8+1=9"
+  },
+  {
+   "q": "8+2=6",
+   "a": "6+2=8"
+  },
+  {
+   "q": "7-8=1",
+   "a": "7-0=7"
+  },
+  {
+   "q": "9+4=5",
+   "a": "5+4=9"
+  },
+  {
+   "q": "3-4=6",
+   "a": "9-4=5"
+  },
+  {
+   "q": "6-5=9",
+   "a": "8-5=3"
+  },
+  {
+   "q": "2-9=2",
+   "a": "2-0=2"
+  },
+  {
+   "q": "0-4=2",
+   "a": "6-4=2"
+  },
+  {
+   "q": "4-1=6",
+   "a": "4+1=5"
+  },
+  {
+   "q": "6+4=5",
+   "a": "5+4=9"
+  },
+  {
+   "q": "6-3=5",
+   "a": "6-3=3"
+  },
+  {
+   "q": "0-0=8",
+   "a": "0+0=0"
+  },
+  {
+   "q": "8-9=9",
+   "a": "0+9=9"
+  },
+  {
+   "q": "0-1=7",
+   "a": "0+1=1"
+  },
+  {
+   "q": "0-4=5",
+   "a": "9-4=5"
+  },
+  {
+   "q": "5-1=9",
+   "a": "6-1=5"
+  },
+  {
+   "q": "9-7=0",
+   "a": "9-1=8"
+  },
+  {
+   "q": "9+8=5",
+   "a": "9+0=9"
+  },
+  {
+   "q": "0+3=17",
+   "a": "8+3=11"
+  },
+  {
+   "q": "7+9=10",
+   "a": "7+9=16"
+  },
+  {
+   "q": "6-9=19",
+   "a": "6+9=15"
+  },
+  {
+   "q": "8+9=16",
+   "a": "9+9=18"
+  },
+  {
+   "q": "2+8=11",
+   "a": "3+8=11"
+  },
+  {
+   "q": "5+7=19",
+   "a": "6+7=13"
+  },
+  {
+   "q": "3-8=17",
+   "a": "3+8=11"
+  },
+  {
+   "q": "1+9=18",
+   "a": "7+9=16"
+  },
+  {
+   "q": "9+0=15",
+   "a": "9+6=15"
+  },
+  {
+   "q": "8+5=18",
+   "a": "9+9=18"
+  },
+  {
+   "q": "6-5=17",
+   "a": "6+5=11"
+  },
+  {
+   "q": "8+9=10",
+   "a": "9+9=18"
+  },
+  {
+   "q": "9+4=12",
+   "a": "9+4=13"
+  },
+  {
+   "q": "7+3=19",
+   "a": "7+3=10"
+  },
+  {
+   "q": "1-8=10",
+   "a": "1+9=10"
+  },
+  {
+   "q": "9+3=13",
+   "a": "9+3=12"
+  },
+  {
+   "q": "8-5=11",
+   "a": "6+5=11"
+  },
+  {
+   "q": "0+9=18",
+   "a": "9+9=18"
+  },
+  {
+   "q": "8-6=15",
+   "a": "9+6=15"
+  },
+  {
+   "q": "7-4=17",
+   "a": "7+4=11"
+  },
+  {
+   "q": "9+1=12",
+   "a": "5+7=12"
+  },
+  {
+   "q": "6+3=11",
+   "a": "6+5=11"
+  },
+  {
+   "q": "5+5=16",
+   "a": "5+5=10"
+  },
+  {
+   "q": "5+8=11",
+   "a": "3+8=11"
+  },
+  {
+   "q": "8-7=13",
+   "a": "6+7=13"
+  },
+  {
+   "q": "5+7=13",
+   "a": "5+7=12"
+  },
+  {
+   "q": "9+0=18",
+   "a": "9+9=18"
+  },
+  {
+   "q": "0+5=19",
+   "a": "8+5=13"
+  },
+  {
+   "q": "7-3=18",
+   "a": "7+3=10"
+  },
+  {
+   "q": "5-8=19",
+   "a": "5+8=13"
+  },
+  {
+   "q": "9+3=17",
+   "a": "8+3=11"
+  },
+  {
+   "q": "8-9=11",
+   "a": "8+3=11"
+  },
+  {
+   "q": "6+4=16",
+   "a": "6+4=10"
+  },
+  {
+   "q": "4+5=18",
+   "a": "4+6=10"
+  },
+  {
+   "q": "4-9=19",
+   "a": "4+9=13"
+  },
+  {
+   "q": "8+1=13",
+   "a": "6+7=13"
+  },
+  {
+   "q": "9+0=13",
+   "a": "5+8=13"
+  },
+  {
+   "q": "6+0=15",
+   "a": "6+9=15"
+  },
+  {
+   "q": "9+3=11",
+   "a": "9+2=11"
+  },
+  {
+   "q": "9+5=16",
+   "a": "9+6=15"
+  },
+  {
+   "q": "7+9=13",
+   "a": "7+6=13"
+  },
+  {
+   "q": "3+4=19",
+   "a": "9+4=13"
+  },
+  {
+   "q": "5+0=11",
+   "a": "5+6=11"
+  },
+  {
+   "q": "5+5=19",
+   "a": "5+5=10"
+  },
+  {
+   "q": "9+7=10",
+   "a": "9+7=16"
+  },
+  {
+   "q": "8+0=18",
+   "a": "8+8=16"
+  },
+  {
+   "q": "7+3=12",
+   "a": "7+5=12"
+  },
+  {
+   "q": "3+8=18",
+   "a": "9+9=18"
+  },
+  {
+   "q": "5+9=16",
+   "a": "6+9=15"
+  },
+  {
+   "q": "7-6=19",
+   "a": "7+6=13"
+  },
+  {
+   "q": "4+1=17",
+   "a": "4+7=11"
+  },
+  {
+   "q": "3-7=18",
+   "a": "3+7=10"
+  },
+  {
+   "q": "0+6=12",
+   "a": "6+6=12"
+  },
+  {
+   "q": "2+8=19",
+   "a": "2+8=10"
+  },
+  {
+   "q": "9+1=18",
+   "a": "9+7=16"
+  },
+  {
+   "q": "5+6=16",
+   "a": "9+6=15"
+  },
+  {
+   "q": "8+9=18",
+   "a": "8+8=16"
+  },
+  {
+   "q": "6+7=15",
+   "a": "6+7=13"
+  },
+  {
+   "q": "9+4=15",
+   "a": "9+4=13"
+  },
+  {
+   "q": "1+9=19",
+   "a": "1+9=10"
+  },
+  {
+   "q": "6-9=11",
+   "a": "6+5=11"
+  },
+  {
+   "q": "8-5=14",
+   "a": "9+5=14"
+  },
+  {
+   "q": "9-6=14",
+   "a": "9+5=14"
+  },
+  {
+   "q": "7+5=18",
+   "a": "7+9=16"
+  },
+  {
+   "q": "3+2=17",
+   "a": "9+2=11"
+  },
+  {
+   "q": "6+4=13",
+   "a": "9+4=13"
+  },
+  {
+   "q": "8+5=11",
+   "a": "8+3=11"
+  },
+  {
+   "q": "0+3=12",
+   "a": "9+3=12"
+  },
+  {
+   "q": "3+0=12",
+   "a": "3+9=12"
+  },
+  {
+   "q": "3+0=17",
+   "a": "3+8=11"
+  },
+  {
+   "q": "8+4=13",
+   "a": "8+4=12"
+  },
+  {
+   "q": "6+8=18",
+   "a": "8+8=16"
+  },
+  {
+   "q": "6+0=13",
+   "a": "5+8=13"
+  },
+  {
+   "q": "8-6=13",
+   "a": "8+5=13"
+  },
+  {
+   "q": "9+1=19",
+   "a": "9+1=10"
+  },
+  {
+   "q": "4+0=10",
+   "a": "4+6=10"
+  },
+  {
+   "q": "8-1=10",
+   "a": "9+1=10"
+  },
+  {
+   "q": "7+5=13",
+   "a": "7+5=12"
+  },
+  {
+   "q": "6-5=10",
+   "a": "5+5=10"
+  },
+  {
+   "q": "1+5=18",
+   "a": "1+9=10"
+  },
+  {
+   "q": "5+0=14",
+   "a": "5+9=14"
+  },
+  {
+   "q": "9+7=13",
+   "a": "6+7=13"
+  },
+  {
+   "q": "4+5=19",
+   "a": "4+9=13"
+  },
+  {
+   "q": "5+3=10",
+   "a": "5+5=10"
+  },
+  {
+   "q": "8+3=18",
+   "a": "9+9=18"
+  },
+  {
+   "q": "8-2=11",
+   "a": "9+2=11"
+  },
+  {
+   "q": "5-8=14",
+   "a": "5+9=14"
+  },
+  {
+   "q": "5+2=17",
+   "a": "9+2=11"
+  },
+  {
+   "q": "5-6=17",
+   "a": "5+6=11"
+  },
+  {
+   "q": "4+6=16",
+   "a": "4+6=10"
+  },
+  {
+   "q": "5+8=18",
+   "a": "9+9=18"
+  },
+  {
+   "q": "4+6=19",
+   "a": "4+6=10"
+  },
+  {
+   "q": "8-9=18",
+   "a": "9+9=18"
+  },
+  {
+   "q": "6-8=12",
+   "a": "6+6=12"
+  },
+  {
+   "q": "9+6=11",
+   "a": "3+8=11"
+  },
+  {
+   "q": "5+0=19",
+   "a": "5+8=13"
+  },
+  {
+   "q": "4+6=13",
+   "a": "4+9=13"
+  },
+  {
+   "q": "4+9=12",
+   "a": "4+9=13"
+  },
+  {
+   "q": "7+6=19",
+   "a": "7+8=15"
+  },
+  {
+   "q": "4+9=15",
+   "a": "4+9=13"
+  },
+  {
+   "q": "4+0=13",
+   "a": "4+9=13"
+  },
+  {
+   "q": "9+8=16",
+   "a": "9+9=18"
+  },
+  {
+   "q": "8-4=10",
+   "a": "6+4=10"
+  },
+  {
+   "q": "0+6=13",
+   "a": "8+5=13"
+  },
+  {
+   "q": "0+9=11",
+   "a": "8+3=11"
+  },
+  {
+   "q": "6-7=19",
+   "a": "6+7=13"
+  },
+  {
+   "q": "6+3=12",
+   "a": "9+3=12"
+  },
+  {
+   "q": "7+0=13",
+   "a": "7+6=13"
+  },
+  {
+   "q": "9-6=11",
+   "a": "5+6=11"
+  },
+  {
+   "q": "8-9=13",
+   "a": "8+5=13"
+  }
+ ],
+ "blocks": [
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     1,
+     1,
+     3,
+     "h"
+    ],
+    [
+     4,
+     0,
+     2,
+     "h"
+    ],
+    [
+     3,
+     4,
+     2,
+     "v"
+    ],
+    [
+     4,
+     2,
+     2,
+     "h"
+    ],
+    [
+     2,
+     3,
+     2,
+     "v"
+    ],
+    [
+     0,
+     4,
+     2,
+     "h"
+    ]
+   ],
+   "min": 3
+  },
+  {
+   "v": [
+    [
+     2,
+     2,
+     2,
+     "h"
+    ],
+    [
+     3,
+     2,
+     3,
+     "v"
+    ],
+    [
+     3,
+     0,
+     2,
+     "v"
+    ],
+    [
+     1,
+     3,
+     3,
+     "h"
+    ],
+    [
+     0,
+     0,
+     2,
+     "h"
+    ],
+    [
+     3,
+     4,
+     3,
+     "v"
+    ],
+    [
+     4,
+     5,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "h"
+    ],
+    [
+     2,
+     1,
+     3,
+     "v"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     5,
+     0,
+     2,
+     "h"
+    ],
+    [
+     1,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     3,
+     2,
+     "v"
+    ]
+   ],
+   "min": 3
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     2,
+     2,
+     "h"
+    ],
+    [
+     3,
+     4,
+     2,
+     "v"
+    ],
+    [
+     4,
+     0,
+     2,
+     "v"
+    ],
+    [
+     1,
+     5,
+     3,
+     "v"
+    ],
+    [
+     3,
+     2,
+     2,
+     "h"
+    ],
+    [
+     1,
+     2,
+     2,
+     "v"
+    ],
+    [
+     0,
+     3,
+     2,
+     "v"
+    ],
+    [
+     5,
+     2,
+     3,
+     "h"
+    ],
+    [
+     0,
+     0,
+     2,
+     "v"
+    ],
+    [
+     4,
+     1,
+     2,
+     "v"
+    ]
+   ],
+   "min": 3
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     3,
+     2,
+     2,
+     "h"
+    ],
+    [
+     1,
+     5,
+     2,
+     "v"
+    ],
+    [
+     0,
+     0,
+     3,
+     "h"
+    ],
+    [
+     1,
+     2,
+     2,
+     "h"
+    ],
+    [
+     3,
+     0,
+     2,
+     "h"
+    ],
+    [
+     5,
+     2,
+     3,
+     "h"
+    ],
+    [
+     0,
+     4,
+     2,
+     "h"
+    ],
+    [
+     5,
+     0,
+     2,
+     "h"
+    ],
+    [
+     3,
+     4,
+     2,
+     "h"
+    ]
+   ],
+   "min": 3
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     3,
+     "v"
+    ],
+    [
+     3,
+     0,
+     2,
+     "h"
+    ],
+    [
+     1,
+     1,
+     3,
+     "h"
+    ],
+    [
+     3,
+     5,
+     3,
+     "v"
+    ],
+    [
+     3,
+     2,
+     2,
+     "v"
+    ],
+    [
+     2,
+     3,
+     3,
+     "v"
+    ],
+    [
+     5,
+     1,
+     2,
+     "h"
+    ]
+   ],
+   "min": 3
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     1,
+     3,
+     2,
+     "h"
+    ],
+    [
+     5,
+     0,
+     2,
+     "h"
+    ],
+    [
+     5,
+     2,
+     2,
+     "h"
+    ],
+    [
+     0,
+     2,
+     2,
+     "v"
+    ],
+    [
+     0,
+     5,
+     2,
+     "v"
+    ],
+    [
+     3,
+     3,
+     2,
+     "h"
+    ],
+    [
+     4,
+     2,
+     2,
+     "h"
+    ],
+    [
+     2,
+     2,
+     2,
+     "v"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ]
+   ],
+   "min": 3
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     3,
+     0,
+     2,
+     "v"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     1,
+     1,
+     2,
+     "h"
+    ],
+    [
+     2,
+     4,
+     3,
+     "v"
+    ],
+    [
+     5,
+     2,
+     2,
+     "h"
+    ],
+    [
+     2,
+     3,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     3,
+     "h"
+    ],
+    [
+     3,
+     1,
+     3,
+     "v"
+    ],
+    [
+     0,
+     0,
+     2,
+     "h"
+    ],
+    [
+     0,
+     5,
+     2,
+     "v"
+    ],
+    [
+     3,
+     2,
+     2,
+     "v"
+    ]
+   ],
+   "min": 4
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     3,
+     3,
+     2,
+     "v"
+    ],
+    [
+     0,
+     5,
+     3,
+     "v"
+    ],
+    [
+     2,
+     4,
+     2,
+     "v"
+    ],
+    [
+     0,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     0,
+     2,
+     "h"
+    ],
+    [
+     3,
+     0,
+     3,
+     "h"
+    ],
+    [
+     4,
+     4,
+     2,
+     "v"
+    ],
+    [
+     0,
+     3,
+     2,
+     "h"
+    ],
+    [
+     5,
+     1,
+     2,
+     "h"
+    ]
+   ],
+   "min": 4
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     5,
+     3,
+     2,
+     "h"
+    ],
+    [
+     3,
+     1,
+     2,
+     "h"
+    ],
+    [
+     0,
+     3,
+     2,
+     "h"
+    ],
+    [
+     2,
+     4,
+     2,
+     "v"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ],
+    [
+     3,
+     0,
+     2,
+     "v"
+    ],
+    [
+     1,
+     5,
+     2,
+     "v"
+    ],
+    [
+     0,
+     1,
+     2,
+     "h"
+    ],
+    [
+     5,
+     1,
+     2,
+     "h"
+    ],
+    [
+     1,
+     0,
+     3,
+     "h"
+    ]
+   ],
+   "min": 4
+  },
+  {
+   "v": [
+    [
+     2,
+     2,
+     2,
+     "h"
+    ],
+    [
+     5,
+     3,
+     2,
+     "h"
+    ],
+    [
+     3,
+     1,
+     3,
+     "h"
+    ],
+    [
+     1,
+     4,
+     2,
+     "v"
+    ],
+    [
+     1,
+     0,
+     3,
+     "h"
+    ],
+    [
+     4,
+     1,
+     2,
+     "v"
+    ],
+    [
+     0,
+     5,
+     3,
+     "v"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ]
+   ],
+   "min": 4
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     3,
+     1,
+     3,
+     "v"
+    ],
+    [
+     3,
+     4,
+     3,
+     "v"
+    ],
+    [
+     3,
+     3,
+     2,
+     "v"
+    ],
+    [
+     2,
+     0,
+     3,
+     "v"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     4,
+     5,
+     2,
+     "v"
+    ],
+    [
+     0,
+     3,
+     2,
+     "h"
+    ],
+    [
+     1,
+     3,
+     2,
+     "v"
+    ],
+    [
+     1,
+     1,
+     2,
+     "h"
+    ]
+   ],
+   "min": 4
+  },
+  {
+   "v": [
+    [
+     2,
+     2,
+     2,
+     "h"
+    ],
+    [
+     1,
+     4,
+     2,
+     "v"
+    ],
+    [
+     3,
+     1,
+     3,
+     "h"
+    ],
+    [
+     5,
+     0,
+     2,
+     "h"
+    ],
+    [
+     1,
+     2,
+     2,
+     "h"
+    ],
+    [
+     0,
+     3,
+     2,
+     "h"
+    ],
+    [
+     2,
+     0,
+     2,
+     "v"
+    ],
+    [
+     5,
+     3,
+     3,
+     "h"
+    ],
+    [
+     4,
+     3,
+     2,
+     "h"
+    ],
+    [
+     3,
+     5,
+     2,
+     "v"
+    ],
+    [
+     1,
+     5,
+     2,
+     "v"
+    ],
+    [
+     1,
+     0,
+     2,
+     "h"
+    ]
+   ],
+   "min": 4
+  },
+  {
+   "v": [
+    [
+     2,
+     2,
+     2,
+     "h"
+    ],
+    [
+     3,
+     1,
+     2,
+     "h"
+    ],
+    [
+     4,
+     0,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "v"
+    ],
+    [
+     0,
+     0,
+     3,
+     "v"
+    ],
+    [
+     1,
+     4,
+     2,
+     "v"
+    ],
+    [
+     5,
+     1,
+     2,
+     "h"
+    ],
+    [
+     3,
+     4,
+     2,
+     "h"
+    ],
+    [
+     1,
+     5,
+     2,
+     "v"
+    ],
+    [
+     4,
+     2,
+     2,
+     "h"
+    ],
+    [
+     0,
+     1,
+     2,
+     "v"
+    ],
+    [
+     5,
+     3,
+     3,
+     "h"
+    ],
+    [
+     0,
+     4,
+     2,
+     "h"
+    ]
+   ],
+   "min": 5
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     0,
+     3,
+     2,
+     "h"
+    ],
+    [
+     5,
+     3,
+     2,
+     "h"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ],
+    [
+     4,
+     0,
+     2,
+     "h"
+    ],
+    [
+     5,
+     0,
+     2,
+     "h"
+    ],
+    [
+     3,
+     3,
+     3,
+     "h"
+    ],
+    [
+     1,
+     4,
+     2,
+     "v"
+    ],
+    [
+     0,
+     0,
+     2,
+     "v"
+    ],
+    [
+     0,
+     1,
+     2,
+     "h"
+    ],
+    [
+     3,
+     0,
+     3,
+     "h"
+    ]
+   ],
+   "min": 5
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     3,
+     1,
+     2,
+     "v"
+    ],
+    [
+     3,
+     0,
+     2,
+     "v"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     2,
+     4,
+     2,
+     "v"
+    ],
+    [
+     5,
+     2,
+     2,
+     "h"
+    ],
+    [
+     3,
+     2,
+     2,
+     "v"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ],
+    [
+     1,
+     4,
+     2,
+     "h"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     1,
+     3,
+     2,
+     "v"
+    ]
+   ],
+   "min": 5
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     1,
+     1,
+     2,
+     "h"
+    ],
+    [
+     3,
+     1,
+     2,
+     "v"
+    ],
+    [
+     1,
+     3,
+     2,
+     "v"
+    ],
+    [
+     3,
+     5,
+     2,
+     "v"
+    ],
+    [
+     5,
+     1,
+     3,
+     "h"
+    ],
+    [
+     3,
+     0,
+     3,
+     "v"
+    ],
+    [
+     0,
+     2,
+     3,
+     "h"
+    ],
+    [
+     1,
+     4,
+     2,
+     "v"
+    ],
+    [
+     3,
+     2,
+     2,
+     "v"
+    ],
+    [
+     1,
+     5,
+     2,
+     "v"
+    ],
+    [
+     3,
+     4,
+     3,
+     "v"
+    ],
+    [
+     1,
+     0,
+     2,
+     "v"
+    ]
+   ],
+   "min": 5
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     1,
+     0,
+     3,
+     "v"
+    ],
+    [
+     1,
+     3,
+     2,
+     "h"
+    ],
+    [
+     4,
+     5,
+     2,
+     "v"
+    ],
+    [
+     3,
+     1,
+     2,
+     "h"
+    ],
+    [
+     4,
+     2,
+     2,
+     "h"
+    ],
+    [
+     5,
+     1,
+     2,
+     "h"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     0,
+     1,
+     2,
+     "h"
+    ],
+    [
+     2,
+     4,
+     2,
+     "v"
+    ],
+    [
+     1,
+     1,
+     2,
+     "h"
+    ],
+    [
+     0,
+     3,
+     3,
+     "h"
+    ]
+   ],
+   "min": 5
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     1,
+     0,
+     2,
+     "v"
+    ],
+    [
+     1,
+     3,
+     2,
+     "h"
+    ],
+    [
+     2,
+     4,
+     2,
+     "v"
+    ],
+    [
+     4,
+     2,
+     2,
+     "h"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ],
+    [
+     0,
+     0,
+     2,
+     "h"
+    ],
+    [
+     3,
+     0,
+     2,
+     "h"
+    ],
+    [
+     5,
+     2,
+     3,
+     "h"
+    ],
+    [
+     1,
+     1,
+     2,
+     "h"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ]
+   ],
+   "min": 5
+  },
+  {
+   "v": [
+    [
+     2,
+     2,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     2,
+     "h"
+    ],
+    [
+     0,
+     0,
+     2,
+     "h"
+    ],
+    [
+     2,
+     4,
+     2,
+     "v"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ],
+    [
+     5,
+     1,
+     2,
+     "h"
+    ],
+    [
+     0,
+     2,
+     2,
+     "h"
+    ],
+    [
+     3,
+     2,
+     2,
+     "v"
+    ],
+    [
+     1,
+     2,
+     2,
+     "h"
+    ]
+   ],
+   "min": 6
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     1,
+     0,
+     2,
+     "h"
+    ],
+    [
+     3,
+     3,
+     2,
+     "h"
+    ],
+    [
+     2,
+     0,
+     2,
+     "v"
+    ],
+    [
+     3,
+     2,
+     2,
+     "v"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     1,
+     5,
+     3,
+     "v"
+    ],
+    [
+     1,
+     2,
+     2,
+     "h"
+    ],
+    [
+     4,
+     3,
+     2,
+     "v"
+    ]
+   ],
+   "min": 6
+  },
+  {
+   "v": [
+    [
+     2,
+     2,
+     2,
+     "h"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ],
+    [
+     4,
+     0,
+     3,
+     "h"
+    ],
+    [
+     0,
+     3,
+     3,
+     "h"
+    ],
+    [
+     1,
+     1,
+     2,
+     "h"
+    ],
+    [
+     4,
+     3,
+     2,
+     "v"
+    ],
+    [
+     3,
+     0,
+     2,
+     "h"
+    ],
+    [
+     1,
+     0,
+     2,
+     "v"
+    ],
+    [
+     1,
+     5,
+     3,
+     "v"
+    ]
+   ],
+   "min": 6
+  },
+  {
+   "v": [
+    [
+     2,
+     2,
+     2,
+     "h"
+    ],
+    [
+     0,
+     1,
+     2,
+     "v"
+    ],
+    [
+     2,
+     4,
+     3,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "v"
+    ],
+    [
+     3,
+     1,
+     2,
+     "h"
+    ],
+    [
+     0,
+     3,
+     2,
+     "v"
+    ],
+    [
+     1,
+     4,
+     2,
+     "h"
+    ],
+    [
+     3,
+     5,
+     2,
+     "v"
+    ],
+    [
+     5,
+     2,
+     2,
+     "h"
+    ],
+    [
+     4,
+     1,
+     2,
+     "v"
+    ],
+    [
+     0,
+     0,
+     3,
+     "v"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ]
+   ],
+   "min": 6
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     2,
+     4,
+     2,
+     "v"
+    ],
+    [
+     3,
+     0,
+     2,
+     "v"
+    ],
+    [
+     5,
+     0,
+     2,
+     "h"
+    ],
+    [
+     2,
+     3,
+     2,
+     "v"
+    ],
+    [
+     4,
+     3,
+     2,
+     "v"
+    ],
+    [
+     1,
+     0,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     3,
+     "h"
+    ],
+    [
+     4,
+     1,
+     2,
+     "h"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     1,
+     2,
+     2,
+     "h"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ]
+   ],
+   "min": 6
+  },
+  {
+   "v": [
+    [
+     2,
+     2,
+     2,
+     "h"
+    ],
+    [
+     0,
+     2,
+     2,
+     "v"
+    ],
+    [
+     3,
+     3,
+     3,
+     "v"
+    ],
+    [
+     2,
+     4,
+     2,
+     "v"
+    ],
+    [
+     1,
+     5,
+     2,
+     "v"
+    ],
+    [
+     3,
+     2,
+     2,
+     "v"
+    ],
+    [
+     0,
+     0,
+     3,
+     "v"
+    ],
+    [
+     3,
+     1,
+     3,
+     "v"
+    ],
+    [
+     0,
+     1,
+     2,
+     "v"
+    ],
+    [
+     3,
+     5,
+     2,
+     "v"
+    ],
+    [
+     0,
+     3,
+     3,
+     "h"
+    ]
+   ],
+   "min": 6
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     3,
+     "v"
+    ],
+    [
+     4,
+     5,
+     2,
+     "v"
+    ],
+    [
+     0,
+     1,
+     3,
+     "h"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     4,
+     1,
+     2,
+     "v"
+    ],
+    [
+     4,
+     2,
+     2,
+     "h"
+    ],
+    [
+     3,
+     2,
+     3,
+     "h"
+    ],
+    [
+     5,
+     3,
+     2,
+     "h"
+    ],
+    [
+     4,
+     0,
+     2,
+     "v"
+    ],
+    [
+     1,
+     1,
+     2,
+     "h"
+    ],
+    [
+     1,
+     3,
+     2,
+     "v"
+    ]
+   ],
+   "min": 7
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     4,
+     3,
+     2,
+     "v"
+    ],
+    [
+     3,
+     3,
+     2,
+     "h"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     2,
+     0,
+     3,
+     "v"
+    ],
+    [
+     5,
+     0,
+     3,
+     "h"
+    ],
+    [
+     0,
+     2,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     2,
+     "v"
+    ],
+    [
+     1,
+     3,
+     2,
+     "v"
+    ],
+    [
+     2,
+     5,
+     3,
+     "v"
+    ]
+   ],
+   "min": 7
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     1,
+     4,
+     2,
+     "h"
+    ],
+    [
+     3,
+     3,
+     3,
+     "v"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ],
+    [
+     1,
+     0,
+     2,
+     "v"
+    ],
+    [
+     4,
+     1,
+     2,
+     "v"
+    ],
+    [
+     4,
+     0,
+     2,
+     "v"
+    ],
+    [
+     3,
+     2,
+     2,
+     "v"
+    ],
+    [
+     1,
+     2,
+     2,
+     "h"
+    ],
+    [
+     2,
+     4,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "h"
+    ],
+    [
+     0,
+     1,
+     2,
+     "v"
+    ]
+   ],
+   "min": 7
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     2,
+     5,
+     3,
+     "v"
+    ],
+    [
+     4,
+     2,
+     3,
+     "h"
+    ],
+    [
+     4,
+     1,
+     2,
+     "v"
+    ],
+    [
+     5,
+     2,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     2,
+     "v"
+    ],
+    [
+     2,
+     2,
+     2,
+     "v"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     0,
+     0,
+     2,
+     "v"
+    ],
+    [
+     2,
+     3,
+     2,
+     "v"
+    ]
+   ],
+   "min": 7
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     2,
+     0,
+     3,
+     "v"
+    ],
+    [
+     4,
+     3,
+     2,
+     "h"
+    ],
+    [
+     2,
+     5,
+     3,
+     "v"
+    ],
+    [
+     0,
+     0,
+     3,
+     "h"
+    ],
+    [
+     0,
+     4,
+     3,
+     "v"
+    ],
+    [
+     3,
+     2,
+     2,
+     "h"
+    ],
+    [
+     1,
+     0,
+     3,
+     "h"
+    ],
+    [
+     5,
+     1,
+     3,
+     "h"
+    ],
+    [
+     0,
+     3,
+     3,
+     "v"
+    ]
+   ],
+   "min": 7
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     5,
+     1,
+     3,
+     "h"
+    ],
+    [
+     3,
+     1,
+     2,
+     "v"
+    ],
+    [
+     0,
+     4,
+     3,
+     "v"
+    ],
+    [
+     0,
+     1,
+     3,
+     "h"
+    ],
+    [
+     3,
+     2,
+     2,
+     "h"
+    ],
+    [
+     1,
+     0,
+     3,
+     "h"
+    ],
+    [
+     0,
+     5,
+     2,
+     "v"
+    ],
+    [
+     4,
+     3,
+     3,
+     "h"
+    ],
+    [
+     3,
+     0,
+     2,
+     "v"
+    ],
+    [
+     1,
+     3,
+     2,
+     "v"
+    ]
+   ],
+   "min": 7
+  },
+  {
+   "v": [
+    [
+     2,
+     2,
+     2,
+     "h"
+    ],
+    [
+     0,
+     0,
+     2,
+     "v"
+    ],
+    [
+     5,
+     1,
+     2,
+     "h"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "h"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ],
+    [
+     3,
+     2,
+     2,
+     "v"
+    ],
+    [
+     3,
+     1,
+     2,
+     "v"
+    ],
+    [
+     0,
+     4,
+     2,
+     "v"
+    ],
+    [
+     2,
+     4,
+     2,
+     "v"
+    ]
+   ],
+   "min": 8
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     2,
+     "h"
+    ],
+    [
+     2,
+     4,
+     2,
+     "v"
+    ],
+    [
+     3,
+     3,
+     2,
+     "v"
+    ],
+    [
+     3,
+     0,
+     2,
+     "v"
+    ],
+    [
+     1,
+     2,
+     3,
+     "h"
+    ],
+    [
+     4,
+     4,
+     2,
+     "v"
+    ],
+    [
+     0,
+     1,
+     2,
+     "h"
+    ],
+    [
+     2,
+     2,
+     2,
+     "v"
+    ],
+    [
+     0,
+     0,
+     2,
+     "v"
+    ],
+    [
+     4,
+     1,
+     2,
+     "v"
+    ]
+   ],
+   "min": 8
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ],
+    [
+     4,
+     1,
+     2,
+     "h"
+    ],
+    [
+     1,
+     4,
+     2,
+     "v"
+    ],
+    [
+     1,
+     2,
+     2,
+     "h"
+    ],
+    [
+     3,
+     0,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "h"
+    ],
+    [
+     3,
+     3,
+     2,
+     "h"
+    ],
+    [
+     5,
+     0,
+     2,
+     "h"
+    ],
+    [
+     0,
+     0,
+     2,
+     "h"
+    ],
+    [
+     1,
+     5,
+     2,
+     "v"
+    ],
+    [
+     0,
+     4,
+     2,
+     "h"
+    ],
+    [
+     5,
+     3,
+     3,
+     "h"
+    ]
+   ],
+   "min": 8
+  },
+  {
+   "v": [
+    [
+     2,
+     2,
+     2,
+     "h"
+    ],
+    [
+     4,
+     0,
+     3,
+     "h"
+    ],
+    [
+     0,
+     1,
+     2,
+     "v"
+    ],
+    [
+     4,
+     5,
+     2,
+     "v"
+    ],
+    [
+     5,
+     1,
+     3,
+     "h"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     3,
+     4,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "v"
+    ],
+    [
+     2,
+     0,
+     2,
+     "v"
+    ],
+    [
+     3,
+     1,
+     2,
+     "h"
+    ],
+    [
+     1,
+     3,
+     3,
+     "h"
+    ],
+    [
+     0,
+     4,
+     2,
+     "h"
+    ],
+    [
+     3,
+     3,
+     2,
+     "v"
+    ]
+   ],
+   "min": 8
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     5,
+     1,
+     3,
+     "h"
+    ],
+    [
+     0,
+     1,
+     2,
+     "h"
+    ],
+    [
+     4,
+     0,
+     2,
+     "h"
+    ],
+    [
+     3,
+     2,
+     2,
+     "v"
+    ],
+    [
+     1,
+     4,
+     2,
+     "v"
+    ],
+    [
+     0,
+     4,
+     2,
+     "h"
+    ],
+    [
+     0,
+     0,
+     2,
+     "v"
+    ],
+    [
+     1,
+     5,
+     2,
+     "v"
+    ],
+    [
+     0,
+     3,
+     2,
+     "v"
+    ],
+    [
+     3,
+     4,
+     2,
+     "v"
+    ]
+   ],
+   "min": 8
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     1,
+     2,
+     "h"
+    ],
+    [
+     2,
+     3,
+     2,
+     "v"
+    ],
+    [
+     3,
+     5,
+     3,
+     "v"
+    ],
+    [
+     0,
+     3,
+     3,
+     "h"
+    ],
+    [
+     1,
+     4,
+     2,
+     "v"
+    ],
+    [
+     1,
+     2,
+     2,
+     "v"
+    ],
+    [
+     0,
+     1,
+     2,
+     "v"
+    ],
+    [
+     1,
+     5,
+     2,
+     "v"
+    ],
+    [
+     3,
+     4,
+     2,
+     "v"
+    ]
+   ],
+   "min": 9
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     3,
+     2,
+     3,
+     "v"
+    ],
+    [
+     0,
+     4,
+     2,
+     "v"
+    ],
+    [
+     3,
+     0,
+     2,
+     "v"
+    ],
+    [
+     0,
+     1,
+     3,
+     "h"
+    ],
+    [
+     4,
+     1,
+     2,
+     "v"
+    ],
+    [
+     0,
+     5,
+     3,
+     "v"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     4,
+     3,
+     3,
+     "h"
+    ],
+    [
+     1,
+     2,
+     2,
+     "h"
+    ],
+    [
+     0,
+     0,
+     2,
+     "v"
+    ]
+   ],
+   "min": 9
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     3,
+     3,
+     2,
+     "v"
+    ],
+    [
+     0,
+     3,
+     3,
+     "h"
+    ],
+    [
+     3,
+     4,
+     2,
+     "h"
+    ],
+    [
+     5,
+     3,
+     2,
+     "h"
+    ],
+    [
+     1,
+     4,
+     2,
+     "v"
+    ],
+    [
+     3,
+     1,
+     2,
+     "h"
+    ],
+    [
+     0,
+     2,
+     2,
+     "v"
+    ],
+    [
+     3,
+     0,
+     3,
+     "v"
+    ],
+    [
+     4,
+     5,
+     2,
+     "v"
+    ],
+    [
+     4,
+     2,
+     2,
+     "v"
+    ]
+   ],
+   "min": 9
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     3,
+     2,
+     2,
+     "v"
+    ],
+    [
+     3,
+     1,
+     2,
+     "v"
+    ],
+    [
+     1,
+     4,
+     3,
+     "v"
+    ],
+    [
+     5,
+     1,
+     3,
+     "h"
+    ],
+    [
+     1,
+     1,
+     2,
+     "h"
+    ],
+    [
+     2,
+     0,
+     2,
+     "v"
+    ],
+    [
+     4,
+     3,
+     2,
+     "h"
+    ],
+    [
+     2,
+     3,
+     2,
+     "v"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ]
+   ],
+   "min": 9
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     0,
+     2,
+     "h"
+    ],
+    [
+     2,
+     2,
+     2,
+     "v"
+    ],
+    [
+     1,
+     5,
+     2,
+     "v"
+    ],
+    [
+     3,
+     3,
+     2,
+     "h"
+    ],
+    [
+     5,
+     1,
+     2,
+     "h"
+    ],
+    [
+     4,
+     3,
+     3,
+     "h"
+    ],
+    [
+     0,
+     4,
+     2,
+     "h"
+    ],
+    [
+     0,
+     3,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "v"
+    ],
+    [
+     1,
+     0,
+     2,
+     "h"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     1,
+     4,
+     2,
+     "v"
+    ]
+   ],
+   "min": 9
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     1,
+     3,
+     2,
+     "h"
+    ],
+    [
+     3,
+     1,
+     3,
+     "h"
+    ],
+    [
+     0,
+     0,
+     2,
+     "v"
+    ],
+    [
+     4,
+     3,
+     2,
+     "h"
+    ],
+    [
+     1,
+     5,
+     3,
+     "v"
+    ],
+    [
+     0,
+     2,
+     3,
+     "v"
+    ],
+    [
+     5,
+     3,
+     2,
+     "h"
+    ],
+    [
+     4,
+     0,
+     2,
+     "h"
+    ],
+    [
+     5,
+     1,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     2,
+     "h"
+    ]
+   ],
+   "min": 10
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     5,
+     3,
+     3,
+     "h"
+    ],
+    [
+     0,
+     3,
+     3,
+     "h"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ],
+    [
+     1,
+     4,
+     2,
+     "h"
+    ],
+    [
+     1,
+     3,
+     3,
+     "v"
+    ],
+    [
+     0,
+     1,
+     2,
+     "v"
+    ],
+    [
+     4,
+     2,
+     2,
+     "v"
+    ],
+    [
+     2,
+     4,
+     2,
+     "v"
+    ],
+    [
+     4,
+     1,
+     2,
+     "v"
+    ]
+   ],
+   "min": 10
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     3,
+     1,
+     3,
+     "h"
+    ],
+    [
+     1,
+     0,
+     2,
+     "v"
+    ],
+    [
+     4,
+     2,
+     2,
+     "v"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     3,
+     "v"
+    ],
+    [
+     4,
+     1,
+     2,
+     "v"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     4,
+     3,
+     2,
+     "v"
+    ]
+   ],
+   "min": 10
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     5,
+     2,
+     3,
+     "h"
+    ],
+    [
+     3,
+     0,
+     2,
+     "v"
+    ],
+    [
+     1,
+     2,
+     2,
+     "v"
+    ],
+    [
+     1,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     3,
+     3,
+     "h"
+    ],
+    [
+     0,
+     3,
+     3,
+     "v"
+    ],
+    [
+     0,
+     1,
+     2,
+     "h"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     3,
+     2,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     2,
+     "h"
+    ]
+   ],
+   "min": 10
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     0,
+     0,
+     2,
+     "v"
+    ],
+    [
+     3,
+     5,
+     2,
+     "v"
+    ],
+    [
+     4,
+     2,
+     2,
+     "v"
+    ],
+    [
+     0,
+     1,
+     2,
+     "h"
+    ],
+    [
+     4,
+     3,
+     2,
+     "h"
+    ],
+    [
+     1,
+     1,
+     2,
+     "h"
+    ],
+    [
+     4,
+     0,
+     2,
+     "v"
+    ],
+    [
+     0,
+     5,
+     2,
+     "v"
+    ],
+    [
+     5,
+     3,
+     2,
+     "h"
+    ],
+    [
+     1,
+     3,
+     3,
+     "v"
+    ],
+    [
+     0,
+     4,
+     2,
+     "v"
+    ]
+   ],
+   "min": 10
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     1,
+     3,
+     3,
+     "v"
+    ],
+    [
+     1,
+     0,
+     2,
+     "v"
+    ],
+    [
+     4,
+     2,
+     2,
+     "v"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     3,
+     1,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     3,
+     "v"
+    ],
+    [
+     0,
+     1,
+     3,
+     "h"
+    ],
+    [
+     1,
+     1,
+     2,
+     "h"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ]
+   ],
+   "min": 11
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     3,
+     2,
+     "v"
+    ],
+    [
+     1,
+     1,
+     2,
+     "h"
+    ],
+    [
+     3,
+     0,
+     2,
+     "v"
+    ],
+    [
+     4,
+     2,
+     2,
+     "v"
+    ],
+    [
+     1,
+     3,
+     2,
+     "v"
+    ],
+    [
+     3,
+     4,
+     2,
+     "h"
+    ],
+    [
+     3,
+     1,
+     2,
+     "h"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     3,
+     "v"
+    ]
+   ],
+   "min": 11
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     2,
+     2,
+     "v"
+    ],
+    [
+     1,
+     1,
+     2,
+     "h"
+    ],
+    [
+     0,
+     3,
+     3,
+     "v"
+    ],
+    [
+     3,
+     2,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     3,
+     "v"
+    ],
+    [
+     5,
+     3,
+     3,
+     "h"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     4,
+     0,
+     2,
+     "v"
+    ],
+    [
+     0,
+     5,
+     2,
+     "v"
+    ],
+    [
+     4,
+     3,
+     2,
+     "h"
+    ]
+   ],
+   "min": 11
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     1,
+     3,
+     3,
+     "v"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     4,
+     2,
+     2,
+     "v"
+    ],
+    [
+     3,
+     0,
+     3,
+     "h"
+    ],
+    [
+     4,
+     3,
+     3,
+     "h"
+    ],
+    [
+     0,
+     1,
+     2,
+     "h"
+    ],
+    [
+     1,
+     5,
+     2,
+     "v"
+    ],
+    [
+     4,
+     0,
+     2,
+     "v"
+    ]
+   ],
+   "min": 11
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     0,
+     0,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "h"
+    ],
+    [
+     3,
+     0,
+     2,
+     "h"
+    ],
+    [
+     2,
+     2,
+     2,
+     "v"
+    ],
+    [
+     3,
+     4,
+     2,
+     "v"
+    ],
+    [
+     5,
+     0,
+     2,
+     "h"
+    ],
+    [
+     3,
+     5,
+     2,
+     "v"
+    ],
+    [
+     4,
+     0,
+     3,
+     "h"
+    ],
+    [
+     0,
+     4,
+     2,
+     "h"
+    ],
+    [
+     0,
+     1,
+     2,
+     "v"
+    ]
+   ],
+   "min": 12
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     0,
+     3,
+     2,
+     "h"
+    ],
+    [
+     3,
+     3,
+     2,
+     "h"
+    ],
+    [
+     0,
+     1,
+     2,
+     "h"
+    ],
+    [
+     4,
+     2,
+     2,
+     "h"
+    ],
+    [
+     3,
+     0,
+     2,
+     "v"
+    ],
+    [
+     1,
+     2,
+     3,
+     "v"
+    ],
+    [
+     1,
+     3,
+     3,
+     "h"
+    ],
+    [
+     4,
+     4,
+     2,
+     "v"
+    ],
+    [
+     3,
+     1,
+     2,
+     "v"
+    ]
+   ],
+   "min": 12
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     4,
+     1,
+     3,
+     "h"
+    ],
+    [
+     3,
+     2,
+     2,
+     "h"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "v"
+    ],
+    [
+     1,
+     0,
+     3,
+     "v"
+    ],
+    [
+     4,
+     4,
+     2,
+     "v"
+    ],
+    [
+     1,
+     4,
+     2,
+     "v"
+    ],
+    [
+     5,
+     2,
+     2,
+     "h"
+    ],
+    [
+     0,
+     3,
+     2,
+     "h"
+    ],
+    [
+     1,
+     3,
+     2,
+     "v"
+    ],
+    [
+     5,
+     0,
+     2,
+     "h"
+    ]
+   ],
+   "min": 12
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     0,
+     3,
+     2,
+     "h"
+    ],
+    [
+     1,
+     0,
+     3,
+     "v"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ],
+    [
+     2,
+     3,
+     2,
+     "v"
+    ],
+    [
+     5,
+     2,
+     2,
+     "h"
+    ],
+    [
+     4,
+     1,
+     2,
+     "v"
+    ],
+    [
+     1,
+     2,
+     2,
+     "h"
+    ],
+    [
+     1,
+     5,
+     3,
+     "v"
+    ],
+    [
+     4,
+     2,
+     2,
+     "h"
+    ],
+    [
+     2,
+     4,
+     2,
+     "v"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     4,
+     0,
+     2,
+     "v"
+    ]
+   ],
+   "min": 12
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     2,
+     0,
+     2,
+     "v"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     0,
+     3,
+     3,
+     "v"
+    ],
+    [
+     2,
+     4,
+     2,
+     "v"
+    ],
+    [
+     4,
+     1,
+     2,
+     "v"
+    ],
+    [
+     1,
+     5,
+     3,
+     "v"
+    ],
+    [
+     3,
+     1,
+     2,
+     "h"
+    ]
+   ],
+   "min": 13
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     0,
+     2,
+     "v"
+    ],
+    [
+     4,
+     2,
+     3,
+     "h"
+    ],
+    [
+     0,
+     2,
+     3,
+     "v"
+    ],
+    [
+     3,
+     1,
+     2,
+     "h"
+    ],
+    [
+     4,
+     5,
+     2,
+     "v"
+    ],
+    [
+     0,
+     3,
+     2,
+     "h"
+    ],
+    [
+     0,
+     1,
+     2,
+     "v"
+    ],
+    [
+     1,
+     3,
+     2,
+     "v"
+    ],
+    [
+     4,
+     1,
+     2,
+     "v"
+    ],
+    [
+     3,
+     4,
+     2,
+     "h"
+    ],
+    [
+     1,
+     4,
+     2,
+     "h"
+    ],
+    [
+     5,
+     2,
+     3,
+     "h"
+    ]
+   ],
+   "min": 13
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     3,
+     2,
+     "v"
+    ],
+    [
+     1,
+     3,
+     2,
+     "h"
+    ],
+    [
+     0,
+     1,
+     2,
+     "v"
+    ],
+    [
+     4,
+     0,
+     2,
+     "v"
+    ],
+    [
+     0,
+     3,
+     2,
+     "h"
+    ],
+    [
+     2,
+     3,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "v"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     4,
+     5,
+     2,
+     "v"
+    ]
+   ],
+   "min": 13
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     3,
+     3,
+     "h"
+    ],
+    [
+     5,
+     1,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     3,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "h"
+    ],
+    [
+     1,
+     1,
+     2,
+     "h"
+    ],
+    [
+     3,
+     3,
+     2,
+     "h"
+    ],
+    [
+     2,
+     2,
+     2,
+     "v"
+    ],
+    [
+     5,
+     3,
+     2,
+     "h"
+    ],
+    [
+     0,
+     0,
+     2,
+     "h"
+    ],
+    [
+     3,
+     1,
+     2,
+     "v"
+    ]
+   ],
+   "min": 13
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     1,
+     3,
+     2,
+     "v"
+    ],
+    [
+     0,
+     1,
+     2,
+     "v"
+    ],
+    [
+     1,
+     2,
+     3,
+     "v"
+    ],
+    [
+     3,
+     4,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "h"
+    ],
+    [
+     4,
+     0,
+     3,
+     "h"
+    ],
+    [
+     5,
+     0,
+     2,
+     "h"
+    ]
+   ],
+   "min": 14
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     2,
+     2,
+     "h"
+    ],
+    [
+     2,
+     4,
+     3,
+     "v"
+    ],
+    [
+     1,
+     3,
+     3,
+     "v"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     3,
+     1,
+     2,
+     "v"
+    ],
+    [
+     2,
+     5,
+     3,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "v"
+    ]
+   ],
+   "min": 14
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     2,
+     "v"
+    ],
+    [
+     0,
+     1,
+     2,
+     "v"
+    ],
+    [
+     5,
+     0,
+     2,
+     "h"
+    ],
+    [
+     3,
+     1,
+     2,
+     "h"
+    ],
+    [
+     4,
+     3,
+     2,
+     "v"
+    ],
+    [
+     4,
+     4,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "h"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     3,
+     0,
+     2,
+     "v"
+    ],
+    [
+     0,
+     0,
+     2,
+     "v"
+    ],
+    [
+     1,
+     3,
+     2,
+     "v"
+    ],
+    [
+     3,
+     3,
+     2,
+     "h"
+    ]
+   ],
+   "min": 14
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     2,
+     "v"
+    ],
+    [
+     3,
+     1,
+     3,
+     "h"
+    ],
+    [
+     4,
+     1,
+     3,
+     "h"
+    ],
+    [
+     0,
+     0,
+     2,
+     "v"
+    ],
+    [
+     1,
+     2,
+     2,
+     "v"
+    ],
+    [
+     0,
+     1,
+     2,
+     "h"
+    ],
+    [
+     5,
+     2,
+     3,
+     "h"
+    ],
+    [
+     2,
+     4,
+     3,
+     "v"
+    ],
+    [
+     4,
+     5,
+     2,
+     "v"
+    ],
+    [
+     1,
+     5,
+     2,
+     "v"
+    ]
+   ],
+   "min": 14
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     2,
+     3,
+     3,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "v"
+    ],
+    [
+     3,
+     4,
+     2,
+     "v"
+    ],
+    [
+     5,
+     3,
+     2,
+     "h"
+    ],
+    [
+     4,
+     1,
+     2,
+     "h"
+    ],
+    [
+     0,
+     1,
+     2,
+     "v"
+    ],
+    [
+     3,
+     0,
+     2,
+     "v"
+    ],
+    [
+     2,
+     2,
+     2,
+     "v"
+    ],
+    [
+     4,
+     5,
+     2,
+     "v"
+    ],
+    [
+     0,
+     3,
+     2,
+     "h"
+    ],
+    [
+     5,
+     1,
+     2,
+     "h"
+    ]
+   ],
+   "min": 15
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     1,
+     4,
+     2,
+     "v"
+    ],
+    [
+     0,
+     3,
+     2,
+     "v"
+    ],
+    [
+     5,
+     1,
+     2,
+     "h"
+    ],
+    [
+     1,
+     5,
+     3,
+     "v"
+    ],
+    [
+     3,
+     2,
+     2,
+     "v"
+    ],
+    [
+     3,
+     0,
+     2,
+     "h"
+    ],
+    [
+     3,
+     3,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     2,
+     "h"
+    ],
+    [
+     1,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     3,
+     2,
+     "v"
+    ],
+    [
+     4,
+     4,
+     2,
+     "h"
+    ],
+    [
+     1,
+     2,
+     2,
+     "v"
+    ]
+   ],
+   "min": 15
+  },
+  {
+   "v": [
+    [
+     2,
+     1,
+     2,
+     "h"
+    ],
+    [
+     3,
+     2,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "h"
+    ],
+    [
+     3,
+     0,
+     2,
+     "h"
+    ],
+    [
+     1,
+     1,
+     3,
+     "h"
+    ],
+    [
+     4,
+     0,
+     2,
+     "h"
+    ],
+    [
+     5,
+     2,
+     3,
+     "h"
+    ],
+    [
+     0,
+     5,
+     2,
+     "v"
+    ],
+    [
+     4,
+     3,
+     2,
+     "h"
+    ],
+    [
+     1,
+     4,
+     3,
+     "v"
+    ],
+    [
+     3,
+     5,
+     2,
+     "v"
+    ]
+   ],
+   "min": 15
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     2,
+     3,
+     2,
+     "v"
+    ],
+    [
+     1,
+     2,
+     3,
+     "v"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     3,
+     1,
+     2,
+     "v"
+    ],
+    [
+     5,
+     3,
+     3,
+     "h"
+    ],
+    [
+     1,
+     4,
+     2,
+     "h"
+    ],
+    [
+     4,
+     2,
+     2,
+     "h"
+    ],
+    [
+     5,
+     0,
+     2,
+     "h"
+    ],
+    [
+     0,
+     3,
+     2,
+     "v"
+    ],
+    [
+     2,
+     4,
+     2,
+     "v"
+    ],
+    [
+     3,
+     0,
+     2,
+     "v"
+    ]
+   ],
+   "min": 15
+  },
+  {
+   "v": [
+    [
+     2,
+     2,
+     2,
+     "h"
+    ],
+    [
+     0,
+     5,
+     2,
+     "v"
+    ],
+    [
+     4,
+     0,
+     2,
+     "v"
+    ],
+    [
+     4,
+     1,
+     2,
+     "v"
+    ],
+    [
+     0,
+     3,
+     2,
+     "h"
+    ],
+    [
+     3,
+     3,
+     2,
+     "v"
+    ],
+    [
+     3,
+     0,
+     2,
+     "h"
+    ],
+    [
+     0,
+     2,
+     2,
+     "v"
+    ],
+    [
+     5,
+     2,
+     3,
+     "h"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     1,
+     1,
+     2,
+     "v"
+    ],
+    [
+     1,
+     4,
+     3,
+     "v"
+    ],
+    [
+     0,
+     0,
+     2,
+     "v"
+    ]
+   ],
+   "min": 17
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     2,
+     2,
+     2,
+     "v"
+    ],
+    [
+     0,
+     3,
+     2,
+     "h"
+    ],
+    [
+     2,
+     4,
+     2,
+     "v"
+    ],
+    [
+     4,
+     0,
+     3,
+     "h"
+    ],
+    [
+     0,
+     1,
+     2,
+     "h"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     0,
+     0,
+     2,
+     "v"
+    ],
+    [
+     1,
+     1,
+     3,
+     "h"
+    ],
+    [
+     3,
+     3,
+     2,
+     "v"
+    ],
+    [
+     0,
+     5,
+     2,
+     "v"
+    ]
+   ],
+   "min": 17
+  },
+  {
+   "v": [
+    [
+     2,
+     2,
+     2,
+     "h"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     1,
+     1,
+     2,
+     "h"
+    ],
+    [
+     1,
+     4,
+     2,
+     "v"
+    ],
+    [
+     4,
+     3,
+     3,
+     "h"
+    ],
+    [
+     3,
+     2,
+     2,
+     "v"
+    ],
+    [
+     1,
+     0,
+     3,
+     "v"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     0,
+     0,
+     2,
+     "h"
+    ],
+    [
+     0,
+     2,
+     3,
+     "h"
+    ],
+    [
+     5,
+     1,
+     3,
+     "h"
+    ],
+    [
+     3,
+     1,
+     2,
+     "v"
+    ],
+    [
+     0,
+     5,
+     2,
+     "v"
+    ]
+   ],
+   "min": 18
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     0,
+     3,
+     "h"
+    ],
+    [
+     0,
+     4,
+     2,
+     "v"
+    ],
+    [
+     1,
+     2,
+     2,
+     "h"
+    ],
+    [
+     0,
+     1,
+     2,
+     "v"
+    ],
+    [
+     4,
+     4,
+     2,
+     "v"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     3,
+     0,
+     2,
+     "h"
+    ],
+    [
+     2,
+     2,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "h"
+    ],
+    [
+     5,
+     2,
+     2,
+     "h"
+    ]
+   ],
+   "min": 19
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     1,
+     2,
+     2,
+     "v"
+    ],
+    [
+     3,
+     2,
+     3,
+     "h"
+    ],
+    [
+     0,
+     0,
+     3,
+     "h"
+    ],
+    [
+     5,
+     2,
+     2,
+     "h"
+    ],
+    [
+     4,
+     1,
+     2,
+     "h"
+    ],
+    [
+     0,
+     4,
+     3,
+     "v"
+    ],
+    [
+     5,
+     4,
+     2,
+     "h"
+    ],
+    [
+     3,
+     0,
+     3,
+     "v"
+    ],
+    [
+     0,
+     5,
+     2,
+     "v"
+    ],
+    [
+     4,
+     3,
+     2,
+     "h"
+    ],
+    [
+     2,
+     5,
+     3,
+     "v"
+    ]
+   ],
+   "min": 20
+  },
+  {
+   "v": [
+    [
+     2,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     3,
+     2,
+     "h"
+    ],
+    [
+     3,
+     2,
+     2,
+     "h"
+    ],
+    [
+     2,
+     5,
+     2,
+     "v"
+    ],
+    [
+     5,
+     3,
+     2,
+     "h"
+    ],
+    [
+     4,
+     1,
+     2,
+     "v"
+    ],
+    [
+     0,
+     2,
+     2,
+     "v"
+    ],
+    [
+     0,
+     5,
+     2,
+     "v"
+    ],
+    [
+     1,
+     4,
+     3,
+     "v"
+    ],
+    [
+     1,
+     3,
+     2,
+     "v"
+    ],
+    [
+     3,
+     0,
+     2,
+     "v"
+    ],
+    [
+     0,
+     0,
+     2,
+     "h"
+    ],
+    [
+     4,
+     2,
+     2,
+     "v"
+    ]
+   ],
+   "min": 20
+  }
+ ]
+}

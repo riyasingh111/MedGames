@@ -1,0 +1,139 @@
+/* css/animations.css */
+
+/* Floating/Bobbing */
+@keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-fast {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Pulsing (Glow/Scale) */
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 0 0 rgba(0, 140, 255, 0.4); transform: scale(1); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 140, 255, 0); transform: scale(1.02); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 140, 255, 0); transform: scale(1); }
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 2s infinite;
+}
+
+/* Bounce for correct answer */
+@keyframes bounce-pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.2); }
+    60% { transform: scale(0.9); }
+    80% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.animate-bounce-pop {
+    animation: bounce-pop 0.5s ease-out forwards;
+}
+
+/* Shake for incorrect answer */
+@keyframes shake-error {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+.animate-shake-error {
+    animation: shake-error 0.4s ease-in-out;
+}
+
+/* Floating XP/Score */
+@keyframes float-up-fade {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-40px) scale(1.2); }
+}
+
+.animate-float-up {
+    animation: float-up-fade 1s ease-out forwards;
+    position: absolute;
+    pointer-events: none;
+    font-weight: bold;
+    color: var(--color-success, #00C853);
+    text-shadow: 0px 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Coin Fly (simplified to translate) */
+@keyframes fly-to-hud {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(calc(var(--tx, 100) * 1px), calc(var(--ty, -100) * 1px)) scale(0.5); opacity: 0; }
+}
+
+.animate-coin-fly {
+    animation: fly-to-hud 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    position: fixed;
+    z-index: 1000;
+}
+
+/* Confetti Keyframes (basic fall) */
+@keyframes confetti-fall {
+    0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* User Requested Animations */
+@keyframes popIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.tile-correct {
+  animation: popIn 0.3s ease-in-out forwards;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.row-error {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* Flame Flicker */
+@keyframes flame-flicker {
+    0% { transform: scale(1) rotate(-2deg); }
+    50% { transform: scale(1.08) rotate(2deg); }
+    100% { transform: scale(1) rotate(-2deg); }
+}
+
+.animate-flame {
+    animation: flame-flicker 1.5s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px 0 rgba(0, 140, 255, 0.1);
+}
+

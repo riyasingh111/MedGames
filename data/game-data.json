@@ -1,0 +1,104 @@
+{
+  "organData": [
+    {
+      "organ": "Heart",
+      "emoji": "🫀",
+      "accentColor": "#E85D5D",
+      "questionTexts": ["Which food supports a healthy HEART?", "What is the best choice for cardiovascular health?"],
+      "healthyFoods": [
+        {"name":"Broccoli","emoji":"🥦","category":"vegetables","message":{"title":"Excellent Choice!","body":"Broccoli is rich in fibre and antioxidants that actively reduce inflammation and support long-term heart health."}},
+        {"name":"Avocado","emoji":"🥑","category":"healthy fats","message":{"title":"Heart-Smart Pick!","body":"Avocados are loaded with monounsaturated fats that lower LDL cholesterol and reduce cardiovascular risk significantly."}},
+        {"name":"Oats","emoji":"🥣","category":"whole grains","message":{"title":"Great Selection!","body":"Oats contain beta-glucan, a soluble fibre clinically proven to lower bad cholesterol and improve heart function."}},
+        {"name":"Salmon","emoji":"🐟","category":"protein","message":{"title":"Excellent!","body":"Fatty fish like salmon provide omega-3 fatty acids which reduce triglycerides, lower blood pressure, and protect the heart."}}
+      ],
+      "unhealthyFoods": [
+        {"name":"Burger","emoji":"🍔","category":"limit","message":{"title":"High Cardiovascular Risk!","body":"Processed beef burgers are high in saturated fat and sodium, directly contributing to arterial blockage and hypertension."}},
+        {"name":"Fries","emoji":"🍟","category":"limit","message":{"title":"Trans Fat Alert!","body":"Deep-fried foods contain harmful trans fats that raise bad cholesterol and place serious strain on the cardiovascular system."}},
+        {"name":"Donut","emoji":"🍩","category":"limit","message":{"title":"Double Risk!","body":"Donuts combine refined sugar and trans fats — a double burden on the heart that promotes inflammation and weight gain."}},
+        {"name":"Soda","emoji":"🥤","category":"limit","message":{"title":"Avoid Sugary Drinks!","body":"Sugary drinks spike blood sugar repeatedly and contribute to obesity — both of which are major risk factors for heart disease."}},
+        {"name":"Hot Dog","emoji":"🌭","category":"limit","message":{"title":"High Sodium & Nitrates!","body":"Processed sausages are loaded with sodium and chemical nitrates that increase arterial stiffness and elevate blood pressure."}},
+        {"name":"Chips","emoji":"🍿","category":"limit","message":{"title":"Excess Salt & Saturated Fat!","body":"Ultra-processed chips contain elevated sodium levels and unhealthy fats that put added strain on cardiovascular health."}}
+      ]
+    },
+    {
+      "organ": "Brain",
+      "emoji": "🧠",
+      "accentColor": "#9B59B6",
+      "questionTexts": ["Which food is best for your BRAIN?", "What supports cognitive function and memory?"],
+      "healthyFoods": [
+        {"name":"Blueberries","emoji":"🫐","category":"fruits","message":{"title":"Brain Booster!","body":"Blueberries are packed with flavonoids and antioxidants that improve memory, focus, and delay age-related cognitive decline."}},
+        {"name":"Walnuts","emoji":"🌰","category":"healthy fats","message":{"title":"Cognitive Fuel!","body":"Walnuts provide DHA omega-3 fatty acids — essential building blocks for brain cell structure and long-term cognitive performance."}},
+        {"name":"Spinach","emoji":"🥬","category":"vegetables","message":{"title":"Brain Protector!","body":"Leafy greens like spinach are rich in lutein, folate, and Vitamin K, which protect brain cells, boost memory, and sharpen mental focus."}},
+        {"name":"Salmon","emoji":"🐟","category":"protein","message":{"title":"Excellent Pick!","body":"Omega-3s in salmon are critical for brain cell membranes and have been shown to support memory formation and reduce brain fog."}}
+      ],
+      "unhealthyFoods": [
+        {"name":"Candy","emoji":"🍬","category":"limit","message":{"title":"Cognitive Risk!","body":"High sugar intake causes neuroinflammation, impairs working memory, and disrupts neurotransmitter function over time."}},
+        {"name":"Soda","emoji":"🥤","category":"limit","message":{"title":"Brain Volume Loss!","body":"Regular consumption of sugary beverages has been linked to reduced brain volume and increased risk of early cognitive decline."}},
+        {"name":"Chips","emoji":"🍿","category":"limit","message":{"title":"Processed Harm!","body":"Highly processed, high-salt snacks can impair neurotransmitter signalling and reduce the brain's ability to form new memories."}},
+        {"name":"Hot Dog","emoji":"🌭","category":"limit","message":{"title":"Preservative Danger!","body":"Processed meats contain nitrates and chemical preservatives that have been linked to increased risk of brain cell damage."}},
+        {"name":"Fried Chicken","emoji":"🍗","category":"limit","message":{"title":"Inflammatory Fats!","body":"Deep-fried foods trigger systemic inflammation that can impair cerebral blood flow and sharpen cognitive fatigue."}},
+        {"name":"Donut","emoji":"🍩","category":"limit","message":{"title":"Refined Sugar Crash!","body":"Refined sugar and saturated fats cause sharp glucose spikes followed by mental fog and decreased memory retention."}}
+      ]
+    },
+    {
+      "organ": "Bones",
+      "emoji": "🦴",
+      "accentColor": "#E8C55D",
+      "questionTexts": ["Which food helps build strong BONES?", "What is the best choice for bone density?"],
+      "healthyFoods": [
+        {"name":"Milk","emoji":"🥛","category":"protein","message":{"title":"Bone Builder!","body":"Milk is one of the richest combined sources of calcium and Vitamin D — the two nutrients most critical for bone mineralisation."}},
+        {"name":"Cheese","emoji":"🧀","category":"protein","message":{"title":"Calcium Rich!","body":"Cheese provides calcium and phosphorus together, which create the hard mineral matrix that makes bones strong and dense."}},
+        {"name":"Almonds","emoji":"🥜","category":"protein","message":{"title":"Plant-Based Bone Support!","body":"Almonds are an excellent plant source of calcium and magnesium — both essential for maintaining and building bone mass."}},
+        {"name":"Yogurt","emoji":"🥣","category":"protein","message":{"title":"Triple Benefit!","body":"Yogurt delivers calcium, probiotics, and protein in one food — a complete nutritional combination that actively supports bone formation."}}
+      ],
+      "unhealthyFoods": [
+        {"name":"Candy","emoji":"🍭","category":"limit","message":{"title":"Calcium Blocker!","body":"Excess sugar interferes with calcium absorption in the gut and promotes systemic inflammation that weakens bone tissue over time."}},
+        {"name":"Soda","emoji":"🥤","category":"limit","message":{"title":"Leaches Calcium!","body":"Phosphoric acid in cola-type sodas binds calcium in the digestive system, reducing the amount your bones can actually absorb."}},
+        {"name":"Donut","emoji":"🍩","category":"limit","message":{"title":"Empty Calories!","body":"Donuts offer zero bone-building nutrients and the excess refined carbohydrates can accelerate bone density loss over time."}},
+        {"name":"Fries","emoji":"🍟","category":"limit","message":{"title":"Sodium Warning!","body":"High-sodium foods cause the kidneys to excrete more calcium in urine, leading to gradual but significant bone mineral loss."}},
+        {"name":"Salty Pretzel","emoji":"🥨","category":"limit","message":{"title":"Calcium Depleter!","body":"Excess dietary salt causes the kidneys to flush out calcium through urine, weakening skeletal density over time."}},
+        {"name":"Energy Drink","emoji":"⚡","category":"limit","message":{"title":"Acid & Caffeine Strain!","body":"High acidity and concentrated caffeine in energy drinks interfere with healthy calcium retention in bones."}}
+      ]
+    }
+  ],
+  "plateFoodsList": [
+    {"id":"veg_broccoli","name":"Broccoli","emoji":"🥦","category":"vegetables","categoryLabel":"Vegetables","healthy":true,"desc":"Fibre, folate, Vitamin C & K"},
+    {"id":"veg_spinach","name":"Spinach","emoji":"🥬","category":"vegetables","categoryLabel":"Vegetables","healthy":true,"desc":"Iron, lutein, carotenoids"},
+    {"id":"veg_carrot","name":"Carrot","emoji":"🥕","category":"vegetables","categoryLabel":"Vegetables","healthy":true,"desc":"Beta-carotene & Vitamin A"},
+    {"id":"frt_apple","name":"Apple","emoji":"🍎","category":"fruits","categoryLabel":"Fruits","healthy":true,"desc":"Soluble fibre & natural hydration"},
+    {"id":"frt_orange","name":"Orange","emoji":"🍊","category":"fruits","categoryLabel":"Fruits","healthy":true,"desc":"Vitamin C & antioxidant bioflavonoids"},
+    {"id":"frt_berries","name":"Blueberries","emoji":"🫐","category":"fruits","categoryLabel":"Fruits","healthy":true,"desc":"Flavonoids & memory boosters"},
+    {"id":"grn_oats","name":"Oats","emoji":"🥣","category":"whole grains","categoryLabel":"Whole Grains","healthy":true,"desc":"Beta-glucan complex fibre"},
+    {"id":"grn_bread","name":"Brown Rice","emoji":"🍚","category":"whole grains","categoryLabel":"Whole Grains","healthy":true,"desc":"Sustained energy & B-vitamins"},
+    {"id":"pro_salmon","name":"Salmon","emoji":"🐟","category":"protein","categoryLabel":"Protein","healthy":true,"desc":"High quality lean protein & Omega-3"},
+    {"id":"pro_egg","name":"Egg","emoji":"🥚","category":"protein","categoryLabel":"Protein","healthy":true,"desc":"Complete amino acids & choline"},
+    {"id":"pro_milk","name":"Yogurt","emoji":"🥣","category":"protein","categoryLabel":"Protein","healthy":true,"desc":"Calcium & gut-friendly probiotics"},
+    {"id":"fat_avocado","name":"Avocado","emoji":"🥑","category":"healthy fats","categoryLabel":"Healthy Fats","healthy":true,"desc":"Heart-healthy monounsaturated fats"},
+    {"id":"fat_walnuts","name":"Walnuts","emoji":"🌰","category":"healthy fats","categoryLabel":"Healthy Fats","healthy":true,"desc":"Plant omega-3 fatty acids"},
+    {"id":"fat_almonds","name":"Almonds","emoji":"🥜","category":"healthy fats","categoryLabel":"Healthy Fats","healthy":true,"desc":"Vitamin E & magnesium"}
+  ],
+  "level1_3Questions": [
+    {"question":"Build a breakfast that gives you energy for the morning!","foods":[{"id":"oats","emoji":"🥣","name":"Oats","healthy":true},{"id":"egg","emoji":"🥚","name":"Egg","healthy":true},{"id":"apple","emoji":"🍎","name":"Apple","healthy":true},{"id":"milk","emoji":"🥛","name":"Milk","healthy":true},{"id":"donut","emoji":"🍩","name":"Doughnut","healthy":false},{"id":"soda","emoji":"🥤","name":"Soft Drink","healthy":false},{"id":"fries","emoji":"🍟","name":"Fries","healthy":false},{"id":"cake","emoji":"🍰","name":"Cake","healthy":false}]},
+    {"question":"What would you choose for a healthy lunch?","foods":[{"id":"rice","emoji":"🍚","name":"Brown Rice","healthy":true},{"id":"fish","emoji":"🐟","name":"Fish","healthy":true},{"id":"broccoli","emoji":"🥦","name":"Broccoli","healthy":true},{"id":"orange","emoji":"🍊","name":"Orange","healthy":true},{"id":"burger","emoji":"🍔","name":"Burger","healthy":false},{"id":"fries","emoji":"🍟","name":"Fries","healthy":false},{"id":"soda","emoji":"🥤","name":"Soft Drink","healthy":false},{"id":"pizza","emoji":"🍕","name":"Pizza","healthy":false}]},
+    {"question":"What would you choose for a healthy dinner?","foods":[{"id":"salmon","emoji":"🐟","name":"Salmon","healthy":true},{"id":"spinach","emoji":"🥬","name":"Spinach","healthy":true},{"id":"avocado","emoji":"🥑","name":"Avocado","healthy":true},{"id":"berries","emoji":"🫐","name":"Blueberries","healthy":true},{"id":"pizza","emoji":"🍕","name":"Pizza","healthy":false},{"id":"donut","emoji":"🍩","name":"Doughnut","healthy":false},{"id":"chips","emoji":"🍟","name":"Chips","healthy":false},{"id":"soda","emoji":"🥤","name":"Soft Drink","healthy":false}]},
+    {"question":"What would you choose for a healthy snack?","foods":[{"id":"almonds","emoji":"🥜","name":"Almonds","healthy":true},{"id":"apple","emoji":"🍎","name":"Apple","healthy":true},{"id":"orange","emoji":"🍊","name":"Orange","healthy":true},{"id":"walnuts","emoji":"🌰","name":"Walnuts","healthy":true},{"id":"candy","emoji":"🍬","name":"Candy","healthy":false},{"id":"cake","emoji":"🍰","name":"Cake","healthy":false},{"id":"soda","emoji":"🥤","name":"Soft Drink","healthy":false},{"id":"chips","emoji":"🍟","name":"Chips","healthy":false}]}
+  ],
+  "classificationFoodsList": [
+    {"name":"Broccoli","emoji":"🥦","healthy":true,"message":{"title":"Healthy Choice!","body":"Cruciferous vegetables provide essential fibre, vitamins, and antioxidants that protect your organs."}},
+    {"name":"Apple","emoji":"🍎","healthy":true,"message":{"title":"Healthy Choice!","body":"Fresh fruits deliver wholesome natural vitamins, hydration, and slow-release dietary fibre."}},
+    {"name":"Salmon","emoji":"🐟","healthy":true,"message":{"title":"Healthy Choice!","body":"Rich in omega-3 fatty acids and lean protein for heart and brain vitality."}},
+    {"name":"Carrot","emoji":"🥕","healthy":true,"message":{"title":"Healthy Choice!","body":"Packed with beta-carotene which strengthens vision and supports cellular immunity."}},
+    {"name":"Oats","emoji":"🥣","healthy":true,"message":{"title":"Healthy Choice!","body":"Whole grains stabilize blood glucose levels and reduce cholesterol absorption."}},
+    {"name":"Spinach","emoji":"🥬","healthy":true,"message":{"title":"Healthy Choice!","body":"Leafy greens contain folate and iron for healthy blood circulation."}},
+    {"name":"Almonds","emoji":"🥜","healthy":true,"message":{"title":"Healthy Choice!","body":"Nuts give you brain-supporting unsaturated fats and muscle-building protein."}},
+    {"name":"Orange","emoji":"🍊","healthy":true,"message":{"title":"Healthy Choice!","body":"Citrus fruits are loaded with Vitamin C to support tissue repair and resistance."}},
+    {"name":"Burger","emoji":"🍔","healthy":false,"message":{"title":"Limit Food!","body":"Fast-food burgers are high in saturated fats and sodium, placing strain on cardiovascular health."}},
+    {"name":"Soda","emoji":"🥤","healthy":false,"message":{"title":"Limit Drink!","body":"Sugary drinks cause rapid glucose spikes, enamel erosion, and increase metabolic risk."}},
+    {"name":"Fries","emoji":"🍟","healthy":false,"message":{"title":"Limit Food!","body":"Deep-fried potatoes contain trans fats and excess salt that strain kidney and heart function."}},
+    {"name":"Donut","emoji":"🍩","healthy":false,"message":{"title":"Limit Food!","body":"Refined flour and trans-fat glazes promote systemic inflammation and empty calorie intake."}},
+    {"name":"Candy","emoji":"🍬","healthy":false,"message":{"title":"Limit Treat!","body":"Pure refined sugar promotes tooth decay and causes energy crashes without any nutritional value."}},
+    {"name":"Chips","emoji":"🍿","healthy":false,"message":{"title":"Limit Snack!","body":"Ultra-processed crisps are high in sodium and preservatives, lacking vital nutrients."}},
+    {"name":"Lollipop","emoji":"🍭","healthy":false,"message":{"title":"Limit Treat!","body":"Extended sugar contact in the mouth promotes cavity-causing oral bacteria."}},
+    {"name":"Hot Dog","emoji":"🌭","healthy":false,"message":{"title":"Limit Food!","body":"Processed meat contains chemical nitrates and high sodium linked to cellular stress."}}
+  ]
+}

@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Crossword Puzzle - Free Online | Medindia</title>
+    <meta name="description" content="Solve the free online medical crossword. Fill the grid with medical terms from clues and learn what each one means. Great for nursing students." />
+        <meta name="keywords" content="medical crossword, medical crossword puzzle, anatomy crossword, health crossword, medical terminology crossword, nursing crossword" />
+        <link rel="canonical" href="https://riyasingh111.github.io/MedGames/brain-games/medical-crossword.htm" />
+        <meta property="og:url" content="https://riyasingh111.github.io/MedGames/brain-games/medical-crossword.htm" />
+    <meta property="og:site_name" content="Medindia" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Medical Crossword Puzzle - Free Online | Medindia" />
+    <meta property="og:description" content="Solve the free online medical crossword. Fill the grid with medical terms from clues and learn what each one means. Great for nursing students." />
+    <link rel="icon" href="/MedGames/favicon.ico" />
+
+    <link rel="stylesheet" href="/MedGames/games/brain-games/css/medical-games.css?v=72uBdjFTDP18yAxIe9uBhHGOhUWUxr35jSMxcsnnBFY" />
+    
+    <link rel="stylesheet" href="/MedGames/games/brain-games/css/medical-word-game.css?v=5R3EXbV5iOFdv_ROh6tc2SJGec4nq3tb0xOm-fRhfLk" />
+<link rel="stylesheet" href="/MedGames/games/brain-games/css/word-game/crossword.css?v=KFSlO6waQKyPxFMCC1tRVxb3ynQUYRNzBg8s7Ue1hcU" />
+<link rel="stylesheet" href="/MedGames/games/brain-games/css/word-game/hidden-clue.css?v=AMW6hjk-oFvJwXd0dw1L5E-zoalKhxXEpLdx60QgtEU" />
+<link rel="stylesheet" href="/MedGames/games/brain-games/css/word-game/scramble.css?v=JhmUXtmW5mUTPsuk0IPqLj3mfzm8w0pDzb5qGBUzc4Y" />
+<link rel="stylesheet" href="/MedGames/games/brain-games/css/word-game/modal.css?v=W_wlsKZuSewQ-oewv_mWgLyrgpCUxKDc0_6xuUcJjfM" />
+<link rel="stylesheet" href="/MedGames/games/brain-games/css/word-game/notifications.css?v=W8OJuSoUYcOEuvSahiz-qHps8xB587TapPBLSxTIyWw" />
+<link rel="stylesheet" href="/MedGames/games/brain-games/css/word-game/animations.css?v=y_t4-wo4pjLiNfTgaivXqYYukBqmDakwKLnDz9a1uws" />
+<link rel="stylesheet" href="/MedGames/games/brain-games/css/word-game/achievements.css?v=EVNRfovXB5vtS76k7jnqN40xPZMhwcZdC9516DQigHM" />
+<link rel="stylesheet" href="/MedGames/games/brain-games/css/word-game/dashboard.css?v=u_8WiuWQR_8kpT5n9J5u1waSrUE5o40msRxUyGHLoP8" />
+<link rel="stylesheet" href="/MedGames/games/brain-games/css/word-game/responsive.css?v=idr1lajrE6Uylvd0Y0lfeDxmSCu64JZnFM2d7F8M6rE" />
+<link rel="stylesheet" href="/MedGames/games/brain-games/css/word-game/profile.css?v=TjRSrWozY9kR3a_teLvdVmR01woQL9IxtYyyJw0t-Kw" />
+<link rel="stylesheet" href="/MedGames/games/brain-games/css/word-game/landing.css?v=YWANEmSGPZlCn7OKn9_Ok33PpQQJnwKikAaWLEPy4LQ" />
+<link rel="stylesheet" href="/MedGames/games/brain-games/css/word-game/companion.css?v=I7YouIZpYmGUnQRG1Qvg-SYckjF_G41FG9pPBqHo1Mw" />
+
+
+    <script>
+    window.MBG_ADS = {"enabled":false,"client":"ca-pub-4864473589052117","test":true,"everyNLevels":1,"startAfterLevels":2,"minGapSeconds":60,"askEveryAds":3,"frequencyHint":"60s","childDirected":false}; window.MBG_CFG = {"demo":"off","demoRounds":1};
+    (function () { var t = 'auto'; try { t = ((JSON.parse(localStorage.getItem('mbg-v2')) || {}).settings || {}).theme || 'auto'; } catch (e) { }
+        document.documentElement.dataset.theme = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; })();
+</script>
+<link rel="stylesheet" href="/MedGames/games/brain-games/css/ads.css?v=0n0L2ArZGtRHZojtxSbOjNRLvecOaxrfOyOr3BjzV_I" />
+
+    <link rel="stylesheet" href="/MedGames/games/brain-games/css/word-theme.css?v=QyRhdzWhA9BkL48S9iSOsmBTQTIW5vTEHn4mfKByp1c" />
+
+    <!-- Google Fonts: Outfit (headings), Nunito (gameplay), Inter (body) + Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#008BCB",
+                        "primary-dark": "#006F9E",
+                        "primary-light": "#33A2D5",
+                        secondary: "#00A6D6",
+                        "secondary-dark": "#0085AB",
+                        "dark-blue": "#005A7A",
+                        "dark-neutral": "#333333",
+                        accent: "#00A6D6",
+                        success: "#10B981",
+                        warning: "#F59E0B",
+                        error: "#EF4444",
+                        background: "#EAF7FB",
+                        surface: "#FFFFFF",
+                        "surface-variant": "#D6EDF5",
+                        "on-surface": "#005A7A",
+                        "on-surface-variant": "#5A7184",
+                        "on-primary": "#FFFFFF"
+                    },
+                    fontFamily: {
+                        heading: ["Outfit", "Georgia", "serif"],
+                        gameplay: ["Nunito", "sans-serif"],
+                        display: ["Outfit", "sans-serif"],
+                        body: ["Inter", "-apple-system", "BlinkMacSystemFont", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+.acct,[data-open="account"],.lb-card,.lb-home,.together-band,.reviews,.gp-rating,.rx-save,[data-signed-out],a[href*="play-together"],a[href*="leaderboard.htm"]{display:none!important}
+</style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body text-base" data-start-mode="crossword" data-root="/MedGames/">
+    <div class="mg-backbar">
+        <a class="mg-backbar-link" href="/MedGames/brain-games/index.htm">&larr; Back to Brain Games</a>
+        <span class="mg-backbar-title">Medical Crossword</span>
+            <div class="mg-backbar-right">
+                <button type="button" id="mg-header-settings-btn" class="mg-backbar-settings-btn" title="Settings" aria-label="Settings">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
+                <a class="mg-backbar-home" href="/MedGames/brain-games/index.htm">Brain Games</a>
+            </div>
+    </div>
+
+    
+    <!-- High-Class 3D Live Demonstration Landing Page Overlay -->
+    <div id="game-landing-page" class="hidden" role="dialog" aria-modal="true" aria-labelledby="landing-demo-h1">
+        <div class="landing-card-wrapper">
+            
+            <!-- 1. Hero 3D Live Demonstration Rig -->
+            <!-- 1. Clinical Educational Hero Section -->
+            <section class="landing-hero-3d">
+                <div class="landing-hero-left">
+                    <span class="hero-kicker">Clinical Education & Medical Vocabulary Platform</span>
+                    <h1 id="landing-demo-h1" class="landing-hero-h1">
+                        Medical Word Quest — Interactive Clinical Crosswords
+                    </h1>
+                    <p class="landing-hero-p">
+                        Strengthen healthcare terminology recall and diagnostic vocabulary with evidence-based crossword puzzles. Developed with verified glossary definitions from Medindia, players connect letters on a radial wheel to solve anatomical, pharmacological, and pathology terms across 25 medical categories.
+                    </p>
+
+                    <!-- Cardiac Heartbeat Strip -->
+                    <div class="hero-ecg-box" aria-hidden="true" title="Cardiac rhythm tracing">
+                        <svg class="hero-ecg-svg" viewBox="0 0 500 44" preserveAspectRatio="none">
+                            <polyline class="hero-ecg-trace" points="
+                                0,22 45,22 65,22 78,8 88,36 98,4 108,28 118,22 175,22 
+                                215,22 228,8 238,36 248,4 258,28 268,22 325,22
+                                365,22 378,8 388,36 398,4 408,28 418,22 500,22
+                            "></polyline>
+                        </svg>
+                    </div>
+
+                    <div class="hero-cta-row">
+                        <button type="button" id="btn-landing-start" class="btn-landing-pulse btn-landing-dismiss">
+                            <span>Start Medical Quest</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-feature-badges">
+                        <span class="feat-tag">&#10003; 25 Clinical Specialties</span>
+                        <span class="feat-tag">&#10003; Curated Medical Glossary</span>
+                        <span class="feat-tag">&#10003; Anatomical & Clinical Terms</span>
+                        <span class="feat-tag">&#10003; Verified Medindia Definitions</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. How MedWord Works -->
+            <section class="mechanics-section" id="how-to-play-section" aria-labelledby="how-it-works-title">
+                <header class="section-head">
+                    <span class="section-tag">Educational Methodology</span>
+                    <h2 class="section-title" id="how-it-works-title">How MedWord Works</h2>
+                    <p class="section-desc">A structured learning framework combining gesture tracing, crossword deductions, and verified clinical definitions.</p>
+                </header>
+
+                <div class="how-it-works-grid">
+                    
+                    <!-- Step 01: Connect the letters -->
+                    <article class="how-step-card" tabindex="0">
+                        <div class="how-card-content">
+                            <div class="how-step-header">
+                                <div class="how-step-left">
+                                    <div class="how-step-icon-wrap" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="9"></circle>
+                                            <circle cx="12" cy="6" r="1.5" fill="currentColor"></circle>
+                                            <circle cx="18" cy="12" r="1.5" fill="currentColor"></circle>
+                                            <circle cx="12" cy="18" r="1.5" fill="currentColor"></circle>
+                                            <circle cx="6" cy="12" r="1.5" fill="currentColor"></circle>
+                                        </svg>
+                                    </div>
+                                    <span class="how-step-label">Step 01</span>
+                                </div>
+                            </div>
+                            <h3 class="how-card-title">Trace Medical Terms</h3>
+                            <p class="how-card-desc">
+                                <strong>Swipe letters in sequence</strong> across the radial wheel to assemble medical roots, prefixes, and clinical terminology.
+                            </p>
+                        </div>
+                        <div class="how-visual-box" aria-hidden="true">
+                            <div class="how-wheel-wrap">
+                                <svg class="how-wheel-svg" viewBox="0 0 100 76">
+                                    <polygon class="how-wheel-track" points="50,14 82,32 70,64 30,64 18,32"></polygon>
+                                    <polyline class="how-wheel-traced-segment" points="50,14 82,32 70,64"></polyline>
+                                    <circle class="how-tracer-trail" r="3.5">
+                                        <animateMotion dur="3.2s" repeatCount="indefinite" path="M 50,14 L 82,32 L 70,64 L 30,64 L 18,32 Z"></animateMotion>
+                                    </circle>
+                                </svg>
+                                <div class="how-node-pin how-node-1 node-traced" style="left: 50px; top: 14px;">N</div>
+                                <div class="how-node-pin how-node-2 node-traced" style="left: 82px; top: 32px;">E</div>
+                                <div class="how-node-pin how-node-3 node-traced" style="left: 70px; top: 64px;">P</div>
+                                <div class="how-node-pin node-untraced" style="left: 30px; top: 64px;">H</div>
+                                <div class="how-node-pin node-untraced" style="left: 18px; top: 32px;">R</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Step 02: Lock into the grid -->
+                    <article class="how-step-card" tabindex="0">
+                        <div class="how-card-content">
+                            <div class="how-step-header">
+                                <div class="how-step-left">
+                                    <div class="how-step-icon-wrap" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                            <path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="how-step-label">Step 02</span>
+                                </div>
+                            </div>
+                            <h3 class="how-card-title">Solve Crossword Intersections</h3>
+                            <p class="how-card-desc">
+                                <strong>Lock validated medical terms</strong> into intersecting crossword cells to reveal structural crossing letter clues.
+                            </p>
+                        </div>
+                        <div class="how-visual-box" aria-hidden="true">
+                            <div class="how-tiles-row">
+                                <div class="how-tile how-tile-1">H</div>
+                                <div class="how-tile how-tile-2">R</div>
+                                <div class="how-tile how-tile-3">N</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Step 03: Clinical Definitions -->
+                    <article class="how-step-card" tabindex="0">
+                        <div class="how-card-content">
+                            <div class="how-step-header">
+                                <div class="how-step-left">
+                                    <div class="how-step-icon-wrap" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                            <polyline points="14 2 14 8 20 8"></polyline>
+                                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                                        </svg>
+                                    </div>
+                                    <span class="how-step-label">Step 03</span>
+                                </div>
+                            </div>
+                            <h3 class="how-card-title">Study Clinical Definitions</h3>
+                            <p class="how-card-desc">
+                                <strong>Access authenticated definitions</strong> verified by Medindia clinicians with one tap to deepen clinical comprehension.
+                            </p>
+                        </div>
+                        <div class="how-visual-box" aria-hidden="true">
+                            <div class="how-rewards-wrap">
+                                <div class="how-reward-chip chip-xp" style="background:#0284c7; color:#fff; font-size: 0.78rem;">✓ Medindia Verified</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Step 04: Diagnostic Clues -->
+                    <article class="how-step-card" tabindex="0">
+                        <div class="how-card-content">
+                            <div class="how-step-header">
+                                <div class="how-step-left">
+                                    <div class="how-step-icon-wrap" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="how-step-label">Step 04</span>
+                                </div>
+                            </div>
+                            <h3 class="how-card-title">Continuous Diagnostic Clues</h3>
+                            <p class="how-card-desc">
+                                <strong>Receive real-time clinical hints</strong> and descriptive clues whenever diagnostic guidance is needed.
+                            </p>
+                        </div>
+                        <div class="how-visual-box" aria-hidden="true">
+                            <div class="how-hint-stream">
+                                <div class="how-hint-pill hint-pill-1">
+                                    <span class="how-hint-badge">💡 ACROSS &bull; 7L</span>
+                                    <span class="how-hint-txt">"Microscopic functional unit of kidney"</span>
+                                </div>
+                                <div class="how-hint-pill hint-pill-2">
+                                    <span class="how-hint-badge">💡 DOWN &bull; 5L</span>
+                                    <span class="how-hint-txt">"Central muscular circulatory pump"</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Step 05: Unlock milestone badges -->
+                    <article class="how-step-card card-milestone" tabindex="0">
+                        <div class="how-card-content">
+                            <div class="how-step-header">
+                                <div class="how-step-left">
+                                    <div class="how-step-icon-wrap" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.45 1-1 1H8v4h8v-4h-1c-.55 0-1-.45-1-1v-2.34M6 4h12v5a6 6 0 0 1-12 0V4z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="how-step-label">Step 05</span>
+                                </div>
+                                <span class="how-milestone-tag">Milestone Goal</span>
+                            </div>
+                            <h3 class="how-card-title">Earn Milestone Badges</h3>
+                            <p class="how-card-desc">
+                                <strong>Achieve certifications</strong> by reaching milestones at 50% and 100% completion across all clinical specialties.
+                            </p>
+                        </div>
+                        <div class="how-visual-box" aria-hidden="true">
+                            <div class="how-badge-seal">
+                                <div class="how-badge-pills-row">
+                                    <span class="how-badge-pill badge-pill-halfway">★ Halfway Hero</span>
+                                    <span class="how-badge-pill badge-pill-master">👑 Game Master</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- 3. Clinical Categories Section (Replaces 5 Progressive Levels) -->
+            <section class="categories-section" id="landing-categories-section" aria-labelledby="categories-section-title">
+                <header class="section-head">
+                    <span class="section-tag">Clinical Curriculum</span>
+                    <h2 class="section-title" id="categories-section-title">Medical Puzzle Categories</h2>
+                    <p class="section-desc">Explore clinical terminology across organ systems, pathology, pharmacology, and clinical diagnostics.</p>
+                </header>
+
+                <!-- Initial 6 Featured Categories (Desktop view shows 6 categories) -->
+                <div class="categories-grid">
+                    <div class="category-card">
+                        <div class="category-card-header">
+                            <div class="category-card-icon">🫀</div>
+                            <h4 class="category-card-title">Basic Body Parts</h4>
+                        </div>
+                        <p class="category-card-desc">Core anatomical structures, primary organs, and foundational physiological systems.</p>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-card-header">
+                            <div class="category-card-icon">🩺</div>
+                            <h4 class="category-card-title">Common Ailments</h4>
+                        </div>
+                        <p class="category-card-desc">Prevalent symptoms, disease presentations, and primary outpatient clinical pathology.</p>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-card-header">
+                            <div class="category-card-icon">💓</div>
+                            <h4 class="category-card-title">Circulatory System</h4>
+                        </div>
+                        <p class="category-card-desc">Cardiovascular morphology, coronary perfusion, and vascular network terminology.</p>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-card-header">
+                            <div class="category-card-icon">🫁</div>
+                            <h4 class="category-card-title">Respiratory System</h4>
+                        </div>
+                        <p class="category-card-desc">Tracheobronchial anatomy, alveolar gas diffusion, and pulmonary physiology.</p>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-card-header">
+                            <div class="category-card-icon">👁️</div>
+                            <h4 class="category-card-title">Our Senses</h4>
+                        </div>
+                        <p class="category-card-desc">Sensory perception, ocular optics, auditory apparatus, and tactile neuro-receptors.</p>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-card-header">
+                            <div class="category-card-icon">🍎</div>
+                            <h4 class="category-card-title">Basic Health Habits</h4>
+                        </div>
+                        <p class="category-card-desc">Preventative wellness, nutritional biochemistry, hygiene standards, and lifestyle medicine.</p>
+                    </div>
+                </div>
+
+                <!-- Toggle Button to reveal remaining categories -->
+                <div class="categories-toggle-row">
+                    <button type="button" id="btn-toggle-categories" class="btn-categories-more" aria-expanded="false">
+                        <span>Explore All 25 Categories (+19 More)</span>
+                        <span class="cat-toggle-arrow">&darr;</span>
+                    </button>
+                </div>
+
+                <!-- Expandable Remaining Categories Container -->
+                <div id="more-categories-container" class="more-categories-wrapper hidden">
+                    <div class="categories-grid">
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">🥗</div><h4 class="category-card-title">Digestive System</h4></div>
+                            <p class="category-card-desc">Gastrointestinal tract, hepatic biliary enzymes, and metabolic digestion.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">🧠</div><h4 class="category-card-title">Nervous System</h4></div>
+                            <p class="category-card-desc">Cerebral architecture, synaptic neurotransmission, and autonomic neural pathways.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">🦴</div><h4 class="category-card-title">Bones & Skeleton</h4></div>
+                            <p class="category-card-desc">Axial and appendicular framework, osteogenesis, and articulated bone nomenclature.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">💀</div><h4 class="category-card-title">Skeletal System (Detailed)</h4></div>
+                            <p class="category-card-desc">Cartilaginous structures, synovial joints, ligaments, and osseous biomechanics.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">💪</div><h4 class="category-card-title">Muscular System</h4></div>
+                            <p class="category-card-desc">Myocyte physiology, skeletal muscle groups, tendons, and biomechanical kinetics.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">🧪</div><h4 class="category-card-title">Endocrine System</h4></div>
+                            <p class="category-card-desc">Hormonal signaling, pituitary-adrenal axes, and homeostatic endocrine feedback.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">🧬</div><h4 class="category-card-title">Reproductive System</h4></div>
+                            <p class="category-card-desc">Gamete biology, reproductive endocrinology, and embryonic embryology terms.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">💧</div><h4 class="category-card-title">Urinary System</h4></div>
+                            <p class="category-card-desc">Renal nephron filtration, glomerular dynamics, and fluid-electrolyte excretion.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">👂</div><h4 class="category-card-title">Sensory Organs (Detailed)</h4></div>
+                            <p class="category-card-desc">Specialized sensory receptors, cochlear anatomy, and retinal phototransduction.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">🏥</div><h4 class="category-card-title">Common Diseases</h4></div>
+                            <p class="category-card-desc">Systemic etiologies, epidemiologic patterns, and chronic disease classifications.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">❤️‍🔥</div><h4 class="category-card-title">Cardiac Terms</h4></div>
+                            <p class="category-card-desc">Myocardial conduction, valvular mechanics, electrocardiography, and arrhythmias.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">🦠</div><h4 class="category-card-title">Infections</h4></div>
+                            <p class="category-card-desc">Pathogenic microbiology, bacterial virulence, viral mechanisms, and parasitology.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">🎗️</div><h4 class="category-card-title">Oncology Terms</h4></div>
+                            <p class="category-card-desc">Neoplastic cell proliferation, oncogenesis, histologic staging, and therapeutics.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">🔪</div><h4 class="category-card-title">Medical Procedures</h4></div>
+                            <p class="category-card-desc">Interventional operations, sterile surgical techniques, and endoscopic protocols.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">💊</div><h4 class="category-card-title">Pharmacology</h4></div>
+                            <p class="category-card-desc">Pharmacokinetics, receptor agonism, dosage titration, and therapeutic drug classes.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">🔬</div><h4 class="category-card-title">Diagnostic Terms</h4></div>
+                            <p class="category-card-desc">Laboratory biomarkers, clinical radiology imaging, and diagnostic assessment criteria.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">🩺</div><h4 class="category-card-title">Medical Specialties</h4></div>
+                            <p class="category-card-desc">Subspecialty medicine, clinical practice disciplines, and patient care fields.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">🛡️</div><h4 class="category-card-title">Immunology</h4></div>
+                            <p class="category-card-desc">Innate and adaptive immunity, antibody responses, and autoimmune processes.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header"><div class="category-card-icon">📚</div><h4 class="category-card-title">Advanced Medical Terms</h4></div>
+                            <p class="category-card-desc">Complex diagnostic syndromes, specialized clinical phrases, and academic nomenclature.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Final Launch Bay -->
+            <div class="landing-final-box">
+                <span class="section-tag">Clinical Terminology Practice</span>
+                <h2 class="section-title">Begin Your Medical Terminology Journey</h2>
+                <p class="section-desc" style="max-width: 520px; margin: 0 auto 1.75rem auto;">
+                    Enhance diagnostic vocabulary and clinical fluency through verified medical crossword puzzles.
+                </p>
+                <button type="button" id="btn-landing-bottom-start" class="btn-landing-pulse btn-landing-dismiss" style="font-size: 1.15rem; padding: 1rem 2.6rem;">
+                    <span>Launch Game Now</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SVG Sprite Sheet -->
+    <svg width="0" height="0" style="position:absolute; width:0; height:0;">
+        <defs>
+            <!-- Mascot: Doctor Face (Idle / Attentive) -->
+            <g id="mascot-idle">
+                <circle cx="50" cy="50" r="45" fill="#FFD1A6" />
+                <path d="M 20 40 Q 50 10 80 40" fill="#2C3E50" /> <!-- Hair -->
+                <circle cx="35" cy="46" r="4.5" fill="#2C3E50" /> <!-- Eye L -->
+                <circle cx="65" cy="46" r="4.5" fill="#2C3E50" /> <!-- Eye R -->
+                <path d="M 36 66 Q 50 74 64 66" fill="none" stroke="#2C3E50" stroke-width="3.5" stroke-linecap="round" /> <!-- Gentle Smile -->
+                <!-- Stethoscope around neck -->
+                <path d="M 20 80 Q 50 110 80 80" fill="none" stroke="#4A5568" stroke-width="6" />
+                <circle cx="80" cy="80" r="8" fill="#A0AEC0" />
+            </g>
+            <!-- Mascot: Doctor Face (Happy / Celebrating) -->
+            <g id="mascot-happy">
+                <circle cx="50" cy="50" r="45" fill="#FFD1A6" />
+                <path d="M 20 40 Q 50 10 80 40" fill="#2C3E50" /> <!-- Hair -->
+                <path d="M 30 45 Q 35 38 40 45" fill="none" stroke="#2C3E50" stroke-width="4" stroke-linecap="round" /> <!-- Joyful squint eye L -->
+                <path d="M 60 45 Q 65 38 70 45" fill="none" stroke="#2C3E50" stroke-width="4" stroke-linecap="round" /> <!-- Joyful squint eye R -->
+                <path d="M 30 63 Q 50 86 70 63 Z" fill="#E74C3C" stroke="#2C3E50" stroke-width="3" /> <!-- Big Smile -->
+                <!-- Rosy Cheeks -->
+                <circle cx="28" cy="55" r="5" fill="#FF8A80" opacity="0.6" />
+                <circle cx="72" cy="55" r="5" fill="#FF8A80" opacity="0.6" />
+                <!-- Stethoscope -->
+                <path d="M 20 80 Q 50 110 80 80" fill="none" stroke="#4A5568" stroke-width="6" />
+                <circle cx="80" cy="80" r="8" fill="#A0AEC0" />
+            </g>
+            <!-- Mascot: Doctor Face (Thinking / Diagnostic) -->
+            <g id="mascot-thinking">
+                <circle cx="50" cy="50" r="45" fill="#FFD1A6" />
+                <path d="M 20 40 Q 50 10 80 40" fill="#2C3E50" /> <!-- Hair -->
+                <!-- Raised eyebrow & curious eyes -->
+                <path d="M 28 36 Q 36 30 42 37" fill="none" stroke="#2C3E50" stroke-width="3" stroke-linecap="round" />
+                <circle cx="36" cy="45" r="4.5" fill="#2C3E50" />
+                <circle cx="65" cy="43" r="5" fill="#2C3E50" />
+                <!-- Thoughtful mouth -->
+                <circle cx="56" cy="67" r="4" fill="#2C3E50" />
+                <!-- Stethoscope -->
+                <path d="M 20 80 Q 50 110 80 80" fill="none" stroke="#4A5568" stroke-width="6" />
+                <circle cx="80" cy="80" r="8" fill="#A0AEC0" />
+            </g>
+            <!-- Mascot: Doctor Face (Excited / Level Complete) -->
+            <g id="mascot-excited">
+                <circle cx="50" cy="50" r="45" fill="#FFD1A6" />
+                <path d="M 20 40 Q 50 10 80 40" fill="#2C3E50" /> <!-- Hair -->
+                <!-- Star Eyes -->
+                <polygon points="35,38 37,44 43,44 38,47 40,53 35,49 30,53 32,47 27,44 33,44" fill="#FFD700" stroke="#2C3E50" stroke-width="1"/>
+                <polygon points="65,38 67,44 73,44 68,47 70,53 65,49 60,53 62,47 57,44 63,44" fill="#FFD700" stroke="#2C3E50" stroke-width="1"/>
+                <!-- Cheering wide open smile -->
+                <path d="M 28 62 Q 50 90 72 62 Z" fill="#C0392B" stroke="#2C3E50" stroke-width="3" />
+                <path d="M 38 62 Q 50 72 62 62" fill="#FFFFFF" /> <!-- White Teeth -->
+                <!-- Stethoscope -->
+                <path d="M 20 80 Q 50 110 80 80" fill="none" stroke="#4A5568" stroke-width="6" />
+                <circle cx="80" cy="80" r="8" fill="#FFD700" />
+            </g>
+            <!-- Decorative: DNA -->
+            <g id="icon-dna">
+                <path d="M30 10 Q 70 50 30 90 M70 10 Q 30 50 70 90" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+                <line x1="42" y1="28" x2="58" y2="28" stroke="currentColor" stroke-width="6"/>
+                <line x1="50" y1="50" x2="50" y2="50" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+                <line x1="42" y1="72" x2="58" y2="72" stroke="currentColor" stroke-width="6"/>
+            </g>
+            <!-- Decorative: Heart -->
+            <g id="icon-heart">
+                <path d="M50 85 C 50 85, 10 55, 10 30 A 20 20 0 0 1 50 25 A 20 20 0 0 1 90 30 C 90 55, 50 85, 50 85 Z" fill="currentColor"/>
+            </g>
+            <!-- Decorative: Medical Cross -->
+            <g id="icon-cross">
+                <rect x="35" y="10" width="30" height="80" rx="5" fill="currentColor"/>
+                <rect x="10" y="35" width="80" height="30" rx="5" fill="currentColor"/>
+            </g>
+            <!-- Decorative: Star -->
+            <g id="icon-star">
+                <path d="M50 5 L63 35 L95 35 L68 55 L78 85 L50 65 L22 85 L32 55 L5 35 L37 35 Z" fill="currentColor"/>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- Top Website Navigation Bar Completely Removed -->
+    <div id="game-hud" style="display: none !important; width: 0 !important; height: 0 !important; max-height: 0 !important; opacity: 0 !important; pointer-events: none !important; visibility: hidden !important; position: absolute !important; top: -9999px !important; left: -9999px !important; overflow: hidden !important;" class="hidden" aria-hidden="true">
+        <div id="nav-logo-btn" style="display:none !important;"></div>
+        <nav style="display:none !important;"><button id="nav-btn-dashboard" style="display:none !important;"></button></nav>
+        <div id="nav-user-credits" style="display:none !important;"></div>
+        <button id="nav-btn-mobile-end-game" style="display:none !important;"></button>
+        <button id="nav-user-profile-btn" style="display:none !important;"><span id="nav-user-name" style="display:none !important;">Player</span></button>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div id="main-wrapper" class="flex-1 flex flex-col w-full bg-background relative">
+        <!-- Main Content Area -->
+        <main id="main-content" class="flex-1 p-4 md:p-8 relative z-10 w-full max-w-6xl mx-auto flex flex-col">
+            <div id="mwg-boot-loader" role="status" aria-live="polite">
+                <div class="mwg-spin" aria-hidden="true"></div>
+                <p style="margin:0;font-weight:600;font-size:1rem;">Loading Medical Word Game…</p>
+                <p style="margin:0;font-size:.9rem;opacity:.75;">Preparing puzzles and medical terms</p>
+            </div>
+        </main>
+    </div>
+
+
+    <!-- MedWord Mobile Dashboard Pop-up Modal -->
+    <div id="medword-dashboard-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="popup-medword-title">
+        <div class="modal-content medword-modal-popup font-calibri">
+            <button id="btn-close-dashboard-modal" class="medword-modal-close" aria-label="Close modal">&times;</button>
+            <div class="medword-hero-content">
+                <div class="medword-hero-left">
+                    <div class="medword-hero-title-row">
+                        <div class="medword-logo-badge">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#00E5FF" opacity="0.35"/>
+                                <path d="M3 12h4l2-4 4 8 2-4h6" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h2 id="popup-medword-title" class="medword-hero-title">
+                            MedWord <span class="medword-dash">—</span> The Medical Word Challenge
+                        </h2>
+                    </div>
+
+                    <h3 class="medword-hero-subtitle">
+                        Learn. Solve. Remember.
+                    </h3>
+
+                    <p class="medword-hero-desc">
+                        MedWord is a medical word guessing game in which players have a series of attempts to guess a medical word, expanding clinical vocabulary through interactive crossword challenges.
+                    </p>
+
+                    <div class="medword-hero-actions">
+                        <button id="btn-popup-how-to-play" class="btn-hero-howtoplay" title="Learn how to play MedWord">
+                            <span class="btn-play-icon">▶</span> How to Play
+                        </button>
+                        <button id="btn-popup-play-now" class="btn-hero-playnow" style="color: #ffffff !important;" title="Start playing now">
+                            <span class="btn-play-icon" style="color: #ffffff !important;">▶</span> Play Now
+                        </button>
+                        <button id="btn-popup-restart-game" class="btn-hero-restart" title="Reset all progress and restart from Level 1">
+                            <span class="btn-restart-icon">↺</span> Restart Game
+                        </button>
+                        <button id="btn-popup-leaderboard" class="btn-hero-leaderboard" title="View Clinical Leaderboard & Challenge Friends">
+                            <span class="btn-lb-icon">🏆</span> Leaderboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pre-Game Instructions Dialog Modal -->
+    <div id="pre-game-modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-content max-w-md mx-auto p-6 rounded-2xl bg-white border border-slate-200 shadow-2xl text-center">
+            <div class="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-200 text-[#0084ff] flex items-center justify-center mx-auto mb-4 text-2xl font-black">
+                <svg class="w-7 h-7 text-[#0084ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 mb-2">Milestone Badges</h2>
+            <p id="pre-game-message" class="text-sm font-medium text-slate-600 leading-relaxed mb-6">
+                The badge will be provided on completing 50 % of the game and the 100 % of the game at the end of the game
+            </p>
+            <div class="flex justify-center">
+                <button id="btn-pregame-understood" class="w-full bg-[#0084ff] hover:bg-[#0070db] active:bg-[#005bb5] text-white py-3 px-6 rounded-xl font-bold text-sm shadow-sm transition-all cursor-pointer">
+                    Understood
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- How to Play Modal -->
+    <div id="how-to-play-modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-content max-w-lg mx-auto p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-2xl relative text-left" style="max-height: 90vh; overflow-y: auto; color: #01375e;">
+            <!-- Header with Close Button -->
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black font-heading tracking-tight" style="color: #01375e;">How to Play</h2>
+                    <p class="text-xs font-medium mt-0.5" style="color: #334155;">Step-by-Step Clinical Quest Tutorial</p>
+                </div>
+                <button id="btn-close-how-to-play" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-100 transition-colors text-2xl font-bold cursor-pointer" style="color: #01375e;" aria-label="Close">&times;</button>
+            </div>
+
+            <!-- Overview -->
+            <div class="p-3.5 rounded-xl border border-sky-100 bg-sky-50/70 mb-4">
+                <p class="text-xs sm:text-sm leading-relaxed font-semibold" style="color: #01375e;">
+                    Connect the suggested letters to discover medical terms and complete the puzzle grid.
+                </p>
+            </div>
+
+            <!-- Steps List -->
+            <div class="space-y-4 mb-6 text-xs sm:text-sm">
+                <!-- Step 1 -->
+                <div class="flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50/70">
+                    <span class="w-7 h-7 rounded-full font-black text-xs flex items-center justify-center shrink-0 mt-0.5 border shadow-sm" style="background-color: #008BCB; color: #ffffff; border-color: #007099;">1</span>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <strong class="text-sm font-black" style="color: #01375e;">Connect the Suggested Letters:</strong>
+                            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full" style="background-color: #EAF7FB; color: #008BCB; border: 1px solid #D5EDF5;">Letter Wheel</span>
+                        </div>
+                        <p class="text-xs mt-0.5 leading-relaxed" style="color: #334155;">
+                            Swipe across the letters in the suggestion wheel in sequence to form a medical word. Each letter shows up only once on the wheel, but you can use the same letter more than once while forming a word — just swipe over it again.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50/70">
+                    <span class="w-7 h-7 rounded-full font-black text-xs flex items-center justify-center shrink-0 mt-0.5 border shadow-sm" style="background-color: #008BCB; color: #ffffff; border-color: #007099;">2</span>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <strong class="text-sm font-black" style="color: #01375e;">Grid Placement:</strong>
+                            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full" style="background-color: #EAF7FB; color: #008BCB; border: 1px solid #D5EDF5;">Board</span>
+                        </div>
+                        <p class="text-xs mt-0.5 leading-relaxed" style="color: #334155;">
+                            When a formed word matches an entry in the puzzle, the letters are automatically populated into the corresponding grid cells.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50/70">
+                    <span class="w-7 h-7 rounded-full font-black text-xs flex items-center justify-center shrink-0 mt-0.5 border shadow-sm" style="background-color: #008BCB; color: #ffffff; border-color: #007099;">3</span>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <strong class="text-sm font-black" style="color: #01375e;">Bonus Words &amp; Extra XP:</strong>
+                            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full" style="background-color: #EAF7FB; color: #008BCB; border: 1px solid #D5EDF5;">+Extra XP</span>
+                        </div>
+                        <p class="text-xs mt-0.5 leading-relaxed" style="color: #334155;">
+                            Forming valid medical words that are not in the main puzzle grid will be collected as bonus words, granting extra bonus XP (+100 XP) and helping you unlock milestone badges faster!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50/70">
+                    <span class="w-7 h-7 rounded-full font-black text-xs flex items-center justify-center shrink-0 mt-0.5 border shadow-sm" style="background-color: #008BCB; color: #ffffff; border-color: #007099;">4</span>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <strong class="text-sm font-black" style="color: #01375e;">Hints, Definitions &amp; Rain Stream:</strong>
+                            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full" style="background-color: #EAF7FB; color: #008BCB; border: 1px solid #D5EDF5;">Rotating Clues</span>
+                        </div>
+                        <p class="text-xs mt-0.5 leading-relaxed" style="color: #334155;">
+                            Clinical clues flow continuously under the progress box in the 14-second hint rain stream to guide your clinical discoveries. Solving words automatically advances to the next word with celebration bursts!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50/70">
+                    <span class="w-7 h-7 rounded-full font-black text-xs flex items-center justify-center shrink-0 mt-0.5 border shadow-sm" style="background-color: #008BCB; color: #ffffff; border-color: #007099;">5</span>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <strong class="text-sm font-black" style="color: #01375e;">Official Milestone Badges:</strong>
+                            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full" style="background-color: #EAF7FB; color: #008BCB; border: 1px solid #D5EDF5;">Shareable</span>
+                        </div>
+                        <p class="text-xs mt-0.5 mb-1.5 leading-relaxed" style="color: #334155;">
+                            Complete levels to earn certified milestone badges. Both badges are shareable with your personalized name:
+                        </p>
+                        <div class="space-y-1.5 text-xs">
+                            <div class="p-2 rounded-lg border border-slate-200 bg-white">
+                                <span class="font-bold" style="color: #01375e;">50% Completion:</span>
+                                <span style="color: #334155;"> Awards the shareable Halfway Hero Milestone Badge.</span>
+                            </div>
+                            <div class="p-2 rounded-lg border border-slate-200 bg-white">
+                                <span class="font-bold" style="color: #01375e;">100% Completion:</span>
+                                <span style="color: #334155;"> Awards the shareable Game Master Milestone Badge.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="flex justify-center pt-3 border-t border-slate-200">
+                <button id="btn-howtoplay-play" class="w-full py-3.5 px-6 rounded-xl font-black text-sm shadow-md transition-all cursor-pointer text-center hover:brightness-110 active:scale-98" style="background-color: #00235F; color: #ffffff;">
+                    Understood
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="definition-modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-term">TERM</h2>
+                <button class="close-modal" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="term-tags">
+                    <span id="modal-category" class="tag category-tag">Category</span>
+                    <span id="modal-difficulty" class="tag difficulty-tag">Difficulty</span>
+                    <span id="modal-tier" class="tag tier-tag">Tier</span>
+                </div>
+                <p id="modal-definition" class="definition-text"></p>
+                <div id="modal-educational" class="educational-note hidden"></div>
+                <div id="modal-medindia-container" class="modal-medindia-box">
+                    <a id="modal-medindia-link" href="#" target="_blank" rel="noopener noreferrer" class="read-more-medindia-btn">
+                        <span>Click here to know more &rarr;</span>
+                    </a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary close-modal-btn">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Complete Modal -->
+    <div id="level-complete-modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-content text-center">
+            <h2 id="complete-modal-title">Level Complete!</h2>
+            <p id="complete-modal-subtitle" class="text-sm font-bold text-primary mb-3 hidden"></p>
+            <div class="completion-stats">
+                <div class="stat-row">
+                    <span>Base Score:</span>
+                    <span id="complete-base-score">0</span>
+                </div>
+                <div class="stat-row highlight">
+                    <span>Puzzle Bonus:</span>
+                    <span id="complete-puzzle-bonus">+200</span>
+                </div>
+                <div id="complete-time-row" class="stat-row">
+                    <span>Time:</span>
+                    <span id="complete-time-val" class="font-mono">00:00</span>
+                </div>
+                <div class="stat-row">
+                    <span>Accuracy:</span>
+                    <span class="text-emerald-600 font-black">100% Correct</span>
+                </div>
+                <div class="stat-row total">
+                    <span>Total Score:</span>
+                    <span id="complete-total-score">0</span>
+                </div>
+            </div>
+            
+            <div id="complete-badge-banner" class="hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-xl flex items-center justify-center gap-2 text-amber-900 font-bold text-sm">
+                <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                <span id="complete-badge-text">New Achievement Unlocked!</span>
+            </div>
+
+            <div class="terms-learned" id="complete-terms-learned">
+                <!-- Terms listed here -->
+            </div>
+            
+            <div class="modal-footer w-full flex justify-center">
+                <button id="btn-next-level" class="btn btn-primary w-full flex items-center justify-center gap-1">
+                    <span>Next Level</span> <span>➔</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-container"></div>
+    <div id="achievement-unlock-modal"></div>
+    <div id="achievement-detail-modal"></div>
+    <div id="achievement-share-modal"></div>
+
+
+
+
+
+
+    <div class="wg-ads"></div>
+    <script src="/MedGames/games/brain-games/js/game-ads.js?v=UPgTxT8dWRsfUuUL_F5bprLYpEVhu-zUmra2utpand8"></script>
+
+    
+    <script defer src="/MedGames/games/brain-games/js/word-game/storage/storage.js?v=sCJu7sk7Hy8tD5tIAFRR_bLYBdQFmmzTAT22349zSiA"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/config.js?v=DvZibF6KmI-BDwCYrXV5cn-YYFTcAj4CoYKOuPLL5gQ"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/animations.js?v=DXSlYQ0zyvmqNx06ClFafyhYb1Hxd8ENRGA2b64014Q"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/scoring/scoring.js?v=dzXZIa1RBE0jSExeLoNLDZO0ukJN2UbCB3dZLilR2B4"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/data/data-loader.js?v=Fqg-Q86sotmhzKU4Q1pZYZYWr5MGfMBQdmoVDTQtxJs"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/game/difficulty.js?v=Ja77a3kRfNZo2FfxJXMxxnKPWiMHVqm1xdbt3l42oe0"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/game/word-validator.js?v=amwNZ0Ss2KPa4oxiXPliO-9Qq5_fRsTpAD6bZZ-l-G8"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/game/puzzle-generator.js?v=d7zSnM7ms1ubc2yn2RTNU0j5LhuEM4ucopEcO6FV3tc"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/game/level-progress.js?v=8inop4e-1LF7uuYZi3wCmidxmzpEbeC2cv5WAPJVteY"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/game/level-generator.js?v=wXcty6wERcZ9p3xzQ2zFk8SnBX1V7KszBAvRm1s0J_M"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/achievements/achievement-engine.js?v=O2BE7VgaMAIJAmF-d6okVal6tjZnKd0vQBRHTYH2eeM"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/achievements/badge-font.js?v=LnKKhRgq75-beXxfHP6NraXRuOFqavVla7foeZe6yl0"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/achievements/achievement-modals.js?v=ac8iJ2ojKpU4kiwjfTbgmMRYM92LuT2EHX7nHOWq1Ss"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/achievements/achievements-ui.js?v=2XgEHlQOgHtmtSDtnmNv86BgMZRgIJpgbOPSu-X9m18"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/game/credits-manager.js?v=YTN_cPYXxxcsD0Vx7HxjDnN-Y6b_K7nHY-h0TyrvC80"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/game/hidden-clue-data.js?v=TF9xyQtLZjYaP2OzSfJ77IEvwh_xH1ngqs4tlsW6gQI"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/game/hidden-clue.js?v=-vcrvZ3TVukEyQLoEfn617_JJaRVuSyYbdmUrJlNzOM"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/game/crossword.js?v=hQh4WYk3CMjisq8i_nEBG_yyYIbXWEUtLnt2WRsLPYI"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/game/scramble.js?v=GWREzez26cp79votb_LZKjOI5BdYm7oyMQo-62v3uUw"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/daily/streak.js?v=a9LDunwoUSkAjk5t1tbIH5O0D99srmx3C_CJk4uyydg"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/daily/daily-puzzle.js?v=7I6rdSITTrATNbphf3zzktKkz-Ulh3td9GzetlgpbnY"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/ui/notifications.js?v=q0NmxFHVueTfN7wM9Tr7T8OEhJYAPqucoSbR_YIkzzE"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/ui/modal.js?v=Xy1r5wG5uIdYZOhA8gfXLTdW9M7utKMBE-z5RsqBSYI"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/ui/level-screen.js?v=BCKNGooKe8b1l86330k8Kv-yCcdCYhpQA8I82GOmwb8"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/ui/dashboard.js?v=y4NdT7kZI27_Z8X-gHd0a2YDKAte3g2qRzBG-u0Hng0"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/ui/profile-manager.js?v=FRF4x0QcrVwxk5sE8icNDf1inuiqz2JTmYsx6kIasfU"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/ui/leaderboard.js?v=9h4Sm02wXsLGxcCmHnUpDsmVFoCIgxk6Xg2S4TFDimA"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/analytics.js?v=ujDv6CqXAnX6U7CUQteaEgLDWfwSyYPUmyG3XbPc8pM"></script>
+<script defer src="/MedGames/games/brain-games/js/medical-word-game.js?v=jHdeqD7xrHSYYXHPh7t4ttg0dVnFrlqN5cuua_6ORCc"></script>
+<script defer src="/MedGames/games/brain-games/js/word-game/companion/doctor-companion.js?v=k_YRlzFZx-CDTbm1Myc_kCpGMb7unZDonUcDOj4fJvo"></script>
+
+
+</body>
+</html>

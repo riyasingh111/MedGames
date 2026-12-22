@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Word Search - Free Online Puzzle | Medindia</title>
+    <meta name="description" content="Play the free medical word search. Find hidden medical terms in the letter grid and learn what each one means. Anatomy, diseases and more." />
+        <meta name="keywords" content="medical word search, anatomy word search, medical terminology word search, health word search, nursing word search, word find" />
+        <link rel="canonical" href="https://riyasingh111.github.io/MedGames/brain-games/medical-word-search.htm" />
+        <meta property="og:url" content="https://riyasingh111.github.io/MedGames/brain-games/medical-word-search.htm" />
+    <meta property="og:site_name" content="Medindia" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Medical Word Search - Free Online Puzzle | Medindia" />
+    <meta property="og:description" content="Play the free medical word search. Find hidden medical terms in the letter grid and learn what each one means. Anatomy, diseases and more." />
+    <link rel="icon" href="/MedGames/favicon.ico" />
+
+    <link rel="stylesheet" href="/MedGames/games/brain-games/css/medical-games.css?v=72uBdjFTDP18yAxIe9uBhHGOhUWUxr35jSMxcsnnBFY" />
+    
+    <link rel="stylesheet" href="/MedGames/games/brain-games/css/word-search.css?v=YIG_qG_-nrgmEyHFSsmdGZs69xMc1lRrf2GI3ikrdIM" />
+
+    <script>
+    window.MBG_ADS = {"enabled":false,"client":"ca-pub-4864473589052117","test":true,"everyNLevels":1,"startAfterLevels":2,"minGapSeconds":60,"askEveryAds":3,"frequencyHint":"60s","childDirected":false}; window.MBG_CFG = {"demo":"off","demoRounds":1};
+    (function () { var t = 'auto'; try { t = ((JSON.parse(localStorage.getItem('mbg-v2')) || {}).settings || {}).theme || 'auto'; } catch (e) { }
+        document.documentElement.dataset.theme = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; })();
+</script>
+<link rel="stylesheet" href="/MedGames/games/brain-games/css/ads.css?v=0n0L2ArZGtRHZojtxSbOjNRLvecOaxrfOyOr3BjzV_I" />
+
+    <link rel="stylesheet" href="/MedGames/games/brain-games/css/word-theme.css?v=QyRhdzWhA9BkL48S9iSOsmBTQTIW5vTEHn4mfKByp1c" />
+
+    <!-- Google Fonts: Outfit (headings), Nunito (gameplay), Inter (body) + Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#008BCB",
+                        "primary-dark": "#006F9E",
+                        "primary-light": "#33A2D5",
+                        secondary: "#00A6D6",
+                        "secondary-dark": "#0085AB",
+                        "dark-blue": "#005A7A",
+                        "dark-neutral": "#333333",
+                        accent: "#00A6D6",
+                        success: "#10B981",
+                        warning: "#F59E0B",
+                        error: "#EF4444",
+                        background: "#EAF7FB",
+                        surface: "#FFFFFF",
+                        "surface-variant": "#D6EDF5",
+                        "on-surface": "#005A7A",
+                        "on-surface-variant": "#5A7184",
+                        "on-primary": "#FFFFFF"
+                    },
+                    fontFamily: {
+                        heading: ["Outfit", "Georgia", "serif"],
+                        gameplay: ["Nunito", "sans-serif"],
+                        display: ["Outfit", "sans-serif"],
+                        body: ["Inter", "-apple-system", "BlinkMacSystemFont", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+.acct,[data-open="account"],.lb-card,.lb-home,.together-band,.reviews,.gp-rating,.rx-save,[data-signed-out],a[href*="play-together"],a[href*="leaderboard.htm"]{display:none!important}
+</style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body text-base" data-start-mode="word-search" data-root="/MedGames/">
+    <div class="mg-backbar">
+        <a class="mg-backbar-link" href="/MedGames/brain-games/index.htm">&larr; Back to Brain Games</a>
+        <span class="mg-backbar-title">Medical Word Search</span>
+            <a class="mg-backbar-home" href="/MedGames/brain-games/index.htm">Brain Games</a>
+    </div>
+
+    
+<main class="ws-page">
+    <div class="ws-container">
+
+        <header class="ws-header">
+            <h1>Medical Word Search</h1>
+            <p>Find the hidden medical terms in the letter grid. Every term you find shows its definition from Medindia.</p>
+            <div class="ws-meta">
+                <span id="ws-theme"></span>
+                <span id="ws-band" class="ws-band ws-band-easy"></span>
+            </div>
+        </header>
+
+        <div id="ws-loading" class="ws-loading" role="status">
+            <div class="ws-spinner" aria-hidden="true"></div>
+            Loading medical terms&hellip;
+        </div>
+
+        <div id="ws-error" class="ws-error" hidden role="alert">
+            <p id="ws-error-text">Unable to load the medical terms.</p>
+            <button type="button" id="ws-btn-retry" class="ws-btn ws-btn-primary">Try again</button>
+        </div>
+
+        <div id="ws-app" hidden>
+
+            <section class="ws-toolbar" aria-label="Game controls">
+                <label class="sr-only" for="ws-level-select" style="position:absolute;left:-9999px">Choose level</label>
+                <select id="ws-level-select" class="ws-select"></select>
+                <button type="button" id="ws-btn-new" class="ws-btn">New puzzle</button>
+                <button type="button" id="ws-btn-hint" class="ws-btn ws-btn-primary">Hint (-15)</button>
+            </section>
+
+            <section class="ws-stats" aria-label="Progress">
+                <div class="ws-stat"><span>Time</span><strong id="ws-time">00:00</strong></div>
+                <div class="ws-stat"><span>Found</span><strong id="ws-found">0 / 0</strong></div>
+                <div class="ws-stat"><span>Score</span><strong id="ws-score">0</strong></div>
+            </section>
+            <div id="ws-progress" class="ws-progress" role="progressbar" aria-label="Words found" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="ws-progress-bar" class="ws-progress-bar"></div>
+            </div>
+            <p id="ws-status" class="ws-status" role="status" aria-live="polite"></p>
+
+            <div class="ws-layout">
+                <div class="ws-board-wrap">
+                    <div id="ws-grid" class="ws-grid" role="grid" aria-label="Word search letter grid"></div>
+                </div>
+
+                <aside class="ws-side" aria-label="Words to find">
+                    <h2>Find these terms</h2>
+                    <p id="ws-directions" class="ws-directions"></p>
+                    <button type="button" id="ws-btn-clues" class="ws-btn ws-btn-clues" aria-pressed="false">Show clues instead</button>
+                    <ul id="ws-words" class="ws-words"></ul>
+                </aside>
+            </div>
+        </div>
+
+        <section class="ws-howto" aria-labelledby="ws-howto-title">
+            <h2 id="ws-howto-title">How to play</h2>
+            <ul>
+                <li>Drag across the letters to select a term, or tap its first letter and then its last letter.</li>
+                <li>Terms can run across, down and diagonally. On harder levels they can also be written backwards.</li>
+                <li>Use <strong>Show clues instead</strong> to search from the definition only.</li>
+                <li>Each letter of a found term scores 10 points. A hint costs 15 points, and finishing quickly earns a time bonus.</li>
+            </ul>
+            <p class="ws-disclaimer">For education only. Definitions are general information and are not medical advice.</p>
+        </section>
+    </div>
+
+    <div id="ws-modal" class="ws-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ws-result-title">
+        <div class="ws-dialog">
+            <h2 id="ws-result-title">Level complete!</h2>
+            <div id="ws-result-badge" class="ws-result-badge"></div>
+            <div class="ws-result-grid">
+                <div><span>Score</span><strong id="ws-result-score">0</strong></div>
+                <div><span>Time</span><strong id="ws-result-time">00:00</strong></div>
+                <div><span>Accuracy</span><strong id="ws-result-accuracy">0%</strong></div>
+            </div>
+            <p class="ws-result-note"><span id="ws-result-bonus"></span><br /><span id="ws-result-best"></span></p>
+            <div class="ws-dialog-actions">
+                <button type="button" id="ws-btn-next" class="ws-btn ws-btn-primary">Next level</button>
+                <button type="button" id="ws-btn-again" class="ws-btn">Play again</button>
+                <button type="button" id="ws-btn-close" class="ws-btn">Review grid</button>
+            </div>
+            <p class="ws-dialog-links"><a href="/MedGames/brain-games/index.htm">&larr; More Brain Games</a></p>
+        </div>
+    </div>
+</main>
+
+
+
+
+    <div class="wg-ads"></div>
+    <script src="/MedGames/games/brain-games/js/game-ads.js?v=UPgTxT8dWRsfUuUL_F5bprLYpEVhu-zUmra2utpand8"></script>
+
+    
+    <script src="/MedGames/games/brain-games/js/word-search/ws-generator.js?v=l4IIvbHZZ8IvUW7J7xu0lAte8RpQd5etuyBbhHM9Swk"></script>
+    <script src="/MedGames/games/brain-games/js/word-search/word-search.js?v=edB7lp8aXDRLWHlsLVs8amVaHBEUqFQS7gsy2uqIF3Q"></script>
+
+</body>
+</html>

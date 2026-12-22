@@ -1,0 +1,460 @@
+/* css/achievements.css */
+
+/* Badge Visuals */
+.badge-art-container {
+    width: 80px;
+    height: 80px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.badge-art-container.large {
+    width: 120px;
+    height: 120px;
+}
+
+.badge-art-container.xlarge {
+    width: 150px;
+    height: 150px;
+}
+
+.badge-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 8px 16px rgba(0, 140, 255, 0.2));
+}
+
+/* Tier Specific Badges */
+.badge-tier-standard .badge-svg {
+    filter: drop-shadow(0 6px 12px rgba(0, 140, 255, 0.25));
+}
+
+.badge-tier-gold .badge-svg {
+    filter: drop-shadow(0 8px 24px rgba(255, 170, 0, 0.45));
+}
+
+.badge-tier-legendary .badge-svg {
+    filter: drop-shadow(0 10px 28px rgba(168, 85, 247, 0.5));
+}
+
+/* Locked States */
+.achievement-card.locked {
+    opacity: 0.65;
+    filter: grayscale(0.85);
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.achievement-card.locked:hover {
+    opacity: 0.85;
+    filter: grayscale(0.4);
+    transform: translateY(-2px);
+}
+
+.achievement-card.unlocked {
+    opacity: 1;
+    filter: none;
+    background: #ffffff;
+    box-shadow: 0 10px 25px -5px rgba(0, 140, 255, 0.08), 0 8px 10px -6px rgba(0, 140, 255, 0.05);
+}
+
+.achievement-card.unlocked:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 30px -10px rgba(0, 140, 255, 0.18);
+    border-color: rgba(0, 140, 255, 0.4);
+}
+
+/* Shareable Certificate Card */
+.share-preview-card {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F172A 100%);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.share-preview-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 140, 255, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+/* Modal Animations */
+.achievement-modal-backdrop {
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeInModal 0.25s ease-out forwards;
+}
+
+.achievement-modal-panel {
+    background: #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    animation: scaleInModal 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+}
+
+.achievement-modal-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.achievement-modal-panel::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.5);
+    border-radius: 9999px;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleInModal {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Gold glow pulse for unlocks */
+@keyframes goldGlow {
+    0%, 100% { filter: drop-shadow(0 0 15px rgba(255, 191, 0, 0.6)); }
+    50% { filter: drop-shadow(0 0 30px rgba(255, 191, 0, 0.9)); }
+}
+
+.animate-gold-glow {
+    animation: goldGlow 2.5s ease-in-out infinite;
+}
+
+/* Website Theme Achievement Share Card (4:5 Aspect Ratio Styled) */
+.achievement-share-card,
+.freefire-banner-card {
+    background: linear-gradient(145deg, #0d2847 0%, #133966 50%, #0a1f38 100%);
+    border: 2px solid #1f4f85;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(13, 40, 71, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    position: relative;
+    overflow: hidden;
+    color: #FFFFFF;
+}
+
+.achievement-share-card::before,
+.freefire-banner-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #0084ff, #00d2ff, transparent);
+}
+
+.achievement-share-card::after,
+.freefire-banner-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(0, 132, 255, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 90% 80%, rgba(0, 210, 255, 0.15) 0%, transparent 45%);
+    pointer-events: none;
+}
+
+.achievement-avatar-ring,
+.freefire-avatar-ring {
+    position: relative;
+    padding: 2.5px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #0084ff, #00d2ff, #ffffff);
+    box-shadow: 0 0 12px rgba(0, 132, 255, 0.5);
+}
+
+.achievement-stat-box,
+.freefire-stat-box {
+    background: rgba(10, 33, 60, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 10px 14px;
+    backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-art-container,
+    .achievement-card,
+    .achievement-modal-backdrop,
+    .achievement-modal-panel,
+    .animate-gold-glow {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+/* Circular Milestone Completion Badge (Displaying User Uploaded 50% & 100% Badges) */
+.completion-badge-disc {
+    width: 280px;
+    height: 280px;
+    max-width: 80vw;
+    max-height: 80vw;
+    border-radius: 50%;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+    box-sizing: border-box;
+    box-shadow: 0 10px 32px rgba(0, 40, 80, 0.35);
+    background: transparent;
+    padding: 0;
+    border: none;
+}
+
+.completion-badge-disc.badge-locked {
+    filter: grayscale(100%) opacity(0.55);
+}
+
+.completion-badge-art-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    padding: 0;
+    margin: 0;
+}
+
+.completion-badge-disc svg.milestone-badge-50-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 50%;
+}
+
+.badge-ribbon-name {
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 66%;
+    text-align: center;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: clamp(0.85rem, 3.8vw, 1.15rem);
+    font-weight: 900;
+    color: #F8FAFC;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-shadow: 0 2px 4px rgba(0, 15, 45, 0.95), 0 0 10px rgba(0, 166, 214, 0.6);
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1;
+}
+
+.badge-ribbon-name.badge-ribbon-name-50 {
+    top: 75.4%;
+    color: #0F2454;
+    width: auto;
+    max-width: 44%;
+    font-size: clamp(0.68rem, 2.9vw, 0.92rem);
+    letter-spacing: 0.03em;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.95);
+}
+
+.badge-ribbon-name.badge-ribbon-name-100 {
+    top: 75.4%;
+    color: #0F2454;
+    width: auto;
+    max-width: 44%;
+    font-size: clamp(0.68rem, 2.9vw, 0.92rem);
+    letter-spacing: 0.03em;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.95);
+}
+
+.badge-logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    z-index: 2;
+    margin-top: 2px;
+}
+
+.badge-logo-pill {
+    background: #FFFFFF;
+    border-radius: 6px;
+    padding: 2px 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 104px;
+    height: 28px;
+    box-sizing: border-box;
+}
+
+.badge-logo-img {
+    height: 20px;
+    width: auto;
+    max-width: 92px;
+    object-fit: contain;
+    display: block;
+}
+
+.badge-subtitle {
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #00A6D6;
+    text-transform: uppercase;
+    margin-top: 1px;
+}
+
+.badge-avatar-ring {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    border: 2.5px solid #00A6D6;
+    background: #005A7A;
+    box-shadow: 0 0 12px rgba(0, 166, 214, 0.4);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    flex-shrink: 0;
+    margin: 2px auto 0 auto;
+    position: relative;
+}
+
+@keyframes medEmblemPulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px #00A6D6); }
+    50% { transform: scale(1.08); filter: drop-shadow(0 0 12px #38bdf8); }
+}
+
+.badge-med-emblem {
+    animation: medEmblemPulse 2.5s ease-in-out infinite;
+    transform-origin: center;
+}
+
+.badge-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge-player-name {
+    font-size: 13px;
+    font-weight: 900;
+    color: #00A6D6;
+    letter-spacing: 0.05em;
+    z-index: 2;
+    margin-top: 1px;
+    text-transform: capitalize;
+    line-height: 1.15;
+}
+
+.badge-main-title {
+    font-size: 16px;
+    font-weight: 900;
+    color: #FFFFFF;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-family: 'Outfit', sans-serif;
+    line-height: 1.15;
+    z-index: 2;
+    margin-top: 0;
+}
+
+.badge-stats-line {
+    font-size: 8.5px;
+    font-weight: 800;
+    color: #38BDF8;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    z-index: 2;
+    margin-top: 1px;
+    line-height: 1.1;
+}
+
+.badge-stats-line .stat-sep {
+    color: #005A7A;
+}
+
+.badge-highlight-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 74%;
+    z-index: 2;
+    margin-top: 2px;
+}
+
+.badge-highlight-tag {
+    font-size: 7.5px;
+    font-weight: 800;
+    color: #00A6D6;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.badge-highlight-pill {
+    background: rgba(0, 90, 122, 0.45);
+    border: 1.2px solid #00A6D6;
+    border-radius: 9999px;
+    padding: 3px 10px;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.badge-highlight-pill span {
+    font-size: 7.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: normal;
+    line-height: 1.2;
+    display: block;
+}
+
+.badge-footer {
+    font-size: 7.5px;
+    font-weight: 700;
+    color: #7DD3FC;
+    letter-spacing: 0.04em;
+    z-index: 2;
+    margin-top: 2px;
+    margin-bottom: 2px;
+}

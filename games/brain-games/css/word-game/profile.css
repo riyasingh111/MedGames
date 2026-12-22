@@ -1,0 +1,38 @@
+/* css/profile.css - Player Profile Modal */
+
+/* Loading Screen Animation */
+#loading-screen {
+    transition: opacity 0.4s ease-out, visibility 0.4s;
+}
+
+#loading-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+/* Player Name Modal Container */
+#profile-modal-overlay {
+    animation: profileFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#profile-modal-card {
+    animation: profileSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 24px 48px -12px rgba(0, 30, 80, 0.25);
+}
+
+@keyframes profileFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes profileSlideUp {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}

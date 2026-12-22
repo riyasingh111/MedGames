@@ -1,0 +1,1824 @@
+/* =========================================================================
+   css/landing.css - High-Class 3D Live Demonstration Landing Page Overlay
+   Medindia Medical Word Quest
+   ========================================================================= */
+
+#game-landing-page {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    background-color: var(--color-bg, #EAF7FB);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 2rem 1.25rem 5rem 1.25rem;
+    color: var(--color-text-body, #333333);
+    font-family: var(--font-body, 'Inter', sans-serif);
+    -webkit-overflow-scrolling: touch;
+    background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 139, 203, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(0, 90, 122, 0.06) 0%, transparent 50%);
+}
+
+#game-landing-page.hidden {
+    display: none !important;
+}
+
+.landing-card-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+/* -------------------------------------------------------------------------
+   Top Brand & Navigation Bar
+   ------------------------------------------------------------------------- */
+.landing-top-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid var(--color-border, #D6EDF5);
+    border-radius: var(--radius-pill, 9999px);
+    padding: 0.65rem 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 90, 122, 0.08);
+}
+
+.landing-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+}
+
+.landing-brand-logo {
+    height: 26px;
+    width: auto;
+    object-fit: contain;
+}
+
+.landing-brand-title {
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    color: var(--color-primary-dark, #006F9E);
+    text-transform: uppercase;
+}
+
+.landing-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.landing-live-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--color-text-main, #005A7A);
+    background: var(--color-bg, #EAF7FB);
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill, 9999px);
+    border: 1px solid var(--color-border, #D6EDF5);
+}
+
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--color-success, #10B981);
+    animation: livePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+.btn-top-start {
+    background: var(--color-primary, #008BCB);
+    color: var(--color-surface, #FFFFFF);
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 0.45rem 1.25rem;
+    border-radius: var(--radius-pill, 9999px);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    box-shadow: 0 4px 12px rgba(0, 139, 203, 0.3);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-top-start:hover {
+    transform: translateY(-2px);
+    background: var(--color-primary-dark, #006F9E);
+}
+
+/* -------------------------------------------------------------------------
+   HERO: 3D LIVE GAMEPLAY DEMONSTRATION RIG
+   ------------------------------------------------------------------------- */
+.landing-hero-3d {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.landing-hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.hero-kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--color-primary, #008BCB);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.landing-hero-h1 {
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--color-text-main, #005A7A);
+    letter-spacing: -0.02em;
+    margin: 0 0 1rem 0;
+    text-align: center;
+}
+
+.landing-hero-p {
+    font-size: clamp(0.98rem, 1.5vw, 1.15rem);
+    line-height: 1.6;
+    color: var(--color-text-muted, #5A7184);
+    margin: 0 auto 1.5rem auto;
+    max-width: 640px;
+    text-align: center;
+}
+
+/* ECG Rhythm Strip */
+.hero-ecg-box {
+    width: 100%;
+    max-width: 440px;
+    height: 44px;
+    background: var(--color-surface, #FFFFFF);
+    border: 1.5px solid var(--color-border, #D6EDF5);
+    border-radius: var(--radius-md, 10px);
+    padding: 0.2rem 0.65rem;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    margin: 0 auto 2rem auto;
+    box-shadow: inset 0 2px 4px rgba(0, 90, 122, 0.04);
+}
+
+.hero-ecg-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.hero-ecg-trace {
+    stroke: var(--color-primary, #008BCB);
+    stroke-width: 2.2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: ecg-sweep 3s linear infinite;
+}
+
+@keyframes ecg-sweep {
+    0% { stroke-dashoffset: 600; }
+    100% { stroke-dashoffset: 0; }
+}
+
+/* Hero CTA Row */
+.hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.btn-landing-pulse {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--color-primary, #008BCB);
+    color: var(--color-surface, #FFFFFF);
+    font-size: 1.05rem;
+    font-weight: 800;
+    padding: 0.85rem 2.2rem;
+    border-radius: var(--radius-pill, 9999px);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 139, 203, 0.35);
+    transition: transform 0.2s ease, background 0.2s ease;
+    z-index: 1;
+}
+
+.btn-landing-pulse::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: inherit;
+    border: 2px solid var(--color-primary, #008BCB);
+    pointer-events: none;
+    z-index: -1;
+    animation: systolicHeartbeat 0.833s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes systolicHeartbeat {
+    0% { transform: scale(0.96); opacity: 0.85; }
+    100% { transform: scale(1.22); opacity: 0; }
+}
+
+.btn-landing-pulse:hover {
+    transform: translateY(-2px);
+    background-color: var(--color-primary-dark, #006F9E);
+}
+
+.hero-feature-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+}
+
+.feat-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-text-muted, #5A7184);
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--color-border, #D6EDF5);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+}
+
+/* =========================================================================
+   3D LIVE ISOMETRIC GAME RIG
+   ========================================================================= */
+.landing-3d-stage {
+    position: relative;
+    width: 100%;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+}
+
+.game-rig-3d {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    transform-style: preserve-3d;
+    transform: rotateX(16deg) rotateY(-10deg) rotateZ(2deg);
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: rigBob 6s ease-in-out infinite;
+}
+
+.landing-3d-stage:hover .game-rig-3d {
+    transform: rotateX(8deg) rotateY(-4deg) rotateZ(0deg) scale(1.02);
+}
+
+@keyframes rigBob {
+    0%, 100% {
+        transform: rotateX(16deg) rotateY(-10deg) rotateZ(2deg) translateY(0px);
+    }
+    50% {
+        transform: rotateX(18deg) rotateY(-8deg) rotateZ(1deg) translateY(-10px);
+    }
+}
+
+/* Base Acrylic Deck */
+.rig-deck {
+    background: var(--color-surface, #FFFFFF);
+    border: 2px solid var(--color-border, #D6EDF5);
+    border-radius: 24px;
+    padding: 1.4rem;
+    box-shadow: 
+        0 25px 50px -12px rgba(0, 90, 122, 0.25),
+        0 12px 24px -8px rgba(0, 139, 203, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    transform-style: preserve-3d;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Deck Header */
+.rig-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.65rem;
+    border-bottom: 1.5px solid var(--color-border, #D6EDF5);
+    transform: translateZ(20px);
+}
+
+.rig-hud-title {
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--color-text-main, #005A7A);
+    text-transform: uppercase;
+}
+
+.rig-hud-badge {
+    background: var(--color-bg, #EAF7FB);
+    border: 1px solid var(--color-border, #D6EDF5);
+    color: var(--color-primary-dark, #006F9E);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-pill, 9999px);
+}
+
+.rig-hud-credits {
+    background: var(--color-primary, #008BCB);
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 900;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill, 9999px);
+    box-shadow: 0 2px 8px rgba(0, 139, 203, 0.35);
+}
+
+/* 3D Crossword Layer */
+.rig-grid-box {
+    background: var(--color-bg, #EAF7FB);
+    border: 1.5px solid var(--color-border, #D6EDF5);
+    border-radius: 14px;
+    padding: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateZ(30px);
+    box-shadow: 0 4px 12px rgba(0, 90, 122, 0.05);
+}
+
+.grid-3d-cells {
+    display: grid;
+    grid-template-columns: repeat(7, 34px);
+    grid-template-rows: repeat(5, 34px);
+    gap: 3px;
+    transform-style: preserve-3d;
+}
+
+.c-cell {
+    width: 34px;
+    height: 34px;
+    background: var(--color-surface, #FFFFFF);
+    border: 1.5px solid var(--color-border, #D6EDF5);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-gameplay, 'Nunito', sans-serif);
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: var(--color-text-main, #005A7A);
+    box-shadow: 0 2px 4px rgba(0, 90, 122, 0.08);
+}
+
+.c-cell.empty {
+    visibility: hidden;
+    pointer-events: none;
+    border: none;
+    box-shadow: none;
+}
+
+.c-cell.solved {
+    background: #FFFFFF;
+    border-color: var(--color-primary, #008BCB);
+    color: var(--color-primary-dark, #006F9E);
+    transform: translateZ(8px);
+}
+
+.c-cell.pop-highlight {
+    animation: popCell 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes popCell {
+    0% { transform: translateZ(8px); }
+    100% { transform: translateZ(22px) scale(1.08); border-color: var(--color-success, #10B981); color: var(--color-success, #10B981); }
+}
+
+/* 3D Wheel Layer */
+.rig-wheel-box {
+    position: relative;
+    width: 100%;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateZ(50px);
+}
+
+.wheel-disc-3d {
+    position: relative;
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    background: var(--color-surface, #FFFFFF);
+    border: 2px solid var(--color-border, #D6EDF5);
+    box-shadow: 0 12px 24px rgba(0, 90, 122, 0.14);
+    transform-style: preserve-3d;
+}
+
+.wheel-term-tag {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateZ(14px);
+    background: var(--color-primary, #008BCB);
+    color: #FFFFFF;
+    font-family: var(--font-gameplay, 'Nunito', sans-serif);
+    font-weight: 900;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill, 9999px);
+    box-shadow: 0 4px 10px rgba(0, 139, 203, 0.4);
+    white-space: nowrap;
+}
+
+.w-node {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--color-surface, #FFFFFF);
+    border: 2px solid var(--color-border, #D6EDF5);
+    color: var(--color-text-main, #005A7A);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-gameplay, 'Nunito', sans-serif);
+    font-weight: 900;
+    font-size: 0.88rem;
+    box-shadow: 0 3px 6px rgba(0, 90, 122, 0.12);
+    transform-style: preserve-3d;
+    transform: translate(-50%, -50%) translateZ(10px);
+}
+
+.w-node.active {
+    background: var(--color-primary, #008BCB);
+    color: #FFFFFF;
+    border-color: var(--color-primary-dark, #006F9E);
+    transform: translate(-50%, -50%) translateZ(20px) scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 139, 203, 0.4);
+}
+
+.wn-1 { top: 14%; left: 50%; }
+.wn-2 { top: 28%; left: 82%; }
+.wn-3 { top: 62%; left: 90%; }
+.wn-4 { top: 88%; left: 68%; }
+.wn-5 { top: 88%; left: 32%; }
+.wn-6 { top: 62%; left: 10%; }
+.wn-7 { top: 28%; left: 18%; }
+
+.wheel-laser-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transform: translateZ(6px);
+}
+
+.wheel-laser-line {
+    stroke: var(--color-primary, #008BCB);
+    stroke-width: 3;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    animation: laserTrace 4s ease-in-out infinite;
+    filter: drop-shadow(0 2px 4px rgba(0, 139, 203, 0.4));
+}
+
+@keyframes laserTrace {
+    0% { stroke-dashoffset: 400; }
+    50%, 80% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -400; }
+}
+
+/* Floating HUD elements */
+.rig-xp-pill {
+    position: absolute;
+    top: 6%;
+    right: -20px;
+    background: var(--color-success, #10B981);
+    color: #FFFFFF;
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-weight: 900;
+    font-size: 0.8rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-pill, 9999px);
+    box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35);
+    transform: translateZ(60px);
+    animation: xpFloat 3s ease-in-out infinite alternate;
+}
+
+@keyframes xpFloat {
+    0% { transform: translateZ(60px) translateY(0); }
+    100% { transform: translateZ(70px) translateY(-12px); }
+}
+
+.rig-clue-pill {
+    position: absolute;
+    bottom: -10px;
+    left: -15px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--color-border, #D6EDF5);
+    color: var(--color-text-main, #005A7A);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.4rem 0.85rem;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 90, 122, 0.1);
+    transform: translateZ(55px);
+}
+
+/* -------------------------------------------------------------------------
+   3D CORE MECHANICS SECTION
+   ------------------------------------------------------------------------- */
+.mechanics-section {
+    width: 100%;
+}
+
+.section-head {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 2.5rem auto;
+}
+
+.section-tag {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-primary, #008BCB);
+    display: inline-block;
+    margin-bottom: 0.4rem;
+}
+
+.section-title {
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+    font-weight: 900;
+    color: var(--color-text-main, #005A7A);
+    letter-spacing: -0.015em;
+    margin: 0 0 0.65rem 0;
+}
+
+.section-desc {
+    font-size: 0.95rem;
+    color: var(--color-text-muted, #5A7184);
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* =========================================================================
+   HOW IT WORKS / HOW TO PLAY - POLISHED SECTION STYLES
+   ========================================================================= */
+
+.mechanics-grid-3d,
+.how-it-works-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+    perspective: 1200px;
+    position: relative;
+}
+
+@media (min-width: 1024px) {
+    /* Progression connector chevron between consecutive cards */
+    .how-step-card:not(:last-child)::after {
+        content: '→';
+        position: absolute;
+        right: -13px;
+        top: 45%;
+        transform: translateY(-50%);
+        font-family: var(--font-heading, 'Outfit', sans-serif);
+        font-weight: 900;
+        font-size: 15px;
+        color: var(--color-primary-light, #33A2D5);
+        z-index: 10;
+        pointer-events: none;
+        opacity: 0.85;
+    }
+}
+
+@media (max-width: 1200px) {
+    .mechanics-grid-3d,
+    .how-it-works-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.25rem;
+    }
+    .how-step-card:not(:last-child)::after {
+        display: none;
+    }
+}
+
+/* =========================================================================
+   MOBILE RESPONSIVE OPTIMIZATIONS (<= 768px)
+   Aligning animations, eliminating 3D perspective distortion & horizontal overflow
+   ========================================================================= */
+@media (max-width: 768px) {
+    /* 1. Global Container & Hero Adjustments */
+    .landing-hero {
+        padding: 1.75rem 0 2.5rem 0;
+    }
+
+    .landing-hero-grid,
+    .landing-hero-3d {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+
+    .landing-hero-h1 {
+        font-size: clamp(1.85rem, 7vw, 2.4rem);
+        line-height: 1.18;
+        margin-bottom: 0.85rem;
+    }
+
+    .landing-hero-tagline,
+    .landing-hero-p {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 1.25rem;
+    }
+
+    .landing-hero-ecg,
+    .hero-ecg-box {
+        max-width: 100%;
+        margin-bottom: 1.5rem;
+    }
+
+    .landing-hero-actions,
+    .hero-cta-row {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .landing-cta-pulse,
+    .landing-cta-outline,
+    .btn-landing-pulse,
+    .btn-landing-secondary {
+        width: 100%;
+        justify-content: center;
+        box-sizing: border-box;
+        text-align: center;
+        padding: 0.8rem 1.5rem;
+    }
+
+    .landing-feature-pills,
+    .hero-feature-tags {
+        justify-content: center;
+        gap: 0.45rem;
+    }
+
+    .landing-feat-pill,
+    .feat-tag {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.55rem;
+    }
+
+    /* 2. Hero 3D Rig — Flat, Centered & Smooth 2D Float (No 3D Skewing or Bleed) */
+    .landing-3d-stage {
+        min-height: auto;
+        padding: 1.25rem 0.25rem;
+        perspective: none !important;
+        overflow: visible;
+        width: 100%;
+    }
+
+    .game-rig-3d {
+        max-width: 100% !important;
+        width: 100% !important;
+        transform: none !important;
+        animation: float-mobile-rig 5s ease-in-out infinite !important;
+        margin: 0 auto;
+    }
+
+    .landing-3d-stage:hover .game-rig-3d {
+        transform: none !important;
+    }
+
+    .rig-base-deck,
+    .rig-deck {
+        padding: 1.1rem 0.85rem;
+        border-radius: 20px;
+        gap: 0.85rem;
+        box-shadow: 0 10px 25px rgba(0, 90, 122, 0.1);
+        transform: none !important;
+    }
+
+    .deck-hud,
+    .rig-hud {
+        transform: none !important;
+        padding-bottom: 0.55rem;
+    }
+
+    .rig-grid-layer,
+    .rig-grid-box {
+        transform: none !important;
+        padding: 0.65rem 0.45rem;
+    }
+
+    /* Responsive Crossword Matrix (Fits 320px screens perfectly) */
+    .demo-crossword-grid,
+    .grid-3d-cells {
+        grid-template-columns: repeat(7, 30px);
+        grid-template-rows: repeat(5, 30px);
+        gap: 3px;
+        justify-content: center;
+        transform: none !important;
+    }
+
+    .demo-cell,
+    .c-cell {
+        width: 30px;
+        height: 30px;
+        font-size: 0.85rem;
+        border-radius: 5px;
+        transform: none !important;
+    }
+
+    .demo-cell.solved,
+    .c-cell.solved {
+        transform: none !important;
+    }
+
+    .demo-cell.pop-active,
+    .c-cell.pop-highlight {
+        animation: cell-mobile-pop 2.5s ease-in-out infinite alternate !important;
+    }
+
+    /* Responsive Radial Letter Wheel */
+    .rig-wheel-layer,
+    .rig-wheel-box {
+        height: 155px;
+        transform: none !important;
+    }
+
+    .demo-wheel-disc,
+    .wheel-disc-3d {
+        width: 145px;
+        height: 145px;
+        transform: none !important;
+    }
+
+    .wheel-node,
+    .w-node {
+        width: 28px;
+        height: 28px;
+        font-size: 0.82rem;
+        transform: translate(-50%, -50%) !important;
+    }
+
+    .wheel-node.active,
+    .w-node.active {
+        transform: translate(-50%, -50%) scale(1.08) !important;
+    }
+
+    .wheel-center-term,
+    .wheel-term-tag {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.55rem;
+        letter-spacing: 0.08em;
+        transform: translate(-50%, -50%) !important;
+    }
+
+    .wheel-svg-canvas,
+    .wheel-laser-svg {
+        transform: none !important;
+    }
+
+    /* Clamp Floating HUD Pills Inside Screen Bounds */
+    .floating-xp-pill,
+    .rig-xp-pill {
+        top: -10px;
+        right: 8px;
+        left: auto;
+        font-size: 0.74rem;
+        padding: 0.28rem 0.75rem;
+        transform: none !important;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+        animation: float-xp-mobile 3s ease-in-out infinite alternate !important;
+    }
+
+    .floating-clue-pill,
+    .rig-clue-pill {
+        bottom: -10px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%) !important;
+        width: calc(100% - 24px);
+        max-width: 330px;
+        box-sizing: border-box;
+        justify-content: center;
+        font-size: 0.72rem;
+        padding: 0.35rem 0.65rem;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* 3. "How MedWord Works" Section Mobile Layout */
+    .mechanics-3d-grid,
+    .mechanics-grid-3d,
+    .how-it-works-grid {
+        grid-template-columns: 1fr;
+        gap: 0.95rem;
+        perspective: none !important;
+    }
+
+    .how-step-card {
+        padding: 1.1rem 1rem !important;
+        transform: none !important;
+    }
+
+    .how-card-content {
+        margin-bottom: 0.55rem !important;
+    }
+
+    .how-visual-box {
+        height: 82px !important; /* Sufficient clearance for node pulse scale */
+    }
+
+    /* Card 1: Centered wheel demo */
+    .how-wheel-wrap {
+        transform: scale(0.95);
+        transform-origin: center center;
+    }
+
+    /* Card 4: Hint Rain Stream — Clean 2-pill alternating cascade (No overlapping!) */
+    .how-hint-stream {
+        width: 95%;
+        height: 80px;
+    }
+
+    .hint-pill-3 {
+        display: none !important; /* Hide 3rd pill on mobile to prevent clutter & overlap */
+    }
+
+    .hint-pill-1 {
+        animation: howHintFallMobile 4s linear infinite 0s !important;
+    }
+
+    .hint-pill-2 {
+        animation: howHintFallMobile 4s linear infinite 2s !important;
+    }
+
+    /* 4. Final Call to Action */
+    .landing-final-card {
+        padding: 2.5rem 1.25rem;
+        border-radius: 20px;
+        margin: 2rem 0;
+    }
+}
+
+/* Mobile-Specific Keyframe Animations (2D Only, Clean Alignment) */
+@keyframes float-mobile-rig {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes cell-mobile-pop {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.08);
+        border-color: var(--color-success);
+        color: var(--color-success);
+    }
+}
+
+@keyframes float-xp-mobile {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes howHintFallMobile {
+    0% {
+        transform: translateY(-34px);
+        opacity: 0;
+    }
+    18% {
+        transform: translateY(-10px);
+        opacity: 1;
+    }
+    68% {
+        transform: translateY(12px);
+        opacity: 0.85;
+    }
+    100% {
+        transform: translateY(34px);
+        opacity: 0;
+    }
+}
+
+.m-card-3d,
+.how-step-card {
+    background: var(--color-surface, #FFFFFF);
+    border: 1.5px solid var(--color-border, #D6EDF5);
+    border-radius: 16px;
+    padding: 1.15rem 1.15rem;
+    box-shadow: 0 6px 20px rgba(0, 90, 122, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: auto;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* Problem 8: Desktop hover / focus lift */
+.m-card-3d:hover,
+.how-step-card:hover,
+.how-step-card:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 35px -5px rgba(0, 139, 203, 0.16);
+    border-color: var(--color-primary-light, #33A2D5);
+}
+
+.how-step-card:focus-visible {
+    outline: 2px solid var(--color-primary, #008BCB);
+    outline-offset: 2px;
+}
+
+/* Problem 3: Deliberate milestone card highlight with distinct chip */
+.how-step-card.card-milestone {
+    border-color: var(--color-secondary, #00A6D6);
+    background: linear-gradient(180deg, var(--color-surface, #FFFFFF) 0%, rgba(234, 247, 251, 0.45) 100%);
+    box-shadow: 0 8px 28px rgba(0, 166, 214, 0.12);
+}
+
+.how-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-bottom: 0.65rem;
+}
+
+/* Problem 2: Per-step icon & label row */
+.how-step-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+}
+
+.how-step-left {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.how-step-icon-wrap {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--color-bg, #EAF7FB);
+    border: 1px solid var(--color-border, #D6EDF5);
+    color: var(--color-primary, #008BCB);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.m-badge,
+.how-step-label {
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-weight: 800;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--color-primary, #008BCB);
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Problem 3: Explanatory tag for Step 05 */
+.how-milestone-tag {
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-primary-dark, #006F9E);
+    background: var(--color-bg, #EAF7FB);
+    border: 1px solid var(--color-border, #D6EDF5);
+    padding: 2px 7px;
+    border-radius: var(--radius-pill, 9999px);
+}
+
+.m-title,
+.how-card-title {
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--color-text-main, #005A7A);
+    margin: 0 0 0.35rem 0;
+    line-height: 1.25;
+}
+
+.m-desc,
+.how-card-desc {
+    font-size: 0.84rem;
+    color: var(--color-text-muted, #5A7184);
+    line-height: 1.45;
+    margin: 0;
+}
+
+/* Problem 1: Standout key numbers treatment */
+.how-stat-highlight {
+    display: inline-block;
+    font-weight: 800;
+    color: var(--color-primary-dark, #006F9E);
+    background: var(--color-bg, #EAF7FB);
+    border: 1px solid var(--color-border, #D6EDF5);
+    border-radius: 4px;
+    padding: 0 4px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+.m-demo-box,
+.how-visual-box {
+    height: 76px;
+    width: 100%;
+    background: var(--color-bg, #EAF7FB);
+    border: 1px solid var(--color-border, #D6EDF5);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    position: relative;
+    overflow: hidden;
+}
+
+/* =========================================================================
+   LIVE CONTINUOUS ANIMATIONS FOR HOW TO PLAY STEPS (TRANSFORM & OPACITY ONLY)
+   ========================================================================= */
+
+/* --- Card 1: Letter Wheel Continuous Trace (Problem 4a: Distinguish traced segment) --- */
+.how-wheel-wrap {
+    position: relative;
+    width: 100px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.how-wheel-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.how-wheel-track {
+    fill: none;
+    stroke: var(--color-border, #D6EDF5);
+    stroke-width: 1.5;
+    stroke-dasharray: 4, 3;
+    opacity: 0.7;
+}
+
+.how-wheel-traced-segment {
+    fill: none;
+    stroke: var(--color-primary, #008BCB);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 3px rgba(0, 139, 203, 0.4));
+}
+
+.how-tracer-trail {
+    fill: var(--color-primary, #008BCB);
+    filter: drop-shadow(0 0 4px var(--color-primary-light, #33A2D5));
+}
+
+.how-node-pin {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-surface, #FFFFFF);
+    border: 1.5px solid var(--color-primary, #008BCB);
+    color: var(--color-text-main, #005A7A);
+    font-family: var(--font-gameplay, 'Nunito', sans-serif);
+    font-weight: 800;
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 1px 3px rgba(0, 90, 122, 0.15);
+}
+
+.how-node-pin.node-traced {
+    background: var(--color-primary, #008BCB);
+    color: var(--color-surface, #FFFFFF);
+}
+
+.how-node-pin.node-untraced {
+    border-color: var(--color-border, #D6EDF5);
+    color: var(--color-text-muted, #5A7184);
+}
+
+.how-node-1 { animation: howNodePulse 3.2s ease-in-out infinite 0s; }
+.how-node-2 { animation: howNodePulse 3.2s ease-in-out infinite 0.64s; }
+.how-node-3 { animation: howNodePulse 3.2s ease-in-out infinite 1.28s; }
+
+@keyframes howNodePulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    20% {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+}
+
+/* --- Card 2: Crossword Grid Pop --- */
+.how-tiles-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+}
+
+.how-tile {
+    width: 32px;
+    height: 32px;
+    background-color: var(--color-surface, #FFFFFF);
+    border: 1.5px solid var(--color-primary, #008BCB);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-gameplay, 'Nunito', sans-serif);
+    font-size: 0.95rem;
+    font-weight: 900;
+    color: var(--color-text-main, #005A7A);
+    box-shadow: 0 2px 5px rgba(0, 90, 122, 0.12);
+    will-change: transform, opacity;
+}
+
+.how-tile-1 { animation: howTileDropPop 3.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite 0s; }
+.how-tile-2 { animation: howTileDropPop 3.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite 0.2s; }
+.how-tile-3 { animation: howTileDropPop 3.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite 0.4s; }
+
+@keyframes howTileDropPop {
+    0%, 8% {
+        transform: translateY(-20px) scale(0.75);
+        opacity: 0;
+    }
+    22% {
+        transform: translateY(0) scale(1.14);
+        opacity: 1;
+    }
+    32%, 82% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    92%, 100% {
+        transform: translateY(-8px) scale(0.9);
+        opacity: 0;
+    }
+}
+
+/* --- Card 3: Earn XP and Credits Floating Chips (Problem 4c: Staggered XP & Credit Rewards) --- */
+.how-rewards-wrap {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    position: relative;
+    width: 100%;
+}
+
+.how-reward-chip {
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-weight: 800;
+    font-size: 0.75rem;
+    padding: 5px 9px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 90, 122, 0.08);
+    white-space: nowrap;
+    will-change: transform, opacity;
+}
+
+.chip-xp {
+    background: var(--color-surface, #FFFFFF);
+    color: var(--color-primary, #008BCB);
+    border: 1.5px solid var(--color-primary, #008BCB);
+    animation: howChipRiseXP 3.2s ease-out infinite 0s;
+}
+
+.chip-cr {
+    background: var(--color-primary-dark, #006F9E);
+    color: var(--color-surface, #FFFFFF);
+    border: 1.5px solid var(--color-primary, #008BCB);
+    animation: howChipRiseCR 3.2s ease-out infinite 0.6s;
+}
+
+@keyframes howChipRiseXP {
+    0%, 10% {
+        transform: translateY(16px);
+        opacity: 0;
+    }
+    26% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    72% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+    90%, 100% {
+        transform: translateY(-16px);
+        opacity: 0;
+    }
+}
+
+@keyframes howChipRiseCR {
+    0%, 10% {
+        transform: translateY(16px);
+        opacity: 0;
+    }
+    26% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    72% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+    90%, 100% {
+        transform: translateY(-16px);
+        opacity: 0;
+    }
+}
+
+/* --- Card 4: Continuous Flowing Hint Rain Stream (Problem 4d: 3 staggered chips) --- */
+.how-hint-stream {
+    position: relative;
+    width: 92%;
+    height: 76px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.how-hint-pill {
+    position: absolute;
+    width: 100%;
+    background: var(--color-surface, #FFFFFF);
+    border: 1px solid var(--color-border, #D6EDF5);
+    border-radius: 7px;
+    padding: 4px 7px;
+    box-shadow: 0 2px 5px rgba(0, 90, 122, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    box-sizing: border-box;
+    will-change: transform, opacity;
+}
+
+.hint-pill-1 { animation: howHintFall3 4.5s linear infinite 0s; }
+.hint-pill-2 { animation: howHintFall3 4.5s linear infinite 1.5s; }
+.hint-pill-3 { animation: howHintFall3 4.5s linear infinite 3s; }
+
+.how-hint-badge {
+    font-size: 0.58rem;
+    font-weight: 800;
+    color: var(--color-primary, #008BCB);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.how-hint-txt {
+    font-size: 0.65rem;
+    font-style: italic;
+    color: var(--color-text-main, #005A7A);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@keyframes howHintFall3 {
+    0% {
+        transform: translateY(-40px);
+        opacity: 0;
+    }
+    15% {
+        transform: translateY(-12px);
+        opacity: 0.95;
+    }
+    70% {
+        transform: translateY(14px);
+        opacity: 0.75;
+    }
+    100% {
+        transform: translateY(42px);
+        opacity: 0;
+    }
+}
+
+/* --- Card 5: Milestone Badges Prestige Seal (Problem 4e: Two distinct badges) --- */
+.how-badge-seal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    will-change: transform, opacity;
+    animation: howBadgePulse 3.2s ease-in-out infinite;
+}
+
+.how-badge-pills-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+.how-badge-pill {
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 7px;
+    border-radius: var(--radius-pill, 9999px);
+    box-shadow: 0 1px 3px rgba(0, 90, 122, 0.08);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+}
+
+.badge-pill-halfway {
+    background: var(--color-surface, #FFFFFF);
+    color: var(--color-primary-dark, #006F9E);
+    border: 1px solid var(--color-border, #D6EDF5);
+}
+
+.badge-pill-master {
+    background: var(--color-primary-dark, #006F9E);
+    color: var(--color-surface, #FFFFFF);
+    border: 1px solid var(--color-primary, #008BCB);
+}
+
+@keyframes howBadgePulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.95;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+}
+
+/* --- Accessibility: prefers-reduced-motion fallback --- */
+@media (prefers-reduced-motion: reduce) {
+    .m-card-3d:hover,
+    .how-step-card:hover,
+    .how-step-card:focus-within {
+        transform: none !important;
+    }
+    .how-tracer-trail,
+    .how-node-1,
+    .how-node-2,
+    .how-node-3,
+    .how-tile-1,
+    .how-tile-2,
+    .how-tile-3,
+    .chip-xp,
+    .chip-cr,
+    .hint-pill-1,
+    .hint-pill-2,
+    .hint-pill-3,
+    .how-badge-seal {
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+    .hint-pill-2,
+    .hint-pill-3 {
+        display: none;
+    }
+}
+
+/* -------------------------------------------------------------------------
+   INTERACTIVE 3D SPECIALTY LAB
+   ------------------------------------------------------------------------- */
+.specialty-lab-section {
+    width: 100%;
+}
+
+.specialty-lab-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+@media (min-width: 960px) {
+    .specialty-lab-layout {
+        grid-template-columns: 1.25fr 0.95fr;
+    }
+}
+
+.specialty-pills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.65rem;
+}
+
+.spec-button {
+    background: var(--color-surface, #FFFFFF);
+    border: 1.5px solid var(--color-border, #D6EDF5);
+    border-radius: 10px;
+    padding: 0.75rem 0.85rem;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.spec-button:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-primary, #008BCB);
+    box-shadow: 0 4px 12px rgba(0, 139, 203, 0.12);
+}
+
+.spec-button.active {
+    background: var(--color-surface, #FFFFFF);
+    border-color: var(--color-primary, #008BCB);
+    box-shadow: 0 4px 14px rgba(0, 139, 203, 0.2);
+    border-left: 4px solid var(--color-primary, #008BCB);
+}
+
+.sp-title {
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--color-text-main, #005A7A);
+}
+
+.sp-count {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-text-muted, #5A7184);
+}
+
+/* Container holding grid and toggle button */
+.specialty-pills-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* More Toggle Button: Hidden on desktop, visible on mobile */
+.spec-more-toggle-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 0.75rem 1.2rem;
+    background: #EAF7FB;
+    border: 1.5px dashed #008BCB;
+    border-radius: 10px;
+    color: #005A7A;
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+.spec-more-toggle-btn:hover, .spec-more-toggle-btn:active {
+    background: #D6EDF5;
+    color: #008BCB;
+    border-color: #005A7A;
+    transform: translateY(-1px);
+}
+
+.spec-toggle-icon {
+    font-size: 1.15rem;
+    font-weight: 900;
+    line-height: 1;
+    color: #008BCB;
+}
+
+.spec-toggle-text {
+    font-size: 0.88rem;
+    font-weight: 800;
+}
+
+/* Mobile responsive rules for specialties */
+@media (max-width: 768px) {
+    .spec-more-toggle-btn {
+        display: flex !important;
+    }
+
+    /* By default on mobile, hide the extra specialties past the first 3 */
+    .specialty-pills-grid:not(.expanded) .spec-item-extra {
+        display: none !important;
+    }
+
+    /* When expanded, show all with a smooth entrance */
+    .specialty-pills-grid.expanded .spec-item-extra {
+        display: flex !important;
+        animation: fadeIn 0.25s ease-out;
+    }
+}
+
+/* 3D Lab Card */
+.lab-card-perspective {
+    perspective: 1000px;
+    position: sticky;
+    top: 2rem;
+}
+
+.lab-card-3d {
+    background: var(--color-surface, #FFFFFF);
+    border: 2px solid var(--color-border, #D6EDF5);
+    border-radius: 18px;
+    padding: 1.85rem;
+    box-shadow: 0 16px 36px -8px rgba(0, 90, 122, 0.12);
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+}
+
+.lab-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid var(--color-border, #D6EDF5);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.lab-term-h3 {
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: var(--color-primary-dark, #006F9E);
+    margin: 0;
+}
+
+.lab-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+}
+
+.l-tag {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-pill, 9999px);
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.l-tag-diff { background: var(--color-primary, #008BCB); color: #FFFFFF; }
+.l-tag-len { background: var(--color-bg, #EAF7FB); color: var(--color-text-main, #005A7A); border: 1px solid var(--color-border, #D6EDF5); }
+
+.lab-definition-p {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--color-text-main, #005A7A);
+    margin: 0 0 1.25rem 0;
+    min-height: 70px;
+}
+
+.lab-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--color-primary, #008BCB);
+    font-weight: 800;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.lab-link:hover {
+    transform: translateX(4px);
+    text-decoration: underline;
+}
+
+/* -------------------------------------------------------------------------
+   CLINICAL CATEGORIES SECTION (Replacing 5 Progressive Levels)
+   ------------------------------------------------------------------------- */
+.categories-section {
+    width: 100%;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.category-card {
+    background: var(--color-surface, #FFFFFF);
+    border: 1.5px solid var(--color-border, #D6EDF5);
+    border-radius: 16px;
+    padding: 1.25rem 1.4rem;
+    box-shadow: 0 4px 14px rgba(0, 90, 122, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0, 139, 203, 0.12);
+    border-color: var(--color-primary-light, #33A2D5);
+}
+
+.category-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.category-card-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 10px;
+    background: #E0F2FE;
+    color: #0284C7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.category-card-title {
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--color-text-main, #005A7A);
+    margin: 0;
+}
+
+.category-card-desc {
+    font-size: 0.82rem;
+    color: var(--color-text-muted, #5A7184);
+    line-height: 1.45;
+    margin: 0;
+}
+
+.categories-toggle-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.75rem;
+}
+
+.btn-categories-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #F0F9FF;
+    color: #0284C7;
+    border: 1.5px solid #BAE6FD;
+    padding: 0.75rem 1.75rem;
+    border-radius: 9999px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-categories-more:hover {
+    background: #E0F2FE;
+    border-color: #7DD3FC;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+}
+
+.more-categories-wrapper {
+    margin-top: 1.25rem;
+}
+
+.more-categories-wrapper.hidden {
+    display: none !important;
+}
+
+@media (max-width: 900px) {
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .categories-grid {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+    .category-card {
+        padding: 1rem 1.15rem;
+    }
+}
+
+/* -------------------------------------------------------------------------
+   FINAL CTA BOX
+   ------------------------------------------------------------------------- */
+.landing-final-box {
+    background: var(--color-surface, #FFFFFF);
+    border: 2px solid var(--color-border, #D6EDF5);
+    border-radius: 24px;
+    padding: 3.5rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 16px 36px -10px rgba(0, 90, 122, 0.1);
+    margin-top: 1rem;
+}
+
+/* Accessibility Reduced Motion Rule */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    .hero-ecg-trace {
+        stroke-dashoffset: 0 !important;
+    }
+}

@@ -1,0 +1,108 @@
+/* scramble.css */
+.scramble-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.scramble-card {
+    margin-top: 2rem;
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+}
+
+.tier-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-primary);
+    color: white;
+    padding: 0.25rem 1rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.tier-main { background: var(--color-primary); }
+.tier-bonus { background: var(--color-accent); }
+.tier-expert { background: var(--color-diff-expert); }
+
+.scrambled-word {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+}
+
+.scramble-tile {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+    border: 2px solid #e2e8f0;
+    border-bottom: 6px solid #cbd5e1;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05), inset 0 2px 4px rgba(255,255,255,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 900;
+    font-family: 'Nunito', sans-serif;
+    text-transform: uppercase;
+    color: #1e293b;
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.8);
+    animation: float-slow 3s ease-in-out infinite alternate;
+}
+
+.scramble-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 1rem;
+    font-size: 1.5rem;
+    text-align: center;
+    border: 2px solid #ccc;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    font-family: monospace;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.scramble-input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+}
+
+.scramble-input.correct {
+    border-color: #22c55e;
+    border-bottom: 6px solid #16a34a;
+    background: linear-gradient(180deg, #bbf7d0 0%, #86efac 100%);
+    color: #166534;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    animation: bounce-pop 0.5s ease;
+}
+
+.actions-area {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.scramble-clue {
+    margin-top: 2rem;
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    text-align: left;
+    font-size: 1.1rem;
+    border-left: 4px solid var(--color-secondary);
+}
+
+.scramble-clue.hidden {
+    display: none;
+}

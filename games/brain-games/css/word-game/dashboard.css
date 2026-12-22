@@ -1,0 +1,662 @@
+/* dashboard.css */
+
+.font-calibri {
+    font-family: Calibri, "Segoe UI", Arial, sans-serif;
+}
+
+/* Explicitly hide any total score or 3D visual graphics in title box */
+.hero-stat-total-score,
+.hero-stats-col,
+.hero-visual-3d,
+#hero-total-score {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+}
+
+.dashboard-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Modal Medindia styling */
+.modal-medindia-box {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.read-more-medindia-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #0066cc;
+    text-decoration: none;
+    transition: color 0.15s ease, text-decoration 0.15s ease;
+}
+
+.read-more-medindia-btn:hover {
+    color: #004c99;
+    text-decoration: underline;
+}
+
+/* Solved interactive words */
+.solved-word-interactive {
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border-radius: 0.375rem;
+}
+
+.solved-word-interactive:hover {
+    background-color: #ebf5fe;
+    outline: 2px solid #0084ff;
+}
+
+.solved-word-interactive:focus-visible {
+    outline: 2px solid #0084ff;
+    outline-offset: 2px;
+}
+
+/* Mastered terms chips */
+.mastered-term-chip {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #1e293b;
+    transition: all 0.15s ease;
+}
+
+.mastered-term-chip:hover {
+    background: #eff6ff;
+    border-color: #0084ff;
+    color: #0066cc;
+    transform: translateY(-1px);
+}
+
+.mastered-term-chip:active {
+    transform: translateY(0);
+}
+
+/* End Game Floating Action Button */
+.btn-end-game {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #0B2238 0%, #153A60 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.625rem 1.25rem;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(56, 189, 248, 0.4);
+    box-shadow: 0 4px 16px rgba(11, 34, 56, 0.4), 0 0 10px rgba(0, 140, 255, 0.15);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(8px);
+}
+
+.btn-end-game:hover {
+    background: linear-gradient(135deg, #103050 0%, #1c4d80 100%);
+    border-color: rgba(56, 189, 248, 0.8);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 22px rgba(0, 140, 255, 0.35), 0 0 16px rgba(56, 189, 248, 0.25);
+}
+
+.btn-end-game:active {
+    transform: translateY(0) scale(0.97);
+    background: #0B2238;
+}
+
+@media (max-width: 640px) {
+    .btn-end-game {
+        bottom: 1rem;
+        right: 1rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.75rem;
+    }
+}
+
+/* Hero Daily Puzzle Card - Deep Medical Blue Theme as per Screenshot */
+.hero-daily-card,
+.medword-hero-card {
+    background: linear-gradient(135deg, #094582 0%, #085A9F 48%, #0077BE 100%) !important;
+    border: none !important;
+    border-radius: 1.25rem !important;
+    box-shadow: 0 8px 24px rgba(9, 69, 130, 0.22) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    padding: 1.5rem 2rem !important;
+}
+
+.medword-hero-content {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 1.5rem !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+.medword-hero-left {
+    flex: 1 1 65% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.35rem !important;
+}
+
+.medword-hero-title-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+}
+
+.medword-logo-badge {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    background: rgba(0, 229, 255, 0.15) !important;
+    border: 1.5px solid rgba(0, 229, 255, 0.45) !important;
+    border-radius: 10px !important;
+    flex-shrink: 0 !important;
+}
+
+.medword-hero-title {
+    color: #FFFFFF !important;
+    font-size: 1.6rem !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    font-family: inherit !important;
+}
+
+.medword-dash {
+    color: #38BDF8 !important;
+    opacity: 0.8 !important;
+}
+
+.medword-hero-subtitle {
+    color: #E0F2FE !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    letter-spacing: 0.02em !important;
+}
+
+.medword-hero-desc {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+    max-width: 540px !important;
+    margin: 0.25rem 0 0.5rem 0 !important;
+}
+
+.medword-hero-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    margin-top: 0.25rem !important;
+}
+
+.btn-hero-howtoplay {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.4rem !important;
+    background: #008BCB !important;
+    color: #FFFFFF !important;
+    font-size: 0.875rem !important;
+    font-weight: 800 !important;
+    padding: 0.55rem 1.4rem !important;
+    border-radius: 9999px !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(0, 139, 203, 0.45) !important;
+    cursor: pointer !important;
+    transition: transform 0.15s ease, background 0.15s ease !important;
+}
+
+.btn-hero-howtoplay:hover {
+    background: #009ce4 !important;
+    transform: translateY(-1px) !important;
+}
+
+.btn-hero-playnow {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.4rem !important;
+    background: linear-gradient(135deg, #00A6D6 0%, #0077B6 100%) !important;
+    color: #FFFFFF !important;
+    font-size: 0.875rem !important;
+    font-weight: 900 !important;
+    padding: 0.55rem 1.4rem !important;
+    border-radius: 9999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 4px 14px rgba(0, 119, 182, 0.45) !important;
+    cursor: pointer !important;
+    transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+
+.btn-hero-playnow span,
+.btn-hero-playnow .btn-play-icon {
+    color: #FFFFFF !important;
+}
+
+.btn-hero-playnow:hover {
+    background: linear-gradient(135deg, #00B4D8 0%, #0085B2 100%) !important;
+    color: #FFFFFF !important;
+    filter: brightness(1.08) !important;
+    transform: translateY(-1px) !important;
+}
+
+.btn-hero-playnow:active {
+    color: #FFFFFF !important;
+    transform: translateY(0) !important;
+}
+
+.medword-modal-popup {
+    background: #FFFFFF !important;
+    border: 1.5px solid #CBD5E1 !important;
+    border-radius: 1.5rem !important;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(226, 232, 240, 0.8) !important;
+    padding: 1.75rem 1.5rem !important;
+    width: 92% !important;
+    max-width: 480px !important;
+    position: relative !important;
+    color: #0F172A !important;
+    box-sizing: border-box !important;
+}
+
+.medword-modal-close {
+    position: absolute !important;
+    top: 1rem !important;
+    right: 1rem !important;
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #F1F5F9 !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 9999px !important;
+    color: #475569 !important;
+    font-size: 1.35rem !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    z-index: 20 !important;
+}
+
+.medword-modal-close:hover {
+    background: #E2E8F0 !important;
+    color: #0F172A !important;
+    transform: scale(1.06) !important;
+}
+
+.medword-modal-popup .medword-hero-title-row {
+    padding-right: 2.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.65rem !important;
+}
+
+.medword-modal-popup .medword-hero-title {
+    color: #0F172A !important;
+    font-size: 1.25rem !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+}
+
+.medword-modal-popup .medword-hero-subtitle {
+    color: #0084FF !important;
+    font-size: 0.92rem !important;
+    font-weight: 800 !important;
+    margin: 0.35rem 0 0.5rem 0 !important;
+}
+
+.medword-modal-popup .medword-hero-desc {
+    color: #475569 !important;
+    font-size: 0.85rem !important;
+    line-height: 1.5 !important;
+    margin: 0 0 1rem 0 !important;
+}
+
+.medword-modal-popup .btn-hero-howtoplay {
+    background: #F0F9FF !important;
+    color: #0284C7 !important;
+    border: 1.5px solid #BAE6FD !important;
+    font-weight: 700 !important;
+}
+
+.medword-modal-popup .btn-hero-howtoplay:hover {
+    background: #E0F2FE !important;
+}
+
+.medword-modal-popup .btn-hero-playnow {
+    background: linear-gradient(135deg, #0084FF 0%, #0066CC 100%) !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #0070DB !important;
+    box-shadow: 0 4px 12px rgba(0, 132, 255, 0.35) !important;
+    font-weight: 800 !important;
+}
+
+.medword-modal-popup .btn-hero-restart {
+    background: #F8FAFC !important;
+    color: #475569 !important;
+    border: 1.5px solid #CBD5E1 !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    font-size: 0.875rem !important;
+    padding: 0.55rem 1.25rem !important;
+    border-radius: 9999px !important;
+    cursor: pointer !important;
+    transition: background 0.15s ease, border-color 0.15s ease !important;
+}
+
+.medword-modal-popup .btn-hero-restart:hover {
+    background: #F1F5F9 !important;
+    color: #0F172A !important;
+    border-color: #94A3B8 !important;
+}
+
+.medword-modal-popup .btn-hero-leaderboard {
+    background: #FFFBEB !important;
+    color: #92400E !important;
+    border: 1.5px solid #FDE68A !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    font-size: 0.875rem !important;
+    padding: 0.55rem 1.25rem !important;
+    border-radius: 9999px !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+}
+
+.medword-modal-popup .btn-hero-leaderboard:hover {
+    background: #FEF3C7 !important;
+    color: #78350F !important;
+    border-color: #FCD34D !important;
+    transform: translateY(-1px) !important;
+}
+
+.btn-play-icon {
+    font-size: 0.75rem !important;
+}
+
+.medword-hero-right {
+    flex: 0 0 35% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    position: relative !important;
+}
+
+.medword-hero-slogan {
+    font-size: 0.95rem !important;
+    font-style: italic !important;
+    font-weight: 600 !important;
+    color: #7DD3FC !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important;
+    margin-bottom: -0.5rem !important;
+    letter-spacing: 0.02em !important;
+}
+
+.medword-stethoscope-art {
+    position: relative !important;
+    transform: scale(0.95) !important;
+    transform-origin: right center !important;
+}
+
+.hero-3d-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 800px;
+}
+
+.hero-3d-card {
+    background: linear-gradient(135deg, #00A6D6 0%, #008BCB 100%);
+    border-radius: 2rem;
+    box-shadow: 0 16px 36px rgba(0, 139, 203, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+/* Embedded Dashboard Game Container (Directly Below Title Box) */
+#dashboard-game-container {
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 900px) {
+    html {
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        height: auto !important;
+        min-height: 100% !important;
+    }
+
+    body,
+    body.hc-game-active,
+    body:has(.hidden-clue-container) {
+        display: block !important;
+        overflow-y: visible !important;
+        overflow-x: hidden !important;
+        height: auto !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 44px 0 0 0 !important;
+    }
+
+    body.hc-game-active #main-wrapper,
+    body:has(.hidden-clue-container) #main-wrapper,
+    #main-wrapper {
+        display: block !important;
+        overflow-y: visible !important;
+        overflow-x: hidden !important;
+        height: auto !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 6px 0 6rem 0 !important;
+    }
+
+    body.hc-game-active #main-content,
+    body:has(.hidden-clue-container) #main-content,
+    #main-content {
+        display: block !important;
+        overflow-y: visible !important;
+        overflow-x: hidden !important;
+        height: auto !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 0.5rem 2rem 0.5rem !important;
+        max-width: 100vw !important;
+    }
+
+    /* Mobile: Move dashboard card to separate pop-up modal and hide inline version completely */
+    .medword-hero-card-inline,
+    .hero-daily-card.medword-hero-card-inline,
+    body.hc-game-active .medword-hero-card-inline,
+    body:has(.hidden-clue-container) .medword-hero-card-inline {
+        display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .medword-modal-popup {
+        width: 92% !important;
+        max-width: 420px !important;
+        margin: 0 auto !important;
+        padding: 1.5rem 1.25rem !important;
+        border-radius: 1.25rem !important;
+        box-sizing: border-box !important;
+        background: #FFFFFF !important;
+        border: 1.5px solid #CBD5E1 !important;
+    }
+
+    .medword-modal-popup .medword-hero-content {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.65rem !important;
+        width: 100% !important;
+    }
+
+    .medword-modal-popup .medword-hero-left {
+        width: 100% !important;
+        align-items: flex-start !important;
+    }
+
+    .medword-modal-popup .medword-hero-title-row {
+        padding-right: 2.75rem !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .medword-modal-popup .medword-hero-title {
+        font-size: 1.15rem !important;
+        line-height: 1.25 !important;
+        color: #0F172A !important;
+    }
+
+    .medword-modal-popup .medword-hero-subtitle {
+        font-size: 0.88rem !important;
+        color: #0084FF !important;
+    }
+
+    .medword-modal-popup .medword-hero-desc {
+        font-size: 0.8125rem !important;
+        line-height: 1.45 !important;
+        max-width: 100% !important;
+        margin: 0.2rem 0 0.65rem 0 !important;
+        color: #475569 !important;
+    }
+
+    .medword-modal-popup .medword-hero-actions {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 0.5rem !important;
+        width: 100% !important;
+    }
+
+    .btn-hero-howtoplay,
+    .btn-hero-playnow,
+    .btn-hero-restart,
+    .btn-hero-leaderboard {
+        flex: 1 1 auto !important;
+        justify-content: center !important;
+        padding: 0.5rem 0.85rem !important;
+        font-size: 0.8125rem !important;
+        white-space: nowrap !important;
+        border-radius: 9999px !important;
+    }
+
+    body.hc-game-active #dashboard-screen,
+    body:has(.hidden-clue-container) #dashboard-screen,
+    body.hc-game-active #dashboard-screen > div,
+    body:has(.hidden-clue-container) #dashboard-screen > div {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0.75rem !important;
+        overflow-y: visible !important;
+    }
+
+    body.hc-game-active #dashboard-game-container,
+    body:has(.hidden-clue-container) #dashboard-game-container {
+        display: block !important;
+        height: auto !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 0 2rem 0 !important;
+        overflow-y: visible !important;
+        flex: 0 0 auto !important;
+    }
+}
+
+.hero-3d-card:hover {
+    transform: scale(1.03) rotate(-2deg);
+}
+
+.hero-3d-cross {
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+}
+
+.hero-floating-pill-cyan {
+    position: absolute;
+    top: -0.75rem;
+    right: -0.75rem;
+    width: 3.25rem;
+    height: 3.25rem;
+    background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+    border-radius: 1rem;
+    transform: rotate(14deg);
+    box-shadow: 0 8px 18px rgba(2, 132, 199, 0.4), inset 0 2px 3px rgba(255, 255, 255, 0.5);
+    animation: floatSlow 4s ease-in-out infinite alternate;
+}
+
+.hero-floating-pill-red {
+    position: absolute;
+    bottom: -0.5rem;
+    left: -0.75rem;
+    width: 3.25rem;
+    height: 3.25rem;
+    background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+    border-radius: 1rem;
+    transform: rotate(-16deg);
+    box-shadow: 0 8px 18px rgba(225, 29, 72, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.5);
+    animation: floatSlow 4s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatSlow {
+    0% {
+        transform: translateY(0px) rotate(10deg);
+    }
+    100% {
+        transform: translateY(-6px) rotate(16deg);
+    }
+}
+
+
