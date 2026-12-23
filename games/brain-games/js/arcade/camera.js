@@ -29,13 +29,13 @@ const make = (k, C, o) => kept[k] = kept[k] || files().then(async ({ v, f }) => 
 const weak = (navigator.deviceMemory || 8) < 4;
 const loadPose = () => make('pose', 'PoseLandmarker', { model: weak ? poseModel('lite') : [poseModel('full'), poseModel('lite')], numPoses: 1, minPoseDetectionConfidence: .5, minPosePresenceConfidence: .5, minTrackingConfidence: .55 }), loadHands = n => make('hand' + n, 'HandLandmarker', { model: HAND, numHands: n, minHandDetectionConfidence: .5, minHandPresenceConfidence: .5, minTrackingConfidence: .5 });
 /* One-Euro filter: still when you are still, quick when you are quick */
-const euro = (q, x, dt, unit) => { if (q.h == null) { q.h = x; q.d = 0; return x; } const a = c => 1 / (1 + 1 / (2 * Math.PI * c * dt)), d = (x - q.h) / dt; q.d += (d - q.d) * a(1.2); return q.h += (x - q.h) * a(1.3 + 1.5 * Math.abs(q.d) / unit); };
+const euro = (q, x, dt, unit) => { if (q.h == null) { q.h = x; q.d = 0; return x; } const a = c => 1 / (1 + 1 / (2 * Math.PI * c * dt)), d = (x - q.h) / dt; q.d += (d - q.d) * a(3); return q.h += (x - q.h) * a(2.2 + 5 * Math.abs(q.d) / unit); };
 const mix = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, v: Math.min(a.v, b.v) });
 const cam = MBG.cam = {
   mix,
   /** Opens the camera view. opts: { title, text, icon, onReady(view) } */
   open(el, ctx, opts) {
-    const box = U.h(`<div class="cam"><video playsinline muted></video><canvas aria-label="${U.esc(opts.title)}"></canvas><div class="cam-ask" style="--pic:url('${(document.body.dataset.root || '/')}games/brain-games/images/covers/${ctx.id}.webp?v=4')"><div><h3>${U.esc(opts.title)}</h3><p>${U.esc(opts.text)}</p>
+    const box = U.h(`<div class="cam"><video playsinline muted></video><canvas aria-label="${U.esc(opts.title)}"></canvas><div class="cam-ask" style="--pic:url('${(document.body.dataset.root || '/')}games/brain-games/images/covers/${ctx.id}.webp?v=5')"><div><h3>${U.esc(opts.title)}</h3><p>${U.esc(opts.text)}</p>
       <button class="cbtn red big" data-cam>Turn on my camera</button><button class="linkbtn" data-touch>Play without a camera</button><small>Your video stays on your device. Nothing is recorded or sent.</small></div></div></div>`);
     el.append(box); const cv = box.querySelector('canvas'), video = box.querySelector('video'), ask = box.querySelector('.cam-ask'), g = cv.getContext('2d'); let stream = null, det = null, hdet = null, lastV = -1, lastDet = 0, seenAt = 0, tick = 0, face = opts.facing || 'user'; const flt = {}, wantHands = opts.hands || 0, wantPose = opts.pose !== false;
     const view = { box, cv, g, W: 0, H: 0, mode: 'touch', p: {}, seen: false, unit: 40, hands: [], fingers: [], video, mirror: false, t: 0, ptr: null,
@@ -67,10 +67,15 @@ const cam = MBG.cam = {
     });
     const put = (i, x, y, v, z) => { const o = view.p[i]; if (!o) view.p[i] = { x, y, z: z || 0, v, tx: x, ty: y, tz: z || 0 }; else { o.tx = x; o.ty = y; o.tz = z || 0; o.v += (v - o.v) * .5; } };
     const F = k => flt[k] = flt[k] || {};
+    /* The picture on the screen is always the exact picture the joints were found in, so bones and germs never trail behind the body. */
+    const still = document.createElement('canvas'), sg = still.getContext('2d', { alpha: false }); let has = false, slow = 0, runs = 0, lite = weak;
+    function grab() { const vw = video.videoWidth, vh = video.videoHeight; if (!vw) return false; const k = Math.min(1, 1280 / Math.max(vw, vh)), w = Math.round(vw * k), h = Math.round(vh * k); if (still.width !== w || still.height !== h) { still.width = w; still.height = h; } sg.drawImage(video, 0, 0, w, h); return has = true; }
+    /* a device that needs too long for the exact model gets the light one, so the picture stays smooth */
+    function speed(ms) { if (lite || !det) return; slow += ms; if (++runs < 30) return; const m = slow / runs; slow = runs = 0; if (m > 62) { lite = true; make('poseL', 'PoseLandmarker', { model: poseModel('lite'), numPoses: 1, minPoseDetectionConfidence: .5, minPosePresenceConfidence: .5, minTrackingConfidence: .55 }).then(d => { if (ctx.alive()) det = d; }).catch(() => {}); } }
     function read(dt0, now) {
       const vw = video.videoWidth || 4, vh = video.videoHeight || 3, k = Math.max(view.W / vw, view.H / vh), dw = vw * k, dh = vh * k, ox = (view.W - dw) / 2, oy = (view.H - dh) / 2, X = m => ox + (view.mirror ? 1 - m.x : m.x) * dw; tick++;
-      if (det) { let q = null; try { const r = det.detectForVideo(video, now); q = r && r.landmarks && r.landmarks[0]; } catch (e) {} if (q) { if (now - seenAt > 700) for (const n in flt) if (n[0] === 'p') delete flt[n]; seenAt = now; q.forEach((m, i) => { const u = view.unit; put(i, euro(F('px' + i), X(m), dt0, u), euro(F('py' + i), oy + m.y * dh, dt0, u), m.visibility == null ? 1 : m.visibility, euro(F('pz' + i), m.z * dw, dt0, u * 3)); }); } }
-      if (hdet && (!det || tick % 2 === 0)) { let L = []; try { const r = hdet.detectForVideo(video, now); L = (r && r.landmarks) || []; } catch (e) {} const old = view.fingers, d2 = det ? dt0 * 2 : dt0; view.fingers = L.map(h => { const c = { x: X(h[9]), y: oy + h[9].y * dh }; let o = null, bd = view.W * .16; old.forEach(f => { const d = Math.hypot(f[9].tx - c.x, f[9].ty - c.y); if (d < bd && !f.used) { bd = d; o = f; } }); if (o) o.used = 1; const n = h.map((m, i) => { const q = o ? o[i] : null, sz = Math.hypot(X(h[5]) - X(h[17]), (h[5].y - h[17].y) * dh) + 1, e = q ? q.e : [{}, {}]; const x = euro(e[0], X(m), d2, sz), y = euro(e[1], oy + m.y * dh, d2, sz); return { x: q ? q.x : x, y: q ? q.y : y, z: m.z * dw, tx: x, ty: y, e }; }); n.id = o ? o.id : ++view.fid; n.age = o ? o.age + 1 : 0; n.miss = 0; return n; }); old.forEach(f => { if (!f.used && f.miss < 3) { f.miss++; view.fingers.push(f); } delete f.used; }); if (!det && L.length) seenAt = now; }
+      if (det) { let q = null; try { const r = det.detectForVideo(still, now); q = r && r.landmarks && r.landmarks[0]; } catch (e) {} if (q) { if (now - seenAt > 700) for (const n in flt) if (n[0] === 'p') delete flt[n]; seenAt = now; q.forEach((m, i) => { const u = view.unit; put(i, euro(F('px' + i), X(m), dt0, u), euro(F('py' + i), oy + m.y * dh, dt0, u), m.visibility == null ? 1 : m.visibility, euro(F('pz' + i), m.z * dw, dt0, u * 3)); }); } }
+      if (hdet && (!det || tick % 2 === 0)) { let L = []; try { const r = hdet.detectForVideo(still, now); L = (r && r.landmarks) || []; } catch (e) {} const old = view.fingers, d2 = det ? dt0 * 2 : dt0; view.fingers = L.map(h => { const c = { x: X(h[9]), y: oy + h[9].y * dh }; let o = null, bd = view.W * .16; old.forEach(f => { const d = Math.hypot(f[9].tx - c.x, f[9].ty - c.y); if (d < bd && !f.used) { bd = d; o = f; } }); if (o) o.used = 1; const n = h.map((m, i) => { const q = o ? o[i] : null, sz = Math.hypot(X(h[5]) - X(h[17]), (h[5].y - h[17].y) * dh) + 1, e = q ? q.e : [{}, {}]; const x = euro(e[0], X(m), d2, sz), y = euro(e[1], oy + m.y * dh, d2, sz); return { x: q ? q.x : x, y: q ? q.y : y, z: m.z * dw, tx: x, ty: y, e }; }); n.id = o ? o.id : ++view.fid; n.age = o ? o.age + 1 : 0; n.miss = 0; return n; }); old.forEach(f => { if (!f.used && f.miss < 3) { f.miss++; view.fingers.push(f); } delete f.used; }); if (!det && L.length) seenAt = now; }
     }
     view.fid = 0;
     /** Call once per frame, first: finds the body, draws the picture, updates view.p, view.hands and view.fingers. */
@@ -78,10 +83,10 @@ const cam = MBG.cam = {
       view.t += dt; const { W, H } = view, now = performance.now();
       if (view.mode === 'cam') {
         const vw = video.videoWidth || 4, vh = video.videoHeight || 3, k = Math.max(W / vw, H / vh), dw = vw * k, dh = vh * k, ox = (W - dw) / 2, oy = (H - dh) / 2;
-        if (video.currentTime !== lastV && now - lastDet > 24) { const d0 = U.clamp((now - lastDet) / 1000, .02, .2); lastV = video.currentTime; lastDet = now; read(d0, now); }
-        const e = Math.min(1, dt * 26); for (const i in view.p) { const o = view.p[i]; o.x += (o.tx - o.x) * e; o.y += (o.ty - o.y) * e; o.z += (o.tz - o.z) * e; } view.fingers.forEach(f => f.forEach(o => { o.x += (o.tx - o.x) * e; o.y += (o.ty - o.y) * e; }));
+        if (video.currentTime !== lastV && now - lastDet > 24) { const d0 = U.clamp((now - lastDet) / 1000, .02, .2); lastV = video.currentTime; lastDet = now; if (grab()) { read(d0, now); speed(performance.now() - now); } }
+        const e = 1; for (const i in view.p) { const o = view.p[i]; o.x += (o.tx - o.x) * e; o.y += (o.ty - o.y) * e; o.z += (o.tz - o.z) * e; } view.fingers.forEach(f => f.forEach(o => { o.x += (o.tx - o.x) * e; o.y += (o.ty - o.y) * e; }));
         view.seen = now - seenAt < 700 || !wantPose;
-        g.save(); if (view.mirror) { g.translate(W, 0); g.scale(-1, 1); } g.drawImage(video, ox, oy, dw, dh); g.restore();
+        g.save(); if (view.mirror) { g.translate(W, 0); g.scale(-1, 1); } if (has) g.drawImage(still, ox, oy, dw, dh); g.restore();
         if (tint) { g.fillStyle = `rgba(8,10,16,${tint})`; g.fillRect(0, 0, W, H); }
       } else {
         view.seen = true; if (opts.backdrop) opts.backdrop(g, W, H, view.t); else { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#20303A'); gr.addColorStop(.72, '#3E5660'); gr.addColorStop(.721, '#26353C'); gr.addColorStop(1, '#141D22'); g.fillStyle = gr; g.fillRect(0, 0, W, H); const l = g.createRadialGradient(W / 2, H * .3, 0, W / 2, H * .3, H * .8); l.addColorStop(0, 'rgba(190,225,235,.4)'); l.addColorStop(1, 'rgba(190,225,235,0)'); g.fillStyle = l; g.fillRect(0, 0, W, H); }
@@ -93,7 +98,7 @@ const cam = MBG.cam = {
       const old = view.hands, H2 = [];
       if (view.mode === 'cam') [[15, 19, 'L'], [16, 20, 'R']].forEach(([w, f, side]) => { if (!view.ok(w) || !view.seen) return; const f1 = p[f] || p[w], x = p[w].x + (f1.x - p[w].x) * 1.1, y = p[w].y + (f1.y - p[w].y) * 1.1; H2.push({ side, x, y }); });
       if (view.ptr) H2.push({ side: 'P', x: view.ptr.x, y: view.ptr.y });
-      H2.forEach(h => { const o = old.find(q => q.side === h.side); h.px = o ? o.x : h.x; h.py = o ? o.y : h.y; const k = Math.max(dt, .008); h.sp = Math.hypot(h.x - h.px, h.y - h.py) / k / view.unit; h.vx = (h.x - h.px) / k; h.vy = (h.y - h.py) / k; });
+      H2.forEach(h => { const o = old.find(q => q.side === h.side); h.px = o ? o.x : h.x; h.py = o ? o.y : h.y; const k = Math.max(dt, .008); const c = view.mode === 'cam' && h.side !== 'P' && o ? Math.min(1, dt * 24) : 1, l = (a, b) => (a || 0) + (b - (a || 0)) * c; h.sp = l(o && o.sp, Math.hypot(h.x - h.px, h.y - h.py) / k / view.unit); h.vx = l(o && o.vx, (h.x - h.px) / k); h.vy = l(o && o.vy, (h.y - h.py) / k); });
       view.hands = H2;
       if (view.mode === 'cam' && !view.seen && !opts.quiet) { g.fillStyle = 'rgba(8,10,16,.55)'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `800 ${Math.min(W * .05, 30 * view.d)}px "Saira Condensed",sans-serif`; g.fillText('Step back so I can see you', W / 2, H * .48); }
     }

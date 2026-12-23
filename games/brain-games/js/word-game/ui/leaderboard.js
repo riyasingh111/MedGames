@@ -170,7 +170,7 @@ class LeaderboardUI {
         if (dismissBtn) dismissBtn.onclick = () => this.hideLeaderboard();
         if (shareBtn) {
             shareBtn.onclick = () => {
-                this.copyGameUrl("🏆 Can you beat my clinical rank on MedWord? Solve medical crosswords and test your diagnostic vocabulary!");
+                this.copyGameUrl("Can you beat my rank in the Medical Word Game? Solve medical crosswords and test your medical words!");
                 const originalHtml = shareBtn.innerHTML;
                 shareBtn.innerHTML = '<span>✓ Challenge Link Copied!</span>';
                 shareBtn.classList.remove('from-amber-500', 'to-amber-600');
@@ -218,14 +218,13 @@ class LeaderboardUI {
     copyGameUrl(customMessage = null) {
         const gameUrl = this.getGameUrl();
         const player = this.getPlayerStats();
-        const shareText = customMessage || `🧠 MedWord Medical Challenge: I'm currently at ${player.xp} XP! Can you beat my medical word score? Test your clinical vocabulary: ${gameUrl}`;
+        const shareText = `${customMessage || `I have ${player.xp} XP in the Medical Word Game. Can you beat my score?`}\n\nPlay games at Medindia: ${gameUrl}`;
 
         // Attempt Web Share API on supported devices (Mobile Safari/Chrome)
         if (navigator.share && /mobile|android|iphone|ipad/i.test(navigator.userAgent || '')) {
             navigator.share({
-                title: 'MedWord — The Medical Word Challenge',
-                text: shareText,
-                url: gameUrl
+                title: 'Medical Word Game',
+                text: shareText
             }).catch(() => {
                 // User cancelled or share failed, fallback to clipboard
                 this.fallbackCopyToClipboard(shareText);

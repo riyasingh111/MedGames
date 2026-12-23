@@ -1113,3 +1113,15 @@ body.in-game #playArea:has(.stage>.w3,.stage>.g3,.stage>.cam){position:fixed;ins
 .gp-by{color:var(--ink-2);font:600 1rem/1.2 var(--font-display)}.gp-by a{color:var(--ink);text-decoration:underline}
 .foot .wrap.foot-credit{display:block}.foot-credit{margin-top:22px;color:#fff;font-weight:700}.foot-credit a{color:#fff;text-decoration:underline}.foot-credit+.foot-legal{margin-top:6px}
 @media (max-width:560px){.creator{gap:14px}.creator-mono{width:58px;height:58px;font-size:1.6rem}}
+
+/* sharing: picture card and one labelled button for every app */
+.share-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:12px 6px}
+.sh-btn{width:auto;height:auto;border-radius:0;background:none;box-shadow:none;color:var(--ink);padding:0;gap:5px;justify-items:center;align-content:start;min-width:0}
+.sh-btn>span{width:48px;height:48px;border-radius:12px;background:var(--sc);color:#fff;display:grid;place-items:center}
+.sh-btn>span svg{width:24px;height:24px}
+.sh-btn small{font:600 .78rem/1.1 var(--font-body);color:var(--ink-2)}
+.sh-btn:active,.sh-btn:hover{box-shadow:none;transform:none}.sh-btn:hover>span{filter:brightness(1.12)}.sh-btn:active>span{transform:translateY(2px)}
+.sh-btn.ok{outline:0}.sh-btn.ok>span{outline:3px solid var(--good)}
+.share-card{display:grid;gap:10px;margin-bottom:6px}.share-card[hidden]{display:none}.share-card .scorecard{height:auto;display:block}.rx-share .share-card{max-width:560px}
+.share-url{align-items:flex-end;margin-top:14px}.share-url textarea{flex:1;min-width:0;resize:none;border:2px solid var(--line);border-radius:4px;padding:8px 10px;font:inherit;font-size:.95rem;color:var(--ink-2);background:var(--card)}
+.mine [data-my-share]{margin:0 0 10px}.lvl-label .linkbtn{margin-left:10px}

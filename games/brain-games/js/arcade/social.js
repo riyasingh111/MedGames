@@ -231,76 +231,134 @@ function paintMyGames() {
   const box = $('#myGames'); if (!box) return;
   const ids = [...new Set([...favList('fav'), ...favList('bookmark'), ...L.recent])].filter(id => MBG.meta(id)).slice(0, 10);
   box.hidden = !ids.length; if (!ids.length) return;
+  if (!box.querySelector('[data-my-share]')) { const b = h('<button type="button" class="cbtn white small" data-my-share>Share my progress</button>'); b.addEventListener('click', () => MBG.shareProgress()); box.querySelector('h2').after(b); }
   $('#myGamesRow').innerHTML = ids.map(id => { const g = MBG.meta(id); const tag = favList('fav').includes(id) ? '❤️' : favList('bookmark').includes(id) ? '🔖' : '↻';
     return `<a class="mine-card" href="${MBG.gameUrl(id)}" style="--cc:var(--cat-${g.category})"><span class="mine-th">${MBG.art.thumb(id)}</span><span class="mine-tag" aria-hidden="true">${tag}</span><b>${esc(g.name)}</b></a>`; }).join('');
 }
 
 /* ---------- sharing ---------- */
+const LOCAL = /^(localhost|127\.|\[)/.test(location.hostname), BASE = LOCAL ? SITE + '/' : location.origin + ROOT;
+const PLACE = /medindia/.test(location.hostname) || LOCAL ? 'medindia.net/brain-games' : (location.host + ROOT).replace(/\/$/, '');
+const INVITE = 'Play games at Medindia';
+/** Every link or code that leaves the site carries this message. */
+const message = o => `${o.text}\n\n${INVITE}: ${o.url}`;
+MBG.shareMessage = (text, url) => message({ text, url });
+const ogImage = id => `${BASE}games/brain-games/images/og/${id}.png`;
 function shareLinks(o) {
-  const u = encodeURIComponent(o.url), t = encodeURIComponent(o.text), tt = encodeURIComponent(o.text + ' ' + o.url), img = encodeURIComponent(o.image || SITE + '/MedGames/games/brain-games/images/og/home.png');
+  const e = encodeURIComponent, u = e(o.url), t = e(`${o.text}\n\n${INVITE}:`), all = e(message(o)), img = e(o.image || ogImage('home'));
   return [
-    ['whatsapp', 'WhatsApp', `https://wa.me/?text=${tt}`, '#25D366'],
+    ['whatsapp', 'WhatsApp', `https://wa.me/?text=${all}`, '#1FAF55'],
     ['facebook', 'Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`, '#1877F2'],
+    ['instagram', 'Instagram', 'https://www.instagram.com/', '#D62976'],
     ['x', 'X', `https://twitter.com/intent/tweet?text=${t}&url=${u}`, '#111111'],
+    ['telegram', 'Telegram', `https://t.me/share/url?url=${u}&text=${e(o.text + '\n' + INVITE)}`, '#2297D4'],
+    ['threads', 'Threads', `https://www.threads.net/intent/post?text=${all}`, '#111111'],
     ['linkedin', 'LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`, '#0A66C2'],
-    ['pinterest', 'Pinterest', `https://pinterest.com/pin/create/button/?url=${u}&media=${img}&description=${t}`, '#E60023'],
-    ['reddit', 'Reddit', `https://www.reddit.com/submit?url=${u}&title=${t}`, '#FF4500'],
-    ['telegram', 'Telegram', `https://t.me/share/url?url=${u}&text=${t}`, '#26A5E4'],
-    ['email', 'Email', `mailto:?subject=${encodeURIComponent(o.title || 'Medindia Brain Games')}&body=${tt}`, '#5B6577']
+    ['pinterest', 'Pinterest', `https://pinterest.com/pin/create/button/?url=${u}&media=${img}&description=${t}`, '#D3001F'],
+    ['reddit', 'Reddit', `https://www.reddit.com/submit?url=${u}&title=${e(o.text + ' ' + INVITE)}`, '#E03D00'],
+    ['sms', 'Message', `sms:?&body=${all}`, '#2F8F46'],
+    ['email', 'Email', `mailto:?subject=${e(o.title || 'Medindia Brain Games')}&body=${all}`, '#5B6577']
   ];
 }
-const ICONS = { whatsapp: 'W', facebook: 'f', x: '𝕏', linkedin: 'in', pinterest: 'P', reddit: 'r', telegram: MBG.icon('send'), email: MBG.icon('mail') };
+const sv = (d, line) => `<svg viewBox="0 0 24 24" width="24" height="24" ${line ? 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' : 'fill="currentColor"'}>${d}</svg>`;
+const ICONS = {
+  whatsapp: sv('<path d="M3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8c-.7.5-.9 1.3-.5 2.3a8 8 0 0 0 5.2 5.2c1 .4 1.8.2 2.3-.5l-1.900-1.500-1 .8a6 6 0 0 1-2.400-2.400l.8-1z" fill="currentColor" stroke-width="1"/>', 1),
+  facebook: sv('<path d="M13.7 22v-8.300h2.800l.5-3.500h-3.300V8.100c0-1 .4-1.700 1.800-1.700h1.600V3.300A20 20 0 0 0 14.600 3c-2.700 0-4.500 1.600-4.500 4.600v2.600H7.200v3.500h2.900V22z"/>'),
+  instagram: sv('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.9" cy="7.1" r=".7" fill="currentColor"/>', 1),
+  x: sv('<path fill-rule="evenodd" d="M3.500 3.500h5.300l4 5.600 4.900-5.600h2.500l-6.300 7.200 6.800 9.800h-5.300l-4.400-6.300-5.500 6.300H3l6.900-7.900zM6.800 5.300l9.600 13.400h1.500L8.300 5.300z"/>'),
+  telegram: sv('<path fill-rule="evenodd" d="M21.500 3.600 2.800 10.900c-1 .4-.9 1.300 0 1.600l4.700 1.500 1.800 5.600c.2.700 1 .8 1.500.3l2.600-2.500 4.800 3.500c.7.500 1.400.2 1.600-.7l3-15.200c.2-1-.5-1.700-1.300-1.400zM9.600 14.300l8-7.200-6.400 8.200-.3 2.900z"/>'),
+  threads: sv('<path d="M18.700 8.200C17.800 5 15.600 3.500 12.200 3.500 7.400 3.500 5 6.800 5 12s2.400 8.500 7.200 8.500c3.700 0 6.300-2 6.300-4.900 0-3-2.600-4.400-6-4.400-2.200 0-3.700.9-3.700 2.600 0 1.400 1.200 2.300 2.900 2.300 2.300 0 3.600-1.500 3.600-4.300 0-2.500-1.200-3.800-3.200-3.800-1.300 0-2.200.5-2.800 1.400"/>', 1),
+  linkedin: sv('<path d="M4 9.300h3.500V20H4zM5.750 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM9.800 9.300h3.300v1.500c.6-1 1.700-1.800 3.300-1.800 3 0 4.100 1.900 4.100 4.900V20H17v-5.500c0-1.500-.4-2.500-1.700-2.500-1.400 0-2 1-2 2.500V20H9.800z"/>'),
+  pinterest: sv('<path d="M8.700 21.500 11.500 9.700M7.300 13.200C5.200 9.300 7.500 4 12.500 4c4 0 6.200 2.600 6.200 5.700 0 3.600-2 6.300-4.800 6.300-1.500 0-2.700-.8-3.100-2.200"/>', 1),
+  reddit: sv('<ellipse cx="12" cy="14" rx="7.8" ry="5.7"/><path d="M12 8.300l1-4.300 3.500.9M8.800 16.500c1.800 1.300 4.600 1.300 6.400 0"/><circle cx="17.8" cy="5.2" r="1.3"/><circle cx="9.2" cy="13" r=".8" fill="currentColor"/><circle cx="14.8" cy="13" r=".8" fill="currentColor"/>', 1),
+  sms: sv('<path d="M4 5h16v11H11l-4.500 4v-4H4z"/><path d="M8 9h8M8 12h5"/>', 1), email: MBG.icon('mail') };
 function shareRow(o) {
-  return `<div class="share-row" aria-label="Share">${shareLinks(o).map(([k, label, href, col]) =>
-    `<a class="sh-btn" href="${href}" target="_blank" rel="noopener" data-share="${k}" style="--sc:${col}" aria-label="Share on ${label}" title="${label}"><span aria-hidden="true">${ICONS[k]}</span></a>`).join('')}
-    <button class="sh-btn" data-share="copy" style="--sc:#23408E" aria-label="Copy link" title="Copy link"><span aria-hidden="true">${MBG.icon('link')}</span></button>
-    ${navigator.share ? '<button class="sh-btn" data-share="native" style="--sc:#D72B2B" aria-label="More sharing options" title="More"><span aria-hidden="true">⋯</span></button>' : ''}</div>`;
+  const b = (k, label, col, ic) => `<button type="button" class="sh-btn" data-share="${k}" style="--sc:${col}" aria-label="${label}"><span aria-hidden="true">${ic}</span><small>${k === 'copy' ? 'Copy' : 'More'}</small></button>`;
+  return `<div class="share-row" role="group" aria-label="Share">${shareLinks(o).map(([k, label, href, col]) =>
+    `<a class="sh-btn" href="${esc(href)}" target="_blank" rel="noopener" data-share="${k}" style="--sc:${col}" aria-label="Share on ${label}"><span aria-hidden="true">${ICONS[k]}</span><small>${label}</small></a>`).join('')}${b('copy', 'Copy message and link', '#23408E', MBG.icon('link'))}${navigator.share ? b('native', 'More apps', '#B3202F', MBG.icon('share')) : ''}</div>`;
 }
+const canFile = f => !!(f && navigator.canShare && navigator.canShare({ files: [f] }));
+const quietCopy = text => { try { return navigator.clipboard.writeText(text).then(() => true, () => false); } catch (e) { return Promise.resolve(false); } };
+function saveCard(o) { if (!o.card) return; const a = document.createElement('a'); a.href = o.card.url; a.download = o.card.file.name; document.body.append(a); a.click(); a.remove(); }
+/** Sends the picture and the message to any app on the phone; without a picture, only the message. */
+function sendCard(o) { const d = { title: o.title, text: message(o) }; if (o.card && canFile(o.card.file)) d.files = [o.card.file]; return navigator.share(d).catch(() => {}); }
 function bindShare(root, o) {
   root.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', e => {
     const k = b.dataset.share;
-    if (k === 'copy') { e.preventDefault(); copy(o.url, b); }
-    else if (k === 'native') { e.preventDefault(); navigator.share({ title: o.title, text: o.text, url: o.url }).catch(() => {}); }
-    else if (k !== 'email') { e.preventDefault(); window.open(b.href, 'share', 'width=620,height=560,noopener'); }
+    if (k === 'copy') { e.preventDefault(); copy(message(o), b); }
+    else if (k === 'native') { e.preventDefault(); sendCard(o); }
+    else if (k === 'instagram') { // Instagram takes pictures only, so the card goes along and the message is copied for the caption
+      e.preventDefault();
+      if (o.card && canFile(o.card.file)) { quietCopy(message(o)); sendCard(o); }
+      else { saveCard(o); quietCopy(message(o)).then(ok => MBG.toast(o.card ? `Your card is saved.${ok ? ' The message is copied: paste it as your caption.' : ''}` : ok ? 'Message copied. Paste it in your post.' : 'Opening Instagram', 5000)); window.open(b.href, '_blank', 'noopener'); }
+    }
+    else if (k !== 'email' && k !== 'sms') {
+      e.preventDefault();
+      if (k === 'facebook' || k === 'linkedin') quietCopy(message(o)).then(ok => ok && MBG.toast('Message copied. Paste it in your post.', 4000)); // these two show the game's picture but drop the text
+      window.open(b.href, '_blank', 'width=620,height=560,noopener');
+    }
     try { window.gtag && window.gtag('event', 'share', { method: k, content_type: 'game', item_id: o.gameId || '' }); } catch (x) {}
   }));
 }
 function copy(text, btn) {
-  const done = () => { if (btn) { const t = btn.title; btn.title = 'Copied!'; btn.classList.add('ok'); setTimeout(() => { btn.title = t; btn.classList.remove('ok'); }, 1500); } MBG.toast('Link copied'); };
-  try { navigator.clipboard.writeText(text).then(done, () => prompt('Copy this link:', text)); } catch (e) { prompt('Copy this link:', text); }
+  const done = () => { if (btn) { btn.classList.add('ok'); setTimeout(() => btn.classList.remove('ok'), 1500); } MBG.toast('Message and link copied'); };
+  quietCopy(text).then(ok => ok ? done() : prompt('Copy this message:', text));
+}
+/** Picture card (made on the spot) and every social app. */
+const shareBlock = o => `<div class="share-card" data-share-card hidden></div>${shareRow(o)}`;
+async function fillCard(root, o, r) {
+  const slot = root.querySelector('[data-share-card]'); if (!slot || !r) return;
+  try {
+    const img = await scorecard(r); if (!img) return; o.card = { url: img.url, file: new File([img.blob], `medindia-${r.id || 'games'}-card.png`, { type: 'image/png' }) };
+    slot.innerHTML = `<img class="scorecard" src="${img.url}" width="1200" height="630" alt="${esc(o.text)}"><div class="toolbar">${canFile(o.card.file) ? '<button type="button" class="cbtn red small" data-sc="send">Send this card</button>' : ''}<button type="button" class="cbtn white small" data-sc="save">Save picture</button></div>`;
+    slot.hidden = false; slot.addEventListener('click', e => { const b = e.target.closest('[data-sc]'); if (b) b.dataset.sc === 'send' ? sendCard(o) : saveCard(o); });
+  } catch (e) { console.warn('share card', e); }
 }
 function shareSheet(o) {
-  modal('Share', `<p>${esc(o.text)}</p>${shareRow(o)}<div class="share-url"><input readonly value="${esc(o.url)}" aria-label="Link"><button class="cbtn white small" data-copy>Copy</button></div>`, b => {
-    bindShare(b, o); b.querySelector('[data-copy]').addEventListener('click', e => copy(o.url, e.currentTarget));
+  modal('Share', `${shareBlock(o)}<div class="share-url"><textarea readonly rows="4" aria-label="Message">${esc(message(o))}</textarea><button type="button" class="cbtn white small" data-copy>Copy</button></div>`, b => {
+    bindShare(b, o); b.querySelector('[data-copy]').addEventListener('click', e => copy(message(o), e.currentTarget)); fillCard(b, o, o.cardFor || (o.gameId ? { id: o.gameId, kind: 'game' } : null));
   });
 }
 MBG.share = shareSheet;
+/** Progress in one game: levels finished and stars. */
+const progressOf = id => { const m = MBG.state.stars[id] || {}, ls = Object.keys(m); return { levels: ls.length, stars: ls.reduce((a, l) => a + m[l], 0) }; };
+const many = (n, w) => `${n0(n)} ${w}${n === 1 ? '' : 's'}`;
+MBG.shareProgress = id => {
+  if (id) { const g = MBG.meta(id), p = progressOf(id); return shareSheet({ title: `${g.name} | Medindia Brain Games`, text: `I finished ${many(p.levels, 'level')} of ${g.name} and won ${many(p.stars, 'star')}. Can you catch up?`, url: location.origin + MBG.gameUrl(id), image: ogImage(id), gameId: id, cardFor: { id, kind: 'progress', levels: p.levels, stars: p.stars } }); }
+  const ids = Object.keys(MBG.state.plays || {}).filter(x => MBG.meta(x)), all = ids.map(progressOf), levels = all.reduce((a, p) => a + p.levels, 0), stars = all.reduce((a, p) => a + p.stars, 0), top = L.recent.find(x => MBG.meta(x)) || ids[0] || 'medical-run';
+  shareSheet({ title: 'My Medindia Brain Games', text: `I have played ${many(ids.length, 'game')}, finished ${many(levels, 'level')} and won ${many(stars, 'star')}. Play with me!`, url: location.origin + ROOT + 'brain-games/index.htm', image: ogImage('home'), cardFor: { id: top, kind: 'all', games: ids.length, levels, stars } });
+};
 
-/* ---------- scorecard image ---------- */
+/* ---------- share card picture ---------- */
 function loadImg(src) { return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
+const n0 = n => Number(n || 0).toLocaleString('en-US');
 async function scorecard(r) {
-  const g = MBG.meta(r.id), W = 1200, H = 630, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-  x.fillStyle = '#0E1015'; x.fillRect(0, 0, W, H); const thumb = await loadImg(MBG.art.cover(r.id)); if (thumb) x.drawImage(thumb, 0, 0, 840, 630); const gr = x.createLinearGradient(330, 0, 800, 0); gr.addColorStop(0, 'rgba(14,16,21,0)'); gr.addColorStop(1, '#0E1015'); x.fillStyle = gr; x.fillRect(330, 0, 520, H);
-  const g2 = x.createLinearGradient(0, 430, 0, H); g2.addColorStop(0, 'rgba(14,16,21,0)'); g2.addColorStop(1, 'rgba(14,16,21,.92)'); x.fillStyle = g2; x.fillRect(0, 430, W, 200); x.fillStyle = '#E3263A'; x.fillRect(660, 60, 64, 8);
-  const logo = await loadImg(ROOT + 'images/medindia-logo.jpg'); x.fillStyle = '#fff'; x.fillRect(40, 40, 262, 56); if (logo) x.drawImage(logo, 52, 52, 238, 238 * logo.height / logo.width);
-  x.fillStyle = '#fff'; x.font = '900 72px "Saira Condensed", Arial, sans-serif'; x.fillText((g.name.length > 17 ? g.name.slice(0, 16) + '…' : g.name).toUpperCase(), 658, 150); x.font = '900 190px "Saira Condensed", Arial, sans-serif'; x.fillText(r.score.toLocaleString('en-US'), 652, 340);
-  x.font = '700 38px "Saira Condensed", Arial, sans-serif'; x.fillStyle = 'rgba(255,255,255,.75)'; x.fillText('POINTS', 660, 392);
-  let line = []; if (r.stars) line.push('★'.repeat(r.stars) + '☆'.repeat(3 - r.stars)); const st = streakNow(); if (st) line.push(`${st}-day streak`); if (r.level) line.push('Level ' + r.level);
-  x.fillStyle = '#FFC93C'; x.font = '700 40px "Saira Condensed", Arial, sans-serif'; x.fillText(line.join('   '), 660, 458);
-  x.fillStyle = '#fff'; x.font = '600 34px "Saira Condensed", Arial, sans-serif'; x.fillText(user ? `${user.name} · Can you beat me?` : 'Can you beat my score?', 44, 558);
-  x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '500 26px Arial, sans-serif'; x.fillText('medindia.net/brain-games', 44, 598);
-  return new Promise(res => c.toBlob(b => res({ blob: b, url: URL.createObjectURL(b) }), 'image/png'));
-}
-async function scorecardModal(r, o) {
-  const img = await scorecard(r);
-  const file = new File([img.blob], `medindia-${r.id}-score.png`, { type: 'image/png' });
-  const canFile = navigator.canShare && navigator.canShare({ files: [file] });
-  modal('Your scorecard', `<img class="scorecard" src="${img.url}" alt="Scorecard: ${esc(MBG.meta(r.id).name)}, ${r.score} points">
-    <div class="toolbar">${canFile ? '<button class="cbtn red" data-sc="share">Share image</button>' : ''}<a class="cbtn blue" href="${img.url}" download="medindia-${r.id}-score.png">Download image</a></div>
-    <p class="fine">Post the image anywhere, or share the challenge link:</p>${shareRow(o)}`, b => {
-    bindShare(b, o);
-    const s = b.querySelector('[data-sc="share"]'); if (s) s.addEventListener('click', () => navigator.share({ files: [file], title: o.title, text: o.text + ' ' + o.url }).catch(() => {}));
-  });
+  const g = MBG.meta(r.id), W = 1200, H = 630, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), F = '"Saira Condensed", Arial, sans-serif';
+  const fit = (s, w, size, weight = 900) => { do { x.font = `${weight} ${size}px ${F}`; size -= 2; } while (x.measureText(s).width > w && size > 20); };
+  const [thumb, logo] = await Promise.all([loadImg(MBG.art.cover(r.id)), loadImg(ROOT + 'images/medindia-logo.jpg'), document.fonts ? document.fonts.load(`900 60px ${F}`).catch(() => 0) : 0]);
+  x.fillStyle = '#0E1015'; x.fillRect(0, 0, W, H); if (thumb) x.drawImage(thumb, 0, 0, 760, 570);
+  const g1 = x.createLinearGradient(380, 0, 690, 0); g1.addColorStop(0, 'rgba(14,16,21,0)'); g1.addColorStop(1, '#0E1015'); x.fillStyle = g1; x.fillRect(380, 0, 400, H);
+  const g2 = x.createLinearGradient(0, 400, 0, 540); g2.addColorStop(0, 'rgba(14,16,21,0)'); g2.addColorStop(1, '#0E1015'); x.fillStyle = g2; x.fillRect(0, 400, W, 140);
+  x.fillStyle = '#fff'; x.fillRect(40, 36, 262, 56); if (logo) x.drawImage(logo, 52, 48, 238, 238 * logo.height / logo.width);
+  const X = 690, w = W - X - 44, k = r.kind || 'score', star = (cx, cy, R, on) => { x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? R * .45 : R; x.lineTo(cx + Math.cos(a) * q, cy + Math.sin(a) * q); } x.closePath(); x.fillStyle = on ? '#FFC93C' : 'rgba(255,255,255,.2)'; x.fill(); };
+  const line = (s, y, size, col = '#fff', weight = 900) => { fit(s, w, size, weight); x.fillStyle = col; x.fillText(s, X, y); };
+  x.fillStyle = '#E3263A'; x.fillRect(X, 60, 64, 8); line((k === 'all' ? 'My brain games' : g.name).toUpperCase(), 138, 72);
+  if (k === 'score') {
+    line(r.levelWin ? `LEVEL ${r.level} COMPLETE` : r.isBest ? 'NEW BEST SCORE' : r.level ? `LEVEL ${r.level}` : 'MY SCORE', 192, 40, '#FFC93C', 700); line(n0(r.score), 340, 168); line('POINTS', 402, 34, 'rgba(255,255,255,.75)', 700);
+    if (r.levelWin) for (let i = 0; i < 3; i++) star(X + 28 + i * 68, 446, 28, i < r.stars);
+    const st = streakNow(); if (st > 1) { x.font = `700 34px ${F}`; x.fillStyle = '#FFC93C'; x.fillText(`${st}-day streak`, X + (r.levelWin ? 220 : 0), 458); }
+  } else if (k === 'game') {
+    x.font = `600 42px ${F}`; x.fillStyle = '#fff'; let y = 208, cur = '', rows = 0;
+    for (const q of String(g.tagline || g.intro || '').split(' ')) { if (cur && x.measureText(cur + ' ' + q).width > w) { if (++rows === 4) { cur += '…'; break; } x.fillText(cur, X, y); y += 52; cur = q; } else cur = cur ? cur + ' ' + q : q; }
+    x.fillText(cur, X, y); x.fillStyle = '#FFC93C'; x.font = `700 40px ${F}`; x.fillText('FREE TO PLAY', X, 458);
+  } else {
+    const row = k === 'all' ? [[r.games, 'GAMES'], [r.levels, 'LEVELS'], [r.stars, 'STARS']] : [[r.levels, 'LEVELS DONE'], [r.stars, 'STARS']]; line('MY PROGRESS', 192, 40, '#FFC93C', 700);
+    row.forEach(([v, l], i) => { const px = X + i * (w / row.length); fit(n0(v), w / row.length - 20, 130); x.fillStyle = '#fff'; x.fillText(n0(v), px, 340); x.font = `700 32px ${F}`; x.fillStyle = 'rgba(255,255,255,.75)'; x.fillText(l, px, 388); }); star(X + 28, 446, 28, 1);
+  }
+  x.fillStyle = '#E3263A'; x.fillRect(0, 530, W, 100); x.fillStyle = '#fff'; x.font = `900 50px ${F}`; x.fillText('PLAY GAMES AT MEDINDIA', 40, 597);
+  x.textAlign = 'right'; x.font = `600 34px ${F}`; x.fillText(PLACE, W - 40, 593); x.textAlign = 'left';
+  if (k !== 'game') { x.font = `700 38px ${F}`; x.fillText(user ? `${user.name}: can you beat me?` : 'Can you beat me?', 40, 506); }
+  return new Promise(res => c.toBlob(b => res(b && { blob: b, url: URL.createObjectURL(b) }), 'image/png'));
 }
 
 /* ---------- results: save score, rank, share, rate, read next, keep playing ---------- */
@@ -330,21 +388,21 @@ MBG.on('result', async r => {
   L.completed++; L.playSec = (L.playSec || 0) + (r.durationSec || 0); L.recent = [r.id, ...L.recent.filter(x => x !== r.id)].slice(0, 12); bumpLocalStreak(); saveL();
   const scoreReq = { gameId: r.id, score: r.score, level: r.level || 0, mode: r.mode || '', stars: r.stars || 0, durationSec: r.durationSec || 0, playedUtc: new Date().toISOString() };
   const box = r.extra; if (!box) return;
-  const shareO = { title: `${g.name} | Medindia Brain Games`, text: `I scored ${r.score.toLocaleString('en-US')} on ${g.name}${r.stars ? ' ' + '⭐'.repeat(r.stars) : ''}${streakNow() > 1 ? ` with a ${streakNow()}-day streak 🔥` : ''}! Can you beat me?`, url: r.challengeUrl, image: `${SITE}/games/brain-games/images/og/${r.id}.png`, gameId: r.id };
+  const pts = n0(r.score), shareO = { title: `${g.name} | Medindia Brain Games`, text: r.levelWin ? `I finished level ${r.level} of ${g.name} with ${r.stars} of 3 stars and ${pts} points! Can you beat me?` : `I scored ${pts} points${r.level ? ` on level ${r.level}` : ''} in ${g.name}! Can you beat me?`, url: r.challengeUrl, image: ogImage(r.id), gameId: r.id };
   const myRating = L.rated[r.id] || 0;
   box.innerHTML = `
     <div class="rx-save" data-rx-save>${user ? '<p class="rx-ok">Saving your score…</p>' : `<p><b>Save this score to the leaderboard</b><br><span class="fine">Sign in free to keep your scores, streak and favorites.</span></p><button class="cbtn red" data-rx-signin>Sign in & save</button>`}</div>
     ${streakNow() ? `<p class="rx-streak">${MBG.icon('flame')} <b>${streakNow()}-day streak</b>. Come back tomorrow to keep it going!</p>` : ''}
-    <details class="rx-more"><summary>Share or rate this game</summary>
-    <div class="rx-block"><p class="rx-title">Share your score</p>${shareRow(shareO)}
-      <div class="toolbar"><button class="cbtn white small" data-rx-card>Scorecard image</button>
+    <div class="rx-block rx-share"><p class="rx-title">${r.levelWin ? `Share level ${r.level}` : 'Share your score'}</p>${shareBlock(shareO)}</div>
+    <details class="rx-more"><summary>Save or rate this game</summary>
+    <div class="rx-block"><div class="toolbar">
       <button class="act ${isOn(r.id, 'fav') ? 'on' : ''}" data-act="fav" data-game="${r.id}" aria-pressed="${isOn(r.id, 'fav')}"><span aria-hidden="true">${isOn(r.id, 'fav') ? MBG.icon('heart') : MBG.icon('love')}</span> <span>${isOn(r.id, 'fav') ? 'Favorited' : 'Favorite'}</span></button>
       <button class="act ${isOn(r.id, 'bookmark') ? 'on' : ''}" data-act="bookmark" data-game="${r.id}" aria-pressed="${isOn(r.id, 'bookmark')}"><span aria-hidden="true">${MBG.icon('mark')}</span> <span>${isOn(r.id, 'bookmark') ? 'Bookmarked' : 'Bookmark'}</span></button></div></div>
     <div class="rx-block rx-rate"><p class="rx-title">Rate ${esc(g.name)}</p><div class="star-input" role="radiogroup" aria-label="Rate this game">${[1, 2, 3, 4, 5].map(i => `<button type="button" role="radio" aria-checked="${i === myRating}" data-qstar="${i}" class="${i <= myRating ? 'on' : ''}" aria-label="${i} star${i > 1 ? 's' : ''}">★</button>`).join('')}</div><span class="fine" data-qmsg></span></div></details>
     <div class="rx-block"><p class="rx-title">Keep playing</p>${miniCards(suggestions(r.id))}</div>
     ${readNext(r.id, 2)}`;
   bindShare(box, shareO);
-  box.querySelector('[data-rx-card]').addEventListener('click', () => scorecardModal(r, shareO));
+  fillCard(box, shareO, r);
   box.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => toggleFav(r.id, b.dataset.act)));
   box.querySelectorAll('[data-qstar]').forEach(b => b.addEventListener('click', () => quickRate(r.id, +b.dataset.qstar, box)));
   const si = box.querySelector('[data-rx-signin]'); if (si) si.addEventListener('click', () => authModal('save'));
@@ -460,7 +518,7 @@ function initActions() {
     const id = bar.dataset.gameActions, g = MBG.meta(id);
     bar.querySelectorAll('[data-act="fav"],[data-act="bookmark"]').forEach(b => b.addEventListener('click', () => toggleFav(id, b.dataset.act)));
     const sh = bar.querySelector('[data-act="share"]');
-    if (sh) sh.addEventListener('click', () => shareSheet({ title: g.seoTitle || g.name, text: `Play ${g.name} free on Medindia Brain Games!`, url: location.origin + MBG.gameUrl(id), image: `${SITE}/games/brain-games/images/og/${id}.png`, gameId: id }));
+    if (sh) sh.addEventListener('click', () => shareSheet({ title: g.seoTitle || g.name, text: `Let’s play ${g.name}! It is free, with nothing to install.`, url: location.origin + MBG.gameUrl(id), image: ogImage(id), gameId: id }));
   });
 }
 

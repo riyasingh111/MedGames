@@ -2227,19 +2227,19 @@ function answerHealthDecision(optIndex) {
 
 window.shareWhatsApp = window.shareWhatsApp || function () {
   const score = document.getElementById("lcScore")?.textContent || "0";
-  window.open(`https://wa.me/?text=${encodeURIComponent(`I completed the Healthy Body Challenge with ${score} points!`)}`, "_blank");
+  window.open(`https://wa.me/?text=${encodeURIComponent(`I completed the Healthy Body Challenge with ${score} points! Can you beat me?\n\nPlay games at Medindia: ${location.origin}${location.pathname}`)}`, "_blank");
 };
 window.shareTwitter = window.shareTwitter || function () {
   const score = document.getElementById("lcScore")?.textContent || "0";
-  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(`I completed the Healthy Body Challenge with ${score} points!`)}`, "_blank");
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(`I completed the Healthy Body Challenge with ${score} points! Can you beat me?\n\nPlay games at Medindia: ${location.origin}${location.pathname}`)}`, "_blank");
 };
 window.shareFacebook = window.shareFacebook || function () {
   window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, "_blank");
 };
 window.shareMessage = window.shareMessage || function () {
   const score = document.getElementById("lcScore")?.textContent || "0";
-  const text = `I completed the Healthy Body Challenge with ${score} points!`;
-  if (navigator.share) navigator.share({ title: "Healthy Body Challenge", text, url: window.location.href });
+  const text = `I completed the Healthy Body Challenge with ${score} points! Can you beat me?\n\nPlay games at Medindia: ${location.origin}${location.pathname}`;
+  if (navigator.share) navigator.share({ title: "Healthy Body Challenge", text });
   else navigator.clipboard?.writeText(text);
 };
 

@@ -788,7 +788,7 @@ class AchievementModals {
             };
         }
 
-        const shareCaption = `I unlocked the "${badge.name}" Milestone Badge in MedWord! Play here: https://www.medindia.net`;
+        const shareCaption = `I unlocked the "${badge.name}" Milestone Badge in the Medical Word Game!\n\nPlay games at Medindia: ${shareUrl}`;
 
         // Handle Image Sharing via Web Share API or Auto-Download fallback with caption
         const shareImageDirectly = async (platformName = '', fallbackUrl = '') => {

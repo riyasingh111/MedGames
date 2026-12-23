@@ -70,6 +70,7 @@ async function poll() {
 document.addEventListener('visibilitychange', () => { if (!document.hidden && me) poll(); });
 
 /* ---------- rendering ---------- */
+function inviteText() { const g = room && MBG.meta(room.gameId); return `Join my game room${g ? ' for ' + g.name : ''}! Room code: ${me.code}`; }
 function shareUrl() { return location.origin + ROOT + 'brain-games/play-together.htm?code=' + me.code; }
 function render() {
   if (!room || !me) return;
@@ -155,7 +156,8 @@ function renderResults(host) {
   const secs = p => p.elapsedMs && !room.seats ? ` · ${(p.elapsedMs / 1000).toFixed(1)}s` : '';
   $('#podium').innerHTML = `<div class="pod-row">${pod.map((p, i) => p ? `<div class="pod pod-${p.place || [2, 1, 3][i]}"><span class="pod-av">${MBG.face(p.avatar)}</span><b>${esc(p.name)}</b><span>${p.score.toLocaleString('en-US')}${secs(p)}</span><i>${MEDAL[p.place] || ''}</i></div>` : '<div class="pod pod-empty"></div>').join('')}</div>
     ${ps.filter(p => p.place === 1 && p.score > 0).length > 1 ? '<p class="tie">It’s a tie! Both share first place.</p>' : ''}
-    <p class="fine">${esc(MBG.meta(room.gameId).name)} · round ${room.round} · same score? The faster player wins.</p>`;
+    <p class="fine">${esc(MBG.meta(room.gameId).name)} · round ${room.round} · same score? The faster player wins.</p><button type="button" class="cbtn white small" data-pod-share>Share this result</button>`;
+  { const mine = ps.find(p => p.me), g = MBG.meta(room.gameId), b = $('[data-pod-share]'), n = ps.length - 1; b.hidden = !mine; b.addEventListener('click', () => MBG.share({ title: g.name + ' with friends', text: `I came ${['', 'first', 'second', 'third'][mine.place] || 'number ' + mine.place} in ${g.name} with ${mine.score.toLocaleString('en-US')} points${n > 0 ? `, playing with ${n} friend${n === 1 ? '' : 's'}` : ''}! Join us next time.`, url: location.origin + MBG.gameUrl(g.id), gameId: g.id, cardFor: { id: g.id, score: mine.score } })); }
   if (finishedRound !== -room.round) { finishedRound = -room.round; const won = ps.some(p => p.me && p.place === 1 && p.score > 0); if (won) { MBG.confetti(); MBG.sfx('win'); MBG.nuri && MBG.nuri.say('You won the round!', 'wow'); } else MBG.sfx('level'); }
   $('#rematch').hidden = !host; $('#newGame').hidden = !host; $('#waitHost').hidden = host;
 }
@@ -231,8 +233,8 @@ $('#endRound').addEventListener('click', async () => { try { room = await MBG.ap
 
 /* ---------- share, reactions, leave ---------- */
 $('#roomShare').innerHTML = `<button class="cbtn red small" id="shareRoom">Invite friends</button><button class="cbtn white small" id="copyRoom">Copy link</button>`;
-$('#shareRoom').addEventListener('click', () => MBG.share({ title: 'Play Brain Games with me', text: `Join my Medindia Brain Games room! Code ${me.code}`, url: shareUrl() }));
-$('#copyRoom').addEventListener('click', e => { const b = e.currentTarget; try { navigator.clipboard.writeText(shareUrl()).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy link'; }, 1500); }); } catch (x) { prompt('Copy this link:', shareUrl()); } });
+$('#shareRoom').addEventListener('click', () => MBG.share({ title: 'Play Brain Games with me', text: inviteText(), url: shareUrl() }));
+$('#copyRoom').addEventListener('click', e => { const b = e.currentTarget; try { navigator.clipboard.writeText(MBG.shareMessage(inviteText(), shareUrl())).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy link'; }, 1500); }); } catch (x) { prompt('Copy this link:', shareUrl()); } });
 $('#reacts').innerHTML = [['👏', 'clap'], ['😂', 'laugh'], ['🔥', 'fire'], ['😮', 'wow'], ['🎉', 'party'], ['💪', 'strong']].map(([e, n]) => `<button data-r="${e}" aria-label="Send ${n}">${MBG.emo(e)}</button>`).join('');
 $('#reacts').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b || !me) return; MBG.sfx('pop'); MBG.api(`rooms/${me.code}/react`, { method: 'POST', body: { ...auth(), emoji: b.dataset.r } }).then(r => { setRoom(r); render(); }).catch(() => {}); });
 function leaveLocal() { voiceOff(true); talkReset(); stopPolling(); clearTimeout(startTimer); startTimer = null; me = null; room = null; try { sessionStorage.removeItem(SKEY); } catch (e) {} view('start'); try { history.replaceState(null, '', location.pathname); } catch (e) {} }

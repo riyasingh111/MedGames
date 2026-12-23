@@ -84,6 +84,6 @@ A.stick = (x1, y1, x2, y2, t, cls = '', attrs = '') => {
 A.stickDigit = (d, x, y, w, t) => A.SEG[d].split('').map(s => { const L = A.segLine(s, x, y, w); return A.stick(L[0], L[1], L[2], L[3], t); }).join('');
 
 /* ---------- Cover art: rendered 3D scenes (tools/brain-games/covers) ---------- */
-A.cover = (gid, wide) => (document.body.dataset.root || '/') + 'games/brain-games/images/covers/' + gid + (wide ? '-wide' : '') + '.webp?v=4';
+A.cover = (gid, wide) => (document.body.dataset.root || '/') + 'games/brain-games/images/covers/' + gid + (wide ? '-wide' : '') + '.webp?v=5';
 A.thumb = gid => `<img class="thumb-svg" src="${A.cover(gid)}" width="800" height="600" alt="" loading="lazy" decoding="async">`;
 })();

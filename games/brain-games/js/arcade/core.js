@@ -13,7 +13,7 @@ const GAMES = D.games, GBY = {};
 GAMES.forEach((g, i) => { g.index = i; GBY[g.id] = g; });
 MBG.meta = id => GBY[id];
 MBG.gameUrl = id => ROOT + 'brain-games/' + (GBY[id] ? GBY[id].slug : id + '.htm');
-const ASSET_V = '20261282';
+const ASSET_V = '20261302';
 const CFG = MBG.cfg = Object.assign({ demo: 'ask', demoRounds: 1 }, window.MBG_CFG || {});
 /* tiny event bus */
 const bus = {};
@@ -244,8 +244,8 @@ MBG.heroPicker = (host, o) => {
 const defs = MBG.defs = {}; const waiting = {};
 MBG.register = (id, def) => { defs[id] = def; (waiting[id] || []).forEach(f => f(def)); delete waiting[id]; };
 /* libraries each game needs */
-const W = ['three3d', 'world3d'], BODY = [...W, 'camera', 'body3d'];
-const NEEDS = { 'doctor-game': W, 'patient-care': W, 'what-would-you-do': W, 'body-explorer': BODY, 'germs-on-me': BODY, 'virus-smash': BODY, 'body-journey': BODY, 'snap-germs': BODY, 'germ-wars-ar': W, 'code-red': W, 'hidden-virus': W, 'medical-run': W, 'brush-teeth': W, 'germ-hammer': W, 'quit-city': W, 'block-clinic': W, 'hospital-kingdom': W }, libs = {};
+const W = ['three3d', 'world3d', 'germ-facts'], BODY = [...W, 'camera', 'body3d'];
+const NEEDS = { 'doctor-game': W, 'patient-care': W, 'what-would-you-do': W, 'body-explorer': BODY, 'germs-on-me': BODY, 'virus-smash': BODY, 'body-journey': BODY, 'snap-germs': BODY, 'germ-wars-ar': W, 'code-red': W, 'hidden-virus': W, 'medical-run': W, 'brush-teeth': W, 'germ-hammer': W, 'quit-city': W, 'block-clinic': W, 'hospital-kingdom': W, 'medical-polo': W, 'immune-defense': W, 'cpr-hero': W, 'blood-bank': W }, libs = {};
 MBG.assetV = ASSET_V;
 const loadLib = n => libs[n] = libs[n] || new Promise((ok, no) => { const s = document.createElement('script'); s.src = ROOT + 'games/brain-games/js/arcade/' + n + '.js?v=' + ASSET_V; s.onload = ok; s.onerror = () => { libs[n] = null; no(new Error('load')); }; document.head.appendChild(s); });
 /* these draw their patients as 3D pictures, so the people must be here first */
@@ -309,7 +309,7 @@ class Session {
     else if (m.levels || m.goal) {
       const top = Math.max(maxL + 6, 30), sv = S.stars[m.id] || {};
       if (m.goal) pick = `<div class="modes three" role="group" aria-label="Choose a mode">${['level'].concat(m.modes ? ['quick', 'classic'] : ['quick']).map(k => `<button class="mode ${k === mode ? 'on' : ''}" data-m="${k}" aria-pressed="${k === mode}"><b>${{ level: 'Levels', quick: m.modes ? 'Quick' : 'Free play', classic: 'Classic' }[k]}</b><span>${k === 'level' ? 'Beat the goal, earn stars' : m.modes ? esc(m.modes[k]) : 'Go for your best score'}</span></button>`).join('')}</div>`;
-      pick += `<div class="lvl-pick" ${mode === 'level' || m.levels ? '' : 'hidden'}><p class="lvl-label">Choose a level</p><div class="lvl-grid">${U.range(top).map(i => { const L = i + 1, lock = L > maxL;
+      pick += `<div class="lvl-pick" ${mode === 'level' || m.levels ? '' : 'hidden'}><p class="lvl-label">Choose a level${maxL > 1 && MBG.shareProgress ? ' <button type="button" class="linkbtn" data-prog>Share my progress</button>' : ''}</p><div class="lvl-grid">${U.range(top).map(i => { const L = i + 1, lock = L > maxL;
         return `<button class="lvl ${L === level ? 'on' : ''} ${lock ? 'locked' : ''}" data-l="${L}" ${lock ? 'disabled aria-label="Level ' + L + ' locked"' : 'aria-label="Level ' + L + '"'}><b>${lock ? MBG.icon('lock') : L}</b><i>${sv[L] ? MBG.icon('star').repeat(sv[L]) : ''}</i></button>`; }).join('')}</div></div>`;
     } else if (m.modes) {
       pick = `<div class="modes" role="group" aria-label="Choose a mode">${['quick', 'classic'].map(k => `<button class="mode ${k === mode ? 'on' : ''}" data-m="${k}" aria-pressed="${k === mode}"><b>${k === 'quick' ? 'Quick' : 'Classic'}</b><span>${esc(m.modes[k])}</span></button>`).join('')}</div>`;
@@ -328,6 +328,7 @@ class Session {
     $$('.mode', this.stage).forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; $$('.mode', this.stage).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
       if (m.goal) { const on = mode === 'level'; const lp = $('.lvl-pick', this.stage); if (lp) lp.hidden = !on; $('#goW', this.stage).hidden = !on; } sfx('click'); }));
     $$('.lvl:not(.locked)', this.stage).forEach(b => b.addEventListener('click', () => { level = +b.dataset.l; $$('.lvl', this.stage).forEach(x => x.classList.toggle('on', x === b)); $('#goL', this.stage).textContent = level; sfx('click'); }));
+    const pg = $('[data-prog]', this.stage); if (pg) pg.addEventListener('click', () => MBG.shareProgress(m.id));
     const cur = $('.lvl.on', this.stage); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     if (def.setup) def.setup($('#setup', this.stage), { meta: m, state: S, save, target: o.target != null }); else $('#setup', this.stage).remove();
     $('#goBtn', this.stage).addEventListener('click', () => this.start({ mode, level }));
@@ -426,7 +427,7 @@ class Session {
     if (o.chain) o.chain.total += score;
     const elapsedMs = Math.round(performance.now() - run.p0);
     const code = codeFor(m, run.seed, run.mode, run.level, score);
-    const challengeUrl = location.origin + MBG.gameUrl(m.id) + '?challenge=' + code;
+    const challengeUrl = location.origin + MBG.gameUrl(m.id) + '?challenge=' + code, dare = `I challenge you to ${m.name}! I scored ${score.toLocaleString('en-US')} points${run.level ? ' on level ' + run.level : ''}. Can you beat me? Code: ${code}`;
     const vs = o.target != null ? `<div class="banner ${score > o.target ? 'win' : ''}">${score > o.target ? 'You won the challenge!' : score === o.target ? 'It’s a tie!' : 'Your friend wins this one. Rematch?'} You ${score.toLocaleString('en-US')} · Friend ${o.target.toLocaleString('en-US')}</div>` : '';
     const nextChain = o.chain && o.chain.idx < o.chain.list.length - 1;
     const chainDone = o.chain && !nextChain ? `<div class="banner win">Daily Workout complete! Total ${o.chain.total.toLocaleString('en-US')} points</div>` : '';
@@ -467,11 +468,11 @@ class Session {
       else if (a === 'levels') { this.opts = { inline: this.inline }; this.intro(); }
       else if (a === 'again') go(() => { this.opts = { inline: this.inline, mode: run.mode }; this.start({ mode: run.mode }); });
       else if (a === 'chain') go(() => { const c = o.chain; c.idx++; openGame(c.list[c.idx], { mode: 'quick', chain: c }); });
-      else if (a === 'challenge') { const box = $('.code-box', this.stage); box.hidden = false; box.scrollIntoView({ block: 'nearest' }); MBG.emit('challenge', { id: m.id, code, url: challengeUrl, score }); }
+      else if (a === 'challenge') { if (MBG.share) MBG.share({ title: m.name + ' challenge', text: dare, url: challengeUrl, gameId: m.id, cardFor: { id: m.id, score, level: run.level, levelWin, stars, isBest } }); const box = $('.code-box', this.stage); box.hidden = false; box.scrollIntoView({ block: 'nearest' }); MBG.emit('challenge', { id: m.id, code, url: challengeUrl, score }); }
       else if (a === 'more') { closeOverlay(); const g = $('#games'); if (g) g.scrollIntoView({ behavior: U.reduced() ? 'auto' : 'smooth' }); else location.href = ROOT + 'brain-games/index.htm#games'; }
     });
     $('[data-a="copy"]', this.stage).addEventListener('click', e => {
-      const t = challengeUrl, b = e.currentTarget;
+      const t = MBG.shareMessage ? MBG.shareMessage(dare, challengeUrl) : dare + '\n\nPlay games at Medindia: ' + challengeUrl, b = e.currentTarget;
       const fallback = () => { const r = document.createRange(); r.selectNodeContents($('.code', this.stage)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected: copy it'; };
       try { navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copied!'; }, fallback); } catch (err) { fallback(); }
     });

@@ -126,7 +126,7 @@ const F = { // skin, hair colour, hair style, outfit, outfit colour, extra, back
 const FK = MBG.FACES = Object.keys(F);
 MBG.faceId = a => F[a] ? a : FK[[...String(a || '')].reduce((t, ch) => t + ch.codePointAt(0), 0) % (FK.length - 1)];
 const FURL = (document.body && document.body.dataset.root || '/') + 'games/brain-games/images/covers/_face_';
-MBG.faceUrl = a => FURL + MBG.faceId(a) + '.webp?v=4';
+MBG.faceUrl = a => FURL + MBG.faceId(a) + '.webp?v=5';
 MBG.face = (a, cls = '') => `<img class="face ${cls}" src="${MBG.faceUrl(a)}" alt="" width="200" height="200" decoding="async">`;
 MBG.faceName = { 'doc-a': 'Dr. Sam', 'doc-b': 'Dr. Maya', 'nurse-a': 'Nurse Lily', 'nurse-b': 'Nurse Kofi', surgeon: 'The Surgeon', medic: 'Medic Raj', lab: 'Professor Iris', granny: 'Dr. Rose', hero: 'Captain Cure', captain: 'Vita Girl', robot: 'Med Bot', germy: 'Germy' };
 MBG.FACE_DATA = F;

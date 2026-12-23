@@ -2142,10 +2142,11 @@
       "h1": "Teeth Brushing Game",
       "intro": "Scrub every tooth until it shines, catch the germs and swipe the candy away.",
       "howTo": [
-        "Step 1, brush: drag the toothbrush over every tooth and catch the germs.",
-        "Five germs fill the turbo brush. Tap the lightning button to use it.",
-        "Step 2, floss: move up and down where food is stuck between the teeth.",
-        "Step 3, rinse: hold and spray the foam away. Swipe sweets away before they stick."
+        "Look at the picture of the job. Every visit has its own helper, and each one needs a different tool.",
+        "Choose the tool, then rub, hold or tap right on the teeth, the gums or the tongue.",
+        "Brush in small circles and reach every side: front, chewing side and back.",
+        "Sugar germs call out when you find them. Brush them away before they make a hole.",
+        "At the end you see the mouth before and after your work."
       ],
       "benefit": "It makes a daily habit fun and shares a real brushing tip after every level.",
       "faq": [
@@ -2819,10 +2820,11 @@
       "h1": "Medical Polo: Doctors vs Germs",
       "intro": "Saddle up with two team mates and beat the germ riders in 90 seconds.",
       "howTo": [
-        "Drag anywhere on the field to ride. On a computer use the arrow keys.",
-        "Press SWING near the giant pill to hit it. Face the goal for a straight shot.",
-        "Hold Gallop for a burst of speed. It refills while you ride normally.",
-        "Score more goals than the germs before the time ends."
+        "You ride with the doctors against the germ team. Hit the big pill into their goal.",
+        "Turn and ride with the arrow keys, WASD or the round stick on the screen. Your horse helps you ride to the pill.",
+        "Press SWING or the space bar when the button turns yellow. The arrow shows where the pill will go.",
+        "Hold GALLOP to ride faster, but watch the energy of your horse.",
+        "The team with more goals at the end wins."
       ],
       "benefit": "Reading the field and timing a swing trains attention and reaction time.",
       "faq": [
@@ -2845,7 +2847,8 @@
       "external": false,
       "multiplayer": true,
       "isNew": false,
-      "tagline": "Ride, swing, score"
+      "tagline": "Ride, swing, score",
+      "wide": true
     },
     {
       "id": "medical-word-search",
@@ -3195,11 +3198,11 @@
       "h1": "Quit City: Get Kevin Through His Day Without Smoking",
       "intro": "Kevin smoked for ten years. Today he stops. Walk and drive through the city, do his jobs and beat each craving before the urge meter is full.",
       "howTo": [
-        "Walk with W A S D or the left stick. Drag or move the mouse to look. Hold Shift or Run to run.",
-        "Follow the yellow marker to the next job. Press E or the car button next to a car to drive it.",
-        "The urge meter goes up near smokers, coffee and stress. At 100 Kevin lights a cigarette.",
+        "Follow the yellow arrows on the pavement to the next place. Press GUIDE, and Kevin walks there by himself.",
+        "Walk with the arrow keys, WASD or the round stick. Drag the screen to look around. Press E or the car button next to a car to drive it.",
+        "The urge meter goes up near smokers, coffee and stress. Water, fruit and gum on the way bring it down.",
         "When a craving comes, pick a card at the bottom. Good answers lower the urge, weak ones make it worse.",
-        "Pick up water, fruit and gum on the way. Two cigarettes and the day is lost."
+        "At 100 Kevin lights a cigarette. Two cigarettes and the day is lost."
       ],
       "benefit": "You practise real ways to get past a craving: wait, breathe slowly, drink water and keep busy. Most cravings pass in a few minutes.",
       "faq": [
@@ -3313,11 +3316,11 @@
       "h1": "Block Hospital: Build, Heal and Survive the Night",
       "intro": "A village is sick and there is no hospital. Dig for blocks, build beds, mix medicine and heal everyone before the germs come out at night.",
       "howTo": [
-        "Move with W A S D or the left stick. Drag or move the mouse to look. Space jumps.",
-        "Hold the left button or Dig to break a block. Right click or Place to put a block down.",
-        "Follow the job list at the top: collect, build, make, heal.",
-        "Go to the work table to turn herbs, water and sand into soap, medicine and beds.",
-        "Germs come at night. Throw soap at them and keep your walls closed."
+        "Follow the yellow marker. It shows where to go and how far it is.",
+        "Hold your finger or the mouse on a block to dig it. Tap to place a block or use an item.",
+        "Collect wood and stone, then press MAKE to build beds, soap and medicine.",
+        "Build a small hospital with walls, a door, light and beds.",
+        "At night germs come. Stop them with soap and look after your patients."
       ],
       "benefit": "Planning, building and following a job list trains spatial thinking and patience.",
       "faq": [
@@ -3355,7 +3358,7 @@
       "levels": true,
       "modes": null,
       "name": "Hospital Kingdom",
-      "seoTitle": "Hospital Kingdom - Free Hospital Building Game Online | Medindia",
+      "seoTitle": "Hospital Kingdom - Free Hospital Building Game | Medindia",
       "metaDescription": "Build a hospital step by step, from a village clinic to a world hospital for medical travel. Hire staff, treat patients and learn. Free, no download.",
       "keywords": [
         "hospital building game",
@@ -3468,6 +3471,189 @@
       "isNew": true,
       "tagline": "One of us does not know the word. Who?",
       "seats": 8,
+      "wide": true
+    },
+    {
+      "id": "immune-defense",
+      "category": "action",
+      "icon": "🛡️",
+      "minutes": 6,
+      "levels": true,
+      "modes": null,
+      "name": "Body Defenders",
+      "seoTitle": "Body Defenders - Immune System Tower Defense Game | Medindia",
+      "metaDescription": "Place white blood cells and stop germs before they reach the lungs, gut or heart. A free immune system tower defense game that teaches real biology.",
+      "keywords": [
+        "immune system game",
+        "tower defense game",
+        "white blood cell game",
+        "germ game",
+        "body defense game",
+        "virus and bacteria game",
+        "biology game",
+        "educational tower defense",
+        "antibody game",
+        "science games for kids"
+      ],
+      "h1": "Body Defenders: Tower Defense Inside Your Body",
+      "intro": "Germs are on the way to an organ. Place your white blood cells along the vessel and stop them, wave after wave.",
+      "howTo": [
+        "Choose a cell at the bottom, then tap a yellow ring to place it.",
+        "Press Start. Germs walk along the vessel. Every germ you stop gives you energy for more cells.",
+        "Neutrophils are fast. Macrophages eat with big bites. B cells mark germs, so they slow down and take double damage. Killer T cells are best against viruses.",
+        "Tap a cell to train it or to take it away.",
+        "The antibiotic works once and only on bacteria. Viruses laugh at it.",
+        "If too many germs reach the organ, the level is over."
+      ],
+      "benefit": "Planning where each cell goes trains thinking ahead, and you learn what each part of your immune system does.",
+      "faq": [
+        {
+          "q": "Do white blood cells really do this?",
+          "a": "Yes, in a simple form. Neutrophils arrive first, macrophages swallow germs, B cells make antibodies that mark germs, and killer T cells destroy cells that a virus has taken over."
+        },
+        {
+          "q": "Why does the antibiotic not work on some germs?",
+          "a": "Antibiotics work only on bacteria. Colds, flu and COVID-19 come from viruses, so antibiotics do nothing to them."
+        },
+        {
+          "q": "Which cell should I buy first?",
+          "a": "Start with one or two neutrophils near a bend, where they can hit germs for longer. Then add a B cell next to them."
+        },
+        {
+          "q": "Can I play it on a phone?",
+          "a": "Yes. On a tall screen the map turns by itself, and all buttons sit at the bottom. It is free and needs no download."
+        }
+      ],
+      "slug": "body-defenders-game.htm",
+      "readNext": [],
+      "maxScore": 100000,
+      "external": false,
+      "multiplayer": true,
+      "isNew": true,
+      "tagline": "White blood cells against germs",
+      "wide": true
+    },
+    {
+      "id": "cpr-hero",
+      "category": "action",
+      "icon": "❤️",
+      "minutes": 3,
+      "levels": true,
+      "modes": null,
+      "name": "CPR Hero",
+      "seoTitle": "CPR Hero - Learn CPR Rhythm in a Free Game | Medindia",
+      "metaDescription": "Learn hands-only CPR in a free game. Check, call for help, press 100 to 120 times a minute and place the AED pads. Practise the rhythm that saves lives.",
+      "keywords": [
+        "cpr game",
+        "learn cpr online",
+        "cpr practice game",
+        "hands only cpr",
+        "cpr rhythm game",
+        "aed game",
+        "first aid game",
+        "cpr simulator",
+        "cpr steps",
+        "first aid training game"
+      ],
+      "h1": "CPR Hero: Learn the Rhythm That Saves Lives",
+      "intro": "A person falls down and does not answer. Choose the right steps, press in the right rhythm and keep the blood moving until the ambulance comes.",
+      "howTo": [
+        "Answer the questions in the right order: safety, response, breathing, call for help, hands on the chest.",
+        "Press the big red button, the space bar or the screen each time the white ring closes.",
+        "Keep the pointer in the green part. That is 100 to 120 presses a minute.",
+        "When the AED arrives, tap the two right places for the pads. Then make sure nobody touches the person.",
+        "Start pressing again at once. Pauses stop the blood."
+      ],
+      "benefit": "You practise timing and remember the right order of steps, so you may act faster in a real emergency.",
+      "faq": [
+        {
+          "q": "Does this game replace a CPR course?",
+          "a": "No. It helps you remember the steps and the speed. A course with a practice doll also teaches you how hard to push."
+        },
+        {
+          "q": "How fast should I push?",
+          "a": "100 to 120 times a minute, and 5 to 6 cm deep on an adult. Let the chest come all the way up after each push."
+        },
+        {
+          "q": "What is hands-only CPR?",
+          "a": "Pushing on the chest without mouth-to-mouth breaths. It is advised for people without training who see an adult collapse. Babies, children and drowned people also need breaths."
+        },
+        {
+          "q": "Which number should I call?",
+          "a": "In India call 112, or 108 for an ambulance. In other countries use your local emergency number."
+        },
+        {
+          "q": "Can an AED hurt someone who does not need it?",
+          "a": "An AED checks the heart first and gives a shock only if it is needed. Just follow its voice."
+        }
+      ],
+      "slug": "cpr-game.htm",
+      "readNext": [],
+      "maxScore": 100000,
+      "external": false,
+      "multiplayer": true,
+      "isNew": true,
+      "tagline": "Learn the rhythm that saves lives",
+      "wide": true
+    },
+    {
+      "id": "blood-bank",
+      "category": "logic",
+      "icon": "🩸",
+      "minutes": 4,
+      "levels": true,
+      "modes": null,
+      "name": "Blood Bank",
+      "seoTitle": "Blood Type Game - Match Donors and Patients | Medindia",
+      "metaDescription": "Play a free blood type game. Match A, B, AB and O blood with the right patients, learn who can give to whom, and keep the blood bank from running out.",
+      "keywords": [
+        "blood type game",
+        "blood typing game",
+        "blood group game",
+        "blood donation game",
+        "who can donate to whom",
+        "blood compatibility",
+        "abo blood groups",
+        "rh factor",
+        "universal donor",
+        "biology quiz game"
+      ],
+      "h1": "Blood Bank: Match the Blood Type, Save the Patient",
+      "intro": "Patients need blood, and only the right type is safe. Look at the wristband, choose a bag and be quick.",
+      "howTo": [
+        "Read the blood type above each patient.",
+        "Choose a bag at the bottom, then tap the patient.",
+        "The same type is a perfect match. O can help A, B and AB when their own type is empty.",
+        "From level 3 you also see plus and minus. Rh negative patients should get Rh negative blood.",
+        "On plasma days the rules turn around: AB plasma is safe for everyone.",
+        "Tap Blood rules at any time. The game waits while you read."
+      ],
+      "benefit": "You compare, plan and decide fast, and the blood group rules stay in your memory.",
+      "faq": [
+        {
+          "q": "Who can receive which blood type?",
+          "a": "For red cells: A can get A and O, B can get B and O, AB can get all types, and O can get only O. Rh negative patients should get Rh negative blood."
+        },
+        {
+          "q": "Why is O negative called the universal donor?",
+          "a": "Its red cells have no A, B or Rh D markers, so almost any body accepts them. Hospitals keep it for emergencies."
+        },
+        {
+          "q": "What happens if someone gets the wrong blood?",
+          "a": "The immune system attacks the new red cells. This can be dangerous, so hospitals check the name, the type and the bag twice."
+        },
+        {
+          "q": "Why is plasma different?",
+          "a": "Plasma carries antibodies instead of red cells. AB plasma has no antibodies against A or B, so it can be given to everyone."
+        }
+      ],
+      "slug": "blood-type-game.htm",
+      "readNext": [],
+      "maxScore": 100000,
+      "external": false,
+      "multiplayer": true,
+      "isNew": true,
+      "tagline": "The right blood for every patient",
       "wide": true
     }
   ],

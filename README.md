@@ -4,9 +4,11 @@
 
 Play here: **https://riyasingh111.github.io/MedGames/**
 
-61 free health and brain games for phone and computer: 3D action games, camera games, puzzles, word games, chess and ludo.
+64 free health and brain games for phone and computer: 3D action games, camera games, puzzles, word games, chess and ludo.
 
-New: **Word Imposter**. Everyone gets the secret word except one person. Give clues, vote and find the imposter, on one phone or on everyone's own phone.
+New: **Body Defenders** (guide your immune cells), **CPR Hero** (learn the rhythm that saves lives) and **Blood Bank** (match donors and patients).
+
+Finish any level and share your picture card with friends on every big social app.
 
 * Nothing to install and no sign-up. Levels and stars are kept in the player's own browser.
 * Camera games ask for permission first. The picture stays on the player's device.

@@ -1939,7 +1939,7 @@ function getShareText() {
       ? "#l43Summary .l43-score-box strong"
       : "#lcScore";
   const score = document.querySelector(scoreSelector)?.textContent || "0";
-  return `I completed ${title} with ${score} points in the Organ Health Game!`;
+  return `I completed ${title} with ${score} points in the Organ Health Game! Can you beat me?\n\nPlay games at Medindia: ${location.origin}${location.pathname}`;
 }
 
 function shareWhatsApp() {
@@ -1956,7 +1956,7 @@ function shareFacebook() {
 
 function shareMessage() {
   if (navigator.share) {
-    navigator.share({ title: "Healthy Body Challenge", text: getShareText(), url: window.location.href });
+    navigator.share({ title: "Healthy Body Challenge", text: getShareText() });
   } else {
     navigator.clipboard?.writeText(getShareText());
   }
