@@ -678,7 +678,7 @@ class AchievementModals {
         const profile = this.getUserProfile();
         const score = window.scoring ? window.scoring.getScore() : 0;
         
-        return `${profile.name} earned the "${badge.name}" achievement in Medical Word Quest (Score: +${score} XP, Completed: ${overall.percentage || 100}%). Play at: https://www.medindia.net/wordquest`;
+        return `${profile.name} earned the "${badge.name}" achievement in Medical Word Quest (Score: +${score} XP, Completed: ${overall.percentage || 100}%). Play games at Medindia: ${window.location.origin}${window.location.pathname}`;
     }
 
     /**
@@ -694,8 +694,8 @@ class AchievementModals {
 
         const shareUrl = (window.location.origin && window.location.origin !== 'null' && !window.location.origin.startsWith('file')) 
             ? (window.location.origin + window.location.pathname) 
-            : 'https://www.medindia.net/wordquest';
-        const displayUrl = 'medindia.net/wordquest';
+            : 'https://riyasingh111.github.io/MedGames/brain-games/medical-word-game.htm';
+        const displayUrl = 'Medindia Brain Games';
         const overall = window.achievementEngine ? window.achievementEngine.getOverallProgress() : { completed: 20, total: 20, percentage: 100 };
         const profile = this.getUserProfile();
         const score = window.scoring ? window.scoring.getScore() : 52025;

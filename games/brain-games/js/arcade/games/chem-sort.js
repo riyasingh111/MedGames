@@ -11,7 +11,7 @@ MBG.css('chem-sort', `
 html[data-theme="dark"] .ch-t{--glass:#7187AE;--glass-bg:rgba(255,255,255,.06)}
 .ch-t::before{content:"";position:absolute;left:-4px;right:-4px;top:3px;height:8px;border-radius:5px;background:var(--glass)}
 .ch-t.sel{--glass:var(--mi-red)}.ch-t.done{--glass:var(--green)}
-.ch-l{height:var(--u);flex:none;background:var(--c);display:grid;place-items:center;font:700 .74rem/1 var(--font-display);color:rgba(255,255,255,.95);text-shadow:0 1px 2px rgba(0,0,0,.45);position:relative}
+.ch-l{height:var(--u);flex:none;background:var(--c);display:grid;place-items:center;font:700 .74rem/1 var(--font-display);color:rgba(255,255,255,.95);text-shadow:0 0 3px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9),0 1px 2px rgba(0,0,0,.8);position:relative}
 .ch-l.top::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:rgba(255,255,255,.45)}
 .ch-l.hid{--c:#4A5672}
 .ch-l.in{animation:chin .28s ease-out both;transform-origin:bottom}

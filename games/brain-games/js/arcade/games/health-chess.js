@@ -12,7 +12,8 @@ MBG.css('health-chess', `
 .hc-pl{display:flex;gap:8px;align-items:center;font:600 .98rem/1.1 var(--font-display);background:var(--card);border:2px solid transparent;border-radius:12px;padding:6px 10px;min-height:40px}.hc-pl.on{border-color:var(--mi-blue-ui)}.hc-pl i{width:16px;height:16px;border-radius:50%;border:2px solid #1B2547}.hc-pl .cap{margin-left:auto;font-size:.95rem;letter-spacing:1px;white-space:nowrap;overflow:hidden;color:var(--ink-2)}
 .hc-m{text-align:center;font-weight:700;min-height:1.4em}
 .hc-pro{display:flex;gap:10px}.hc-pro button{width:62px;height:62px;border-radius:14px;border:2px solid var(--line);background:#6FA68C;padding:5px}
-`);
+
+@media (min-width:761px) and (max-height:900px){.hc-w{width:min(540px,100%,calc(100dvh - 275px))}}`);
 /* ---------- rules ---------- */
 const START = 'rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR', W = c => c >= 'A' && c <= 'Z', F = i => i & 7, R = i => i >> 3, sq = i => 'abcdefgh'[F(i)] + (8 - R(i)), idx = s => 'abcdefgh'.indexOf(s[0]) + (8 - +s[1]) * 8;
 const N = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]], D = [[1, 1], [1, -1], [-1, 1], [-1, -1]], O = [[1, 0], [-1, 0], [0, 1], [0, -1]];

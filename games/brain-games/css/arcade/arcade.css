@@ -34,7 +34,7 @@ html[data-theme="dark"] .daily p{color:#FFE7B0}
 html[data-theme="dark"] .thumb-svg{filter:saturate(.92) brightness(.9)}
 html[data-theme="dark"] .gcat,html[data-theme="dark"] .fact b,html[data-theme="dark"] .res-kicker{color:color-mix(in srgb,var(--cc) 60%,#fff)}
 html[data-theme="dark"] .bubble{border-color:#7A3B55}
-html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:var(--card-2)}
+:where(input:not([type=range],[type=checkbox],[type=radio],[type=file],[type=color]),textarea,select){background:var(--card);color:var(--ink)}:where(input,textarea)::placeholder{color:var(--ink-2);opacity:1}
 html[data-theme="dark"] .foot{background:#0B1222}
 html[data-theme="dark"] .fchip[aria-pressed="true"][style*="ink"]{background:var(--mi-blue-ui)}
 html[data-size="l"]{font-size:112.5%} html[data-size="xl"]{font-size:125%}
@@ -1103,6 +1103,9 @@ body.in-game #playArea:has(.stage>.w3,.stage>.g3,.stage>.cam){position:fixed;ins
 .shell:has(.stage>.w3,.stage>.g3,.stage>.cam){background:#0B0D12;border-radius:0}body.in-game #playArea>.shell:has(.stage>.w3,.stage>.cam){height:100%}.stage:has(>.w3,>.g3,>.cam){padding:0!important;background:#0B0D12;overflow:hidden!important;min-height:0}
 .stage>.w3,.stage>.g3,.stage>.cam{width:100%!important;height:100%!important;max-height:none!important;min-height:420px;aspect-ratio:auto!important;border-radius:0!important;margin:0;flex:1}
 
+/* phone held sideways: full height, nothing below the screen edge */
+@media (max-height:520px){body.in-game #playArea,body.in-game #playArea>.shell,body.in-game #playArea>.shell.inline{min-height:0}body.in-game .stage>.w3,body.in-game .stage>.g3,body.in-game .stage>.cam{min-height:0}}
+
 /* small phones: the day/night switch lives in the settings sheet, so the header always fits */
 @media (max-width:480px){.top .theme-toggle{display:none}.top .top-in{gap:6px}.top .stat{padding:4px 5px}}@media (max-width:374px){.top .stat.streak{display:none}}
 
@@ -1125,3 +1128,14 @@ body.in-game #playArea:has(.stage>.w3,.stage>.g3,.stage>.cam){position:fixed;ins
 .share-card{display:grid;gap:10px;margin-bottom:6px}.share-card[hidden]{display:none}.share-card .scorecard{height:auto;display:block}.rx-share .share-card{max-width:560px}
 .share-url{align-items:flex-end;margin-top:14px}.share-url textarea{flex:1;min-width:0;resize:none;border:2px solid var(--line);border-radius:4px;padding:8px 10px;font:inherit;font-size:.95rem;color:var(--ink-2);background:var(--card)}
 .mine [data-my-share]{margin:0 0 10px}.lvl-label .linkbtn{margin-left:10px}
+/* laptops: the page header leaves too little room, so a running game takes the whole window */
+@media (min-width:761px) and (max-height:900px){
+  body.in-game #playArea{position:fixed;inset:0;z-index:48;margin:0;min-height:0;background:var(--card-2)}
+  body.in-game #playArea>.shell,body.in-game #playArea>.shell.inline{height:100%;min-height:0;border-radius:0}
+  body.in-game #playArea .stage:not(:has(>.w3,>.g3,>.cam)){overflow:auto;padding:12px 16px 14px;gap:10px;min-height:0}
+  body.in-game{overflow:hidden}
+  body.in-game .nuri-dock{display:none}
+}
+/* typing boxes keep the theme colours on pages that load another style sheet too */
+:is(.auth-form,.room-form,.acct-edit,.rev-form,.sheet,.ask-box,.code-form,.join-inline,.share-url) :is(input:not([type=range],[type=checkbox],[type=radio],[type=file]),textarea,select){background-color:var(--card);color:var(--ink)}
+#nameEntryScreen .ne-input::placeholder{color:#59657C!important;opacity:1}

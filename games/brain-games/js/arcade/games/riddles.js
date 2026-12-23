@@ -2,7 +2,7 @@
 (function(){
 const MBG = window.MBG, U = MBG.util;
 MBG.css('riddles', `
-.rd-card{background:linear-gradient(160deg,#FFB86B,#FF7A45);color:#fff;border-radius:24px;padding:22px 20px;width:min(560px,100%);box-shadow:0 6px 0 #D9581A;position:relative}
+.rd-card{background:linear-gradient(160deg,#C4521A,#9C340C);color:#fff;border-radius:24px;padding:22px 20px;width:min(560px,100%);box-shadow:0 6px 0 #6E2407;position:relative}
 .rd-card .big-q{margin:0 auto;color:#fff}
 .rd-card::before{content:"?";position:absolute;right:14px;top:-6px;font-family:var(--font-display);font-size:5rem;font-weight:700;opacity:.18}
 .rd-after{display:grid;gap:12px;justify-items:center;width:min(540px,100%)}

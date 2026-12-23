@@ -24,7 +24,7 @@ MBG.register('body-explorer', {
   run(el, ctx) {
     const L = ctx.level || 1, ROUNDS = 8, LIMIT = Math.max(7, 15 - Math.floor(L / 2)), hide = L > 3; let v, phase = 'look', q = null, n = 0, right = 0, score = 0, tm = 0, hold = 0, hot = null, streak = 0, over = false, used = [], fxs = [];
     cam.open(el, ctx, { title: 'Body Explorer', hands: 2, before: view => MBG.body3(view, ctx, { human: 'kevin', organs: true }), text: 'See your own skeleton move with you, learn the bones, then touch the one the doctor calls out.', onReady(view) {
-      v = view; v.box.insertAdjacentHTML('beforeend', `<div class="cam-hud"><span class="cam-chip" id="beN">Look around</span><span class="cam-chip" id="beT"></span></div><div class="cam-task"><b id="beB">Hello, skeleton!</b><span id="beS"></span></div>`);
+      v = view; v.box.insertAdjacentHTML('beforeend', `<div class="cam-hud"><span class="cam-chip" id="beN">Look around</span><span class="cam-chip" id="beT"></span></div><div class="cam-task"><b id="beB">Hello, skeleton!</b><span id="beS"></span></div>`); MBG.gx.hint(v.box, U.$('.cam-task', v.box));
       say('Hello, skeleton!', v.mode === 'cam' ? 'Move your arms. Touch a bone with your hand to learn its name.' : 'Move over a bone to learn its name.'); tm = ctx.inRoom ? 6 : 11; ctx.loop(tick);
     } });
     const say = (b, s) => { const x = U.$('#beB', el), y = U.$('#beS', el); if (x.textContent !== b) x.textContent = b; if (y.textContent !== s) y.textContent = s; };

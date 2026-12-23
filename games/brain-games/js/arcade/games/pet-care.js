@@ -16,7 +16,8 @@ MBG.css('pet-care', `
 .pc-acts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.pc-act{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;min-height:66px;display:grid;justify-items:center;align-content:center;gap:3px;font:600 .8rem/1 var(--font-display);padding:4px 2px}.pc-act i{font-style:normal;font-size:1.6rem;line-height:1}.pc-act:disabled{opacity:.45}
 .pc-tray{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:74px;align-items:center}
 @media (prefers-reduced-motion:reduce){.pc-pet.hop,.pc-fly{animation-duration:.01s}}
-`);
+
+@media (min-width:761px) and (max-height:900px){.pc-room{aspect-ratio:auto;height:clamp(200px,calc(100dvh - 385px),380px)}}`);
 const FOOD = {
   dog: { good: [['🍗', 'Plain cooked chicken'], ['🥕', 'Carrot'], ['🍚', 'Plain rice'], ['🍎', 'Apple slice, no seeds'], ['🦴', 'Dog biscuit']], bad: [['🍫', 'Chocolate', 'Chocolate is poisonous to dogs.'], ['🍇', 'Grapes', 'Grapes can harm a dog’s kidneys.'], ['🧅', 'Onion', 'Onion damages a dog’s blood cells.'], ['🍬', 'Sugar-free gum', 'Xylitol in sugar-free gum is very dangerous for dogs.']] },
   cat: { good: [['🐟', 'Cooked fish'], ['🍗', 'Plain cooked chicken'], ['🥫', 'Cat food'], ['🥚', 'Cooked egg'], ['🎃', 'Plain pumpkin']], bad: [['🧅', 'Onion', 'Onion is toxic to cats.'], ['🍫', 'Chocolate', 'Chocolate is toxic to cats.'], ['🌷', 'Lily', 'Lilies are deadly to cats, even the pollen.'], ['🧄', 'Garlic', 'Garlic harms a cat’s red blood cells.']] },

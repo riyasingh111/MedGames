@@ -15,7 +15,7 @@ MBG.register('germs-on-me', {
     const W3 = MBG.w3;
     cam.open(el, ctx, { title: 'Germs On Me', before: view => MBG.body3(view, ctx, { human: 'captain', packs: ['germs'] }), text: 'Germs land on your face and arms. Scrub them off with your hands before they spread!', onReady(view) {
       v = view; v.box.insertAdjacentHTML('beforeend', `<div class="cam-hud"><span class="cam-chip"><span id="goC">0</span></span><span class="cam-chip" id="goT">60</span></div><div class="cam-task" id="goTask"><b>Get your hands ready</b><span>${v.mode === 'cam' ? 'Scrub a germ with your hand until it pops. Left arm? Use your right hand.' : 'Rub each germ with your finger or mouse until it pops.'} Leave the smiling white cells: they protect you.</span></div><button class="cbtn yellow" id="goP" hidden style="position:absolute;right:12px;bottom:14px;z-index:3">Soap wave</button>`);
-      GX = MBG.gx.crew(v.box, ctx, ['corona', 'bacillus', 'slime', 'boss'], { from: ['covid', 'flu', 'rhino', 'staph', 'strep', 'ecoli', 'salmonella', 'pneumo', 'noro', 'tinea'], css: 'top:64px', low: 1 }); U.$('#goP', el).addEventListener('click', wave); ctx.loop(tick);
+      GX = MBG.gx.crew(v.box, ctx, ['corona', 'bacillus', 'slime', 'boss'], { from: ['covid', 'flu', 'rhino', 'staph', 'strep', 'ecoli', 'salmonella', 'pneumo', 'noro', 'tinea'] }); U.$('#goP', el).addEventListener('click', wave); ctx.loop(tick);
     } });
     const spotAt = g => g.spot[2](v) || g.at;
     function spawn(kind, from) {

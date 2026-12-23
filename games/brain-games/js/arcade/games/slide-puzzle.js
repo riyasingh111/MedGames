@@ -8,7 +8,7 @@ MBG.css('slide-puzzle', `
 .sl-tile.ok{box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 0 0 3px rgba(255,255,255,.75)}
 @media (prefers-reduced-motion:reduce){.sl-tile{transition:none}}
 `);
-const ROWC = ['#FF4D5E', '#FF8A1F', '#E0A100', '#22B865', '#14A9B3'];
+const ROWC = ['#D9283B', '#C25600', '#8F6400', '#14803F', '#0B7A84'];
 MBG.register('slide-puzzle', {
   run(el, ctx) {
     const L = ctx.level, n = L <= 4 ? 3 : L <= 14 ? 4 : 5, N = n * n;

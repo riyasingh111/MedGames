@@ -13,7 +13,7 @@ MBG.css('target-sum', `
 .ts-ball.on{transform:translateY(-8px) scale(1.08);box-shadow:0 0 0 4px #fff,0 0 0 7px var(--cc),0 8px 0 rgba(0,0,0,.15)}
 .ts-ball.used{opacity:0;pointer-events:none}
 `);
-const BC = ['#FF4D5E', '#3D8BFF', '#2BC46B', '#FF8A1F', '#9B5CF6', '#14C2B3', '#FF5CA8', '#E0A100'];
+const BC = ['#D9283B', '#2B68D8', '#14803F', '#C25600', '#8046DC', '#0B7F78', '#CC2F78', '#8F6400'];
 MBG.register('target-sum', {
   run(el, ctx) {
     const L = ctx.level, PER = 5; let k = 0, score = 0, overs = 0;

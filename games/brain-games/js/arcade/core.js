@@ -13,7 +13,7 @@ const GAMES = D.games, GBY = {};
 GAMES.forEach((g, i) => { g.index = i; GBY[g.id] = g; });
 MBG.meta = id => GBY[id];
 MBG.gameUrl = id => ROOT + 'brain-games/' + (GBY[id] ? GBY[id].slug : id + '.htm');
-const ASSET_V = '20261302';
+const ASSET_V = '20261303';
 const CFG = MBG.cfg = Object.assign({ demo: 'ask', demoRounds: 1 }, window.MBG_CFG || {});
 /* tiny event bus */
 const bus = {};
@@ -543,7 +543,7 @@ MBG.settings = () => {
 };
 const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
 function paintTheme() { const t = S.settings.theme, dark = t === 'dark' || (t !== 'light' && darkMq.matches); document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  const mc = $('meta[name="theme-color"]'); if (mc) mc.content = dark ? '#111B4D' : '#16235F'; $$('.theme-toggle').forEach(b => { b.innerHTML = MBG.icon(dark ? 'sun' : 'moon'); b.setAttribute('aria-label', dark ? 'Use light theme' : 'Use dark theme'); }); }
+  const mc = $('meta[name="theme-color"]'); if (mc) mc.content = '#0B0D12'; $$('.theme-toggle').forEach(b => { b.innerHTML = MBG.icon(dark ? 'sun' : 'moon'); b.setAttribute('aria-label', dark ? 'Use light theme' : 'Use dark theme'); }); }
 try { darkMq.addEventListener('change', paintTheme); } catch (e) {}
 function applySettings() { paintTheme(); document.documentElement.dataset.size = S.settings.size; Nuri.apply(); document.body.classList.toggle('shapes-off', !S.settings.shapes); }
 MBG.friends = () => openSheet('Play with friends', `

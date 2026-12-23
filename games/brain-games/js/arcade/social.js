@@ -238,7 +238,8 @@ function paintMyGames() {
 
 /* ---------- sharing ---------- */
 const LOCAL = /^(localhost|127\.|\[)/.test(location.hostname), BASE = LOCAL ? SITE + '/' : location.origin + ROOT;
-const PLACE = /medindia/.test(location.hostname) || LOCAL ? 'medindia.net/brain-games' : (location.host + ROOT).replace(/\/$/, '');
+/* The card names the site. Only Medindia's own address is printed, never the address of a test or mirror host. */
+const PLACE = /(^|\.)medindia\.net$/.test(location.hostname) ? 'medindia.net/brain-games' : 'Medindia Brain Games';
 const INVITE = 'Play games at Medindia';
 /** Every link or code that leaves the site carries this message. */
 const message = o => `${o.text}\n\n${INVITE}: ${o.url}`;

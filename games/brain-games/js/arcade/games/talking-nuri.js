@@ -7,7 +7,7 @@ body.tn-on .nuri-dock{display:none}
 .tn-room{position:relative;width:min(560px,100%);border-radius:26px;overflow:hidden;background:linear-gradient(#FFE6F0 0,#FFD1E3 62%,#E8A9C4 62%,#D995B3 100%);box-shadow:0 6px 0 #C47A9B;padding:12px 12px 18px;transition:filter .6s}
 .tn-room.dark{filter:brightness(.55) saturate(.8)}
 .tn-bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tn-bar{background:rgba(255,255,255,.8);border-radius:12px;padding:4px 8px;font-size:.75rem;font-weight:700;text-align:left}
+.tn-bar{background:rgba(255,255,255,.9);color:#2A1B33;border-radius:12px;padding:4px 8px;font-size:.75rem;font-weight:700;text-align:left}
 .tn-bar i{display:block;height:8px;border-radius:4px;background:#EADCE3;margin-top:3px;overflow:hidden}.tn-bar em{display:block;height:100%;border-radius:4px;background:var(--c);transition:width .4s}
 .tn-pet{width:min(300px,62vw,calc(100dvh - 430px));min-width:170px;aspect-ratio:1;margin:6px auto 0;border:0;background:none;padding:0;display:block;cursor:pointer;touch-action:manipulation}
 .tn-pet svg{width:100%;height:100%;overflow:visible}

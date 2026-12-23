@@ -142,7 +142,7 @@
          * Checks if the current viewport matches the mobile breakpoint (<= 768px)
          */
         isMobile() {
-            return typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches;
+            return typeof window !== 'undefined' && window.matchMedia('(max-width: 1700px)').matches;
         }
 
         /**
@@ -1225,7 +1225,7 @@
             const playerName = (window.profileManager && window.profileManager.getProfile().name) || 'Friend';
             const petName = this.getDisplayName();
             this.setState('greeting', 2500);
-            if (window.innerWidth > 767) this.speak(`Welcome back, ${playerName}! ${petName} is ready to find some medical words!`);
+            if (!this.isMobile()) this.speak(`Welcome back, ${playerName}! ${petName} is ready to find some medical words!`);
         }
 
         handleLevelStart(data = {}) {

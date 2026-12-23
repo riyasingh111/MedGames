@@ -1073,7 +1073,8 @@
 /* --------------------------------------------------------------------------
    Responsive Mobile Adjustments (Contextual Visibility on Left Side)
    -------------------------------------------------------------------------- */
-@media (max-width: 768px) {
+/* below 1700px the pet would sit on the puzzle, so it waits behind its button */
+@media (max-width: 1700px) {
     #doc-companion-widget {
         left: 10px;
         right: auto;
@@ -1140,7 +1141,8 @@
     #doc-btn-call-companion.hidden {
         display: none !important;
     }
-
+}
+@media (max-width: 768px) {
     .doc-speech-bubble {
         max-width: 240px;
         font-size: 0.78rem;

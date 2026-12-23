@@ -104,6 +104,14 @@ class HiddenClueUI {
         this.destroy(); // Clear any ongoing timer/state
         if (typeof document !== 'undefined' && document.body) {
             document.body.classList.add('hc-game-active');
+            // On phones the letter wheel started behind the two round buttons at the bottom: bring it above them.
+            const showWheelOnPhone = () => {
+                const wheel = document.querySelector('.hc-wheel-container');
+                if (!wheel || window.innerWidth > 767 || window.scrollY > 40) return;
+                const over = wheel.getBoundingClientRect().bottom - (window.innerHeight - 82);
+                if (over > 0) window.scrollBy(0, Math.ceil(over));
+            };
+            setTimeout(showWheelOnPhone, 350);
         }
         this.container = container;
         this.scoredWordIds = new Set();
