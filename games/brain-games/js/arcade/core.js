@@ -1,3 +1,4 @@
+/* Medindia Brain Games. Created, designed and developed by Riya Singh. */
 /* Medindia Brain Games: core engine.
    Loads game modules on demand, runs sessions (intro → play → results), saves progress,
    plays sound, and drives Nuri (the talking companion).
@@ -12,7 +13,7 @@ const GAMES = D.games, GBY = {};
 GAMES.forEach((g, i) => { g.index = i; GBY[g.id] = g; });
 MBG.meta = id => GBY[id];
 MBG.gameUrl = id => ROOT + 'brain-games/' + (GBY[id] ? GBY[id].slug : id + '.htm');
-const ASSET_V = '20261281';
+const ASSET_V = '20261282';
 const CFG = MBG.cfg = Object.assign({ demo: 'ask', demoRounds: 1 }, window.MBG_CFG || {});
 /* tiny event bus */
 const bus = {};
@@ -528,7 +529,8 @@ MBG.settings = () => {
     <div class="row"><label>Show Nuri</label>${seg('nuri', [[true, 'On'], [false, 'Off']])}</div>
     <div class="row"><label>Shapes on colored balls<small>Helps if colors are hard to tell apart</small></label>${seg('shapes', [[true, 'On'], [false, 'Off']])}</div>
     <div class="row"><button class="cbtn white small" id="testVoice">🔊 Test Nuri's voice</button></div>
-    <p class="fine">Nuri's words always show in the speech bubble too.</p>`, b => {
+    <p class="fine">Nuri's words always show in the speech bubble too.</p>
+    <p class="fine"><b>Created, designed and developed by Riya Singh</b></p>`, b => {
     b.addEventListener('click', e => {
       const x = e.target.closest('button[data-k]'); if (!x) return; let v = x.dataset.v; if (v === 'true') v = true; else if (v === 'false') v = false;
       s[x.dataset.k] = v; save(); applySettings(); $$(`button[data-k="${x.dataset.k}"]`, b).forEach(y => y.setAttribute('aria-pressed', y === x));

@@ -3405,11 +3405,76 @@
       "isNew": true,
       "tagline": "From a village clinic to the world",
       "wide": true
+    },
+    {
+      "id": "word-imposter",
+      "category": "words",
+      "icon": "🎭",
+      "minutes": 4,
+      "levels": true,
+      "modes": null,
+      "name": "Word Imposter",
+      "seoTitle": "Word Imposter Game - Play Free With Friends | Medindia",
+      "metaDescription": "Everyone knows the secret word except one player. Give one-word clues, vote and find the imposter. Free word imposter game for one phone or many.",
+      "keywords": [
+        "word imposter game",
+        "imposter game",
+        "imposter word game",
+        "find the imposter",
+        "who is the imposter game",
+        "party games for friends",
+        "one phone party game",
+        "group word game",
+        "online game with friends",
+        "social deduction game"
+      ],
+      "h1": "Word Imposter: Find the Player Who Does Not Know the Word",
+      "intro": "Everyone gets the same secret word, except one person. Say one word about it, listen to the others, then vote for the imposter.",
+      "howTo": [
+        "Look at your secret card. Everyone has the same word, except the imposter.",
+        "Take turns. Say one word about the secret word. Too easy, and the imposter will guess it. Too strange, and people will doubt you.",
+        "Imposter: listen to the clues and act as if you know the word.",
+        "After the clues, everyone votes for the person they do not trust.",
+        "If the imposter gets the most votes, the imposter has one guess at the word. A right guess still wins. A tie means the imposter gets away."
+      ],
+      "benefit": "Picking a clue that says enough, but not too much, trains vocabulary, listening and reasoning.",
+      "faq": [
+        {
+          "q": "How do you play Word Imposter with one phone?",
+          "a": "Choose One phone and type the names. Pass the phone around so each person sees their own card. Then say your clues out loud, vote, and tap the person with the most votes."
+        },
+        {
+          "q": "Can everyone use their own phone?",
+          "a": "Yes. Choose Own phones. Everyone types the same code and number of players, and picks a different player number. Each phone then shows the right card. No sign-up is needed."
+        },
+        {
+          "q": "How many people can play?",
+          "a": "3 to 10 on one phone and 3 to 12 on your own phones. In a live room 2 to 8 friends can play, and computer players fill up small groups. It is best with 4 or more."
+        },
+        {
+          "q": "Can I play alone?",
+          "a": "Yes. You play with 4 to 6 computer players. You can be the imposter, know the word, or let the game choose."
+        },
+        {
+          "q": "What happens if the vote is a tie?",
+          "a": "Then nobody is out and the imposter gets away. Talk about the clues before you vote."
+        }
+      ],
+      "slug": "word-imposter-game.htm",
+      "readNext": [],
+      "maxScore": 100000,
+      "external": false,
+      "multiplayer": true,
+      "isNew": true,
+      "tagline": "One of us does not know the word. Who?",
+      "seats": 8,
+      "wide": true
     }
   ],
   "moreFromMedindia": [],
   "featured": [
     "code-red",
+    "word-imposter",
     "quit-city",
     "snap-germs",
     "hidden-virus",

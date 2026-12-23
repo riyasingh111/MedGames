@@ -127,7 +127,7 @@ function renderLobby(host) {
   }
   renderModes();
   $('#startRound').disabled = room.players.length < (MBG.meta(pick.gameId).seats ? 2 : 1);
-  const sg = MBG.meta(pick.gameId); $('#lobbyHint').textContent = sg.id === 'hidden-virus' ? `Hidden Virus: 2 to 8 players, best with 4 or more. Bots fill the free places.${room.players.length < 2 ? ' Share the code: you need at least 2 players.' : ''}` : sg.seats ? `${sg.name}: up to ${sg.seats} players take turns, everyone else can watch.${room.players.length < 2 ? ' Share the code: you need at least 2 players.' : ''}` : $('#lobbyHint').textContent;
+  const sg = MBG.meta(pick.gameId); $('#lobbyHint').textContent = sg.id === 'word-imposter' ? `Word Imposter: 2 to 8 players, best with 4 or more. One of you will not know the word.${room.players.length < 2 ? ' Share the code: you need at least 2 players.' : ''}` : sg.id === 'hidden-virus' ? `Hidden Virus: 2 to 8 players, best with 4 or more. Bots fill the free places.${room.players.length < 2 ? ' Share the code: you need at least 2 players.' : ''}` : sg.seats ? `${sg.name}: up to ${sg.seats} players take turns, everyone else can watch.${room.players.length < 2 ? ' Share the code: you need at least 2 players.' : ''}` : $('#lobbyHint').textContent;
 }
 const prefer = body => MBG.api(`rooms/${me.code}/prefer`, { method: 'POST', body: { ...auth(), ...body } }).then(r => { setRoom(r); render(); }).catch(() => {});
 /** Ludo: everyone may ask for a color. If two people want the same one, the first seat drawn gets it. */

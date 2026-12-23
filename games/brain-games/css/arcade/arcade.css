@@ -1105,3 +1105,11 @@ body.in-game #playArea:has(.stage>.w3,.stage>.g3,.stage>.cam){position:fixed;ins
 
 /* small phones: the day/night switch lives in the settings sheet, so the header always fits */
 @media (max-width:480px){.top .theme-toggle{display:none}.top .top-in{gap:6px}.top .stat{padding:4px 5px}}@media (max-width:374px){.top .stat.streak{display:none}}
+
+/* creator credit */
+.creator{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;border-top:3px solid var(--ink);padding-top:18px;margin-top:40px;scroll-margin-top:80px}
+.creator-mono{display:grid;place-items:center;width:84px;height:84px;background:var(--mi-red);color:#fff;font:800 2.3rem/1 var(--font-display)}
+.creator h2{margin:2px 0 6px}.creator p{margin:0;max-width:68ch}.creator .creator-k{font:700 1rem/1.2 var(--font-display);color:var(--ink-2)}.creator .creator-l{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:6px}.creator-l a{font-weight:700;color:var(--ink);text-decoration:underline;padding:8px 0}
+.gp-by{color:var(--ink-2);font:600 1rem/1.2 var(--font-display)}.gp-by a{color:var(--ink);text-decoration:underline}
+.foot .wrap.foot-credit{display:block}.foot-credit{margin-top:22px;color:#fff;font-weight:700}.foot-credit a{color:#fff;text-decoration:underline}.foot-credit+.foot-legal{margin-top:6px}
+@media (max-width:560px){.creator{gap:14px}.creator-mono{width:58px;height:58px;font-size:1.6rem}}
