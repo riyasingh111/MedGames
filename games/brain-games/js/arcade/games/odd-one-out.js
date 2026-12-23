@@ -31,7 +31,7 @@ MBG.register('odd-one-out', {
       else { wrong++; left -= 2; ctx.sfx('bad'); g.classList.add('shake'); ctx.after(400, () => g.classList.remove('shake')); }
     });
     const t0 = performance.now();
-    ctx.every(200, () => {
+    ctx.tense(() => [(left - (performance.now() - t0) / 1000) / 30]); ctx.every(200, () => {
       const remain = Math.max(0, left - (performance.now() - t0) / 1000);
       U.$('#ooTime', el).textContent = Math.ceil(remain) + 's'; const bar = U.$('#ooBar', el); bar.firstElementChild.style.width = remain / TOTAL * 100 + '%'; bar.classList.toggle('low', remain < 10);
       if (remain <= 0 && !over) { over = true; left = 0; ctx.end({ score, stats: [['Found', finds], ['Wrong taps', wrong]] }); }

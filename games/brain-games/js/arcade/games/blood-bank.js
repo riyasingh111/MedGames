@@ -59,7 +59,7 @@ MBG.register('blood-bank', {
     function lose() { if (over) return; over = true; ctx.after(700, () => ctx.revive({ title: 'The blood bank must close', text: 'Watch a short ad to get 2 more chances.', yes() { lives = 2; over = false; S.forEach(s => { s.t = s.max; }); paint(); }, no() { ctx.end({ score, title: 'The blood bank is closed', stats: stats(), fact: 'Before every transfusion nurses check the name, the blood type and the bag twice.' }); } })); }
     function win() { over = true; ctx.sfx('win'); ctx.confetti(); ui.msg('Everyone is safe!', '', 0); score += lives * 60; ctx.score(score); ctx.after(2300, () => ctx.win({ score, stars: wrong + lost === 0 ? 3 : wrong + lost < 3 ? 2 : 1, stats: stats(), fact: ['O negative red cells can be given to almost anyone. Hospitals use them when there is no time for a test.', 'Red blood cells can be stored for about 6 weeks, so blood banks always need new donors.', 'Your blood type comes from your parents, one part from each.'][(L - 1) % 3] })); }
     paint(); if (L === 1 || L === 3 || plasma) chart(); ui.msg(`Level ${L}`, plasma ? 'Plasma day' : rhOn ? 'Now with plus and minus' : 'Match the blood types', 2200); const tmp = v3();
-    ctx.loop(dt => {
+    ctx.tense(() => [lives / 5]); ctx.loop(dt => {
       if (MBG.adActive) return; t += dt; const run = !paused && !over;
       if (run && (donorT -= dt) < 0) { donorT = Math.max(5, 9 - L * .15); const k = types.slice().sort((a, b) => stock[a] - stock[b])[Math.floor(rng() * 3)]; if (stock[k] < 4) stock[k]++; S.forEach(s => { if (s.st === 'wait' && !okFor(s)) stock[s.type]++; }); paint(); }
       S.forEach(s => {

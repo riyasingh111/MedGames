@@ -25,7 +25,7 @@ MBG.register('color-shade', {
       else { wrong++; left -= 3; ctx.sfx('bad'); const o = g.children[odd]; o.style.outline = '4px solid #fff'; o.style.boxShadow = '0 0 0 7px var(--ink)'; ctx.after(500, () => { o.style.outline = ''; o.style.boxShadow = ''; }); }
     });
     const t0 = performance.now();
-    ctx.every(200, () => {
+    ctx.tense(() => [(left - (performance.now() - t0) / 1000) / 30]); ctx.every(200, () => {
       const remain = Math.max(0, left - (performance.now() - t0) / 1000);
       U.$('#csTime', el).textContent = Math.ceil(remain) + 's'; const bar = U.$('#csBar', el); bar.firstElementChild.style.width = remain / TOTAL * 100 + '%'; bar.classList.toggle('low', remain < 10);
       if (remain <= 0 && !over) { over = true; left = 0; ctx.end({ score, stats: [['Rounds', rounds], ['Wrong taps', wrong]], fact: 'Screens and room light change how colors look, so scores vary from device to device.' }); }

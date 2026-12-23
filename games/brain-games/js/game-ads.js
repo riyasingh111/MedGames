@@ -61,8 +61,8 @@
   }
 
   /* ---------- full-screen ads between rounds ---------- */
-  function pause() { if (w.MBG) { w.MBG.adActive = true; try { w.MBG.voice.stop(); } catch (e) {} } }
-  function resume() { if (w.MBG) w.MBG.adActive = false; }
+  function pause() { if (w.MBG_LITE) w.MBG_LITE.adActive = true; if (w.MBG) { w.MBG.adActive = true; try { w.MBG.voice.stop(); } catch (e) {} } }
+  function resume() { if (w.MBG_LITE) w.MBG_LITE.adActive = false; if (w.MBG) w.MBG.adActive = false; }
   function breakAd(type, name, done) {
     var finish = once(done);
     if (!ready()) { track(name, 'not_ready'); finish(); return; }

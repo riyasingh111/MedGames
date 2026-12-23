@@ -41,7 +41,7 @@ MBG.register('math-sprint', {
     });
     ctx.on(window, 'keydown', e => { const k = +e.key; if (k >= 1 && k <= 4) { const b = U.$$('#spOpts .opt', el)[k - 1]; if (b) b.click(); } });
     const t0 = performance.now(); let spent = 0;
-    ctx.every(200, () => {
+    ctx.tense(() => [(left - spent) / 30]); ctx.every(200, () => {
       spent = (performance.now() - t0) / 1000; const remain = Math.max(0, left - spent);
       U.$('#spTime', el).textContent = Math.ceil(remain) + 's';
       const bar = U.$('#spBar', el); bar.firstElementChild.style.width = (remain / TOTAL * 100) + '%'; bar.classList.toggle('low', remain < 10);

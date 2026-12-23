@@ -59,7 +59,7 @@ MBG.register('pet-care', {
     U.$$('.pc-acts .pc-act', el).forEach(b => b.addEventListener('click', () => { if (over || busy) return; A[b.dataset.a](); }));
     holder.addEventListener('click', () => { if (!busy && !over) { add('fun', 2); hop(); fly('❤️', 48, 30, 0, -40); } });
     const NEED = { food: 'I’m hungry!', water: 'Water, please!', clean: 'Bath time?', fun: 'Let’s play!', sleep: 'So sleepy…' };
-    ctx.every(200, () => {
+    ctx.tense(() => [lives / 5, ...K.map(([k]) => v[k] / 70)]); ctx.every(200, () => {
       if (over || MBG.adActive) return; t += .2; K.forEach(([k], i) => { v[k] = Math.max(0, v[k] - .2 * rate * [1, 1.1, .8, 1, .7][i] * (busy === 'sleep' ? .4 : 1)); }); if (busy === 'sleep') { add('sleep', 3.4); }
       const low = Object.keys(v).filter(k => v[k] <= 0); if (low.length) { low.forEach(k => { v[k] = 35; }); hurt(`${name} needs more care!`); }
       wishT -= .2; if (!wish && wishT <= 0) { const s = Object.keys(v).sort((a, b) => v[a] - v[b]); wish = Math.random() < .7 ? s[0] : U.pick(s); const w = U.$('#pcW', el); w.textContent = NEED[wish]; w.hidden = false; ctx.sfx('pop'); }

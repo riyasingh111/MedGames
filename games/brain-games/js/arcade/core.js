@@ -13,7 +13,7 @@ const GAMES = D.games, GBY = {};
 GAMES.forEach((g, i) => { g.index = i; GBY[g.id] = g; });
 MBG.meta = id => GBY[id];
 MBG.gameUrl = id => ROOT + 'brain-games/' + (GBY[id] ? GBY[id].slug : id + '.htm');
-const ASSET_V = '20261303';
+const ASSET_V = '20261304';
 const CFG = MBG.cfg = Object.assign({ demo: 'ask', demoRounds: 1 }, window.MBG_CFG || {});
 /* tiny event bus */
 const bus = {};
@@ -42,8 +42,8 @@ MBG.css = (id, text) => { if (document.querySelector(`style[data-css="${id}"]`))
 /* ---------- store ---------- */
 const KEY = 'mbg-v2';
 const S = MBG.state = { plays: {}, best: {}, level: {}, stars: {}, points: 0, playSec: 0, breakShown: false,
-  settings: { sound: true, voice: true, rate: 'normal', size: 'm', nuri: true, shapes: true, theme: 'auto' } };
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { Object.assign(S, s); S.settings = Object.assign({ sound: true, voice: true, rate: 'normal', size: 'm', nuri: true, shapes: true, theme: 'auto' }, s.settings || {}); } } catch (e) {}
+  settings: { sound: true, music: 'on', voice: true, rate: 'normal', size: 'm', nuri: true, shapes: true, theme: 'auto' } };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { Object.assign(S, s); S.settings = Object.assign({ sound: true, music: 'on', voice: true, rate: 'normal', size: 'm', nuri: true, shapes: true, theme: 'auto' }, s.settings || {}); } } catch (e) {}
 const save = MBG.save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 MBG.totalStars = () => Object.values(S.stars).reduce((t, lv) => t + Object.values(lv).reduce((a, b) => a + b, 0), 0);
 MBG.unlocked = id => S.level[id] || 1;
@@ -60,6 +60,7 @@ const Snd = MBG.sound = {
   },
   play(kind, n) {
     if (!S.settings.sound || MBG.adActive) return;
+    if (MBG.music) MBG.music.cue(kind);
     try {
       switch (kind) {
         case 'pop': this.tone(600, .07, 'sine', .1, 0, 900); break;
@@ -71,6 +72,7 @@ const Snd = MBG.sound = {
         case 'coin': this.tone(988, .07, 'square', .05); this.tone(1319, .18, 'square', .05, .07); break;
         case 'swoosh': this.tone(400, .15, 'triangle', .05, 0, 1200); break;
         case 'level': [523, 659, 784, 1047].forEach((f, i) => this.tone(f, .16, 'sine', .11, i * .1)); break;
+        case 'lose': [392, 349, 311, 262].forEach((f, i) => this.tone(f, .3, 'triangle', .1, i * .2)); break;
         case 'win': [523, 659, 784].forEach((f, i) => this.tone(f, .18, 'sine', .12, i * .12)); this.tone(1047, .4, 'sine', .12, .36); break;
         case 'note': this.tone([329.6, 261.6, 392, 220, 440, 493.9][n || 0], .32, 'triangle', .13); break;
       }
@@ -250,6 +252,18 @@ MBG.assetV = ASSET_V;
 const loadLib = n => libs[n] = libs[n] || new Promise((ok, no) => { const s = document.createElement('script'); s.src = ROOT + 'games/brain-games/js/arcade/' + n + '.js?v=' + ASSET_V; s.onload = ok; s.onerror = () => { libs[n] = null; no(new Error('load')); }; document.head.appendChild(s); });
 /* these draw their patients as 3D pictures, so the people must be here first */
 const PEOPLE = ['doctor-game', 'patient-care', 'what-would-you-do'];
+/* ---------- music (js/arcade/music.js, loaded with the first game) ---------- */
+let tuneNow = null;
+const band = {
+  start(id, o) { tuneNow = [id, o]; if (!S.settings.sound || S.settings.music === 'off') { band.quiet(); return; } loadLib('music').then(() => { if (tuneNow && tuneNow[1] === o) MBG.music.start(id, o); }).catch(() => {}); },
+  quiet() { if (MBG.music) MBG.music.stop(); },
+  stop() { tuneNow = null; band.quiet(); },
+  /** plays the ending; false when music is off, so the short sound plays instead */
+  finish(win, stars) { tuneNow = null; return !!(MBG.music && MBG.music.finish(win, stars)); },
+  /** after a change in the settings */
+  sync() { if (tuneNow && S.settings.sound && S.settings.music !== 'off' && !(MBG.music && MBG.music.on())) band.start(tuneNow[0], tuneNow[1]); }
+};
+MBG.band = band;
 const loadGame = id => (NEEDS[id] || []).reduce((p, n) => p.then(() => loadLib(n)), Promise.resolve()).then(() => PEOPLE.includes(id) ? MBG.w3.load('people') : 0).then(() => loadScript(id));
 function loadScript(id) {
   if (defs[id]) return Promise.resolve(defs[id]);
@@ -297,7 +311,7 @@ class Session {
   clear() { this.timers.forEach(t => { clearTimeout(t); clearInterval(t); }); this.timers = []; this.offs.forEach(f => f()); this.offs = []; this.token++; if (this.def && this.def.cleanup) try { this.def.cleanup(); } catch (e) {} }
   setScore(n) { this.score = Math.round(n); this.pts.textContent = this.score.toLocaleString('en-US'); if (this.run) MBG.emit('score', { session: this, id: this.id, score: this.score, progress: this.sub.textContent + (this.pos || '') }); }
   intro() {
-    this.clear(); this.pos = ''; this.setScore(0); this.sub.textContent = '';
+    this.clear(); band.stop(); this.pos = ''; this.setScore(0); this.sub.textContent = '';
     const m = this.m, o = this.opts, def = this.def;
     if (o.room) { this.start({ mode: o.mode || 'quick', level: o.level || 1 }); return; } // live rooms skip the intro
     let mode = o.mode || (m.goal ? 'level' : 'quick');
@@ -395,6 +409,7 @@ class Session {
     this.stage.innerHTML = '';
     if (!this.opts.room) Nuri.line('start', 'happy');
     MBG.emit('start', { session: this, id: m.id, mode: this.run.mode, level, seed });
+    const tuneOpt = { level, room: !!this.opts.room }; ctx.tense = fn => { tuneOpt.tense = fn; if (MBG.music && MBG.music.tense) MBG.music.tense(fn); }; band.start(m.id, tuneOpt);
     try { this.def.run(this.stage, ctx); }
     catch (e) { console.error(e); this.stage.innerHTML = '<p class="err">Something went wrong. Please restart the game.</p>'; }
     if (this.stage.focus && !this.inline) this.stage.focus({ preventScroll: true });
@@ -455,7 +470,7 @@ class Session {
       <div class="res-extra" data-res-extra></div>
     </div>`;
     this.toTop();
-    if (levelWin || isBest || (o.target != null && score > o.target)) { confetti(); sfx('win'); } else sfx('level');
+    if (levelWin || isBest || (o.target != null && score > o.target)) { confetti(); if (!band.finish(true, stars)) sfx('win'); } else if (!band.finish(false)) sfx('level');
     if (!o.room) Nuri.line(isBest ? 'best' : (levelWin ? 'level' : 'end'), isBest || levelWin ? 'wow' : 'happy');
     MBG.emit('result', { session: this, id: m.id, score, levelWin, stars, isBest, level: run.level, mode: run.mode, seed: run.seed,
       durationSec: Math.round((Date.now() - run.t0) / 1000), elapsedMs, code, challengeUrl, extra: $('[data-res-extra]', this.stage), opts: o });
@@ -477,7 +492,7 @@ class Session {
       try { navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copied!'; }, fallback); } catch (err) { fallback(); }
     });
   }
-  destroy() { this.clear(); document.body.classList.remove('in-game'); this.c.innerHTML = ''; }
+  destroy() { this.clear(); band.stop(); document.body.classList.remove('in-game'); this.c.innerHTML = ''; }
 }
 MBG.Session = Session;
 
@@ -515,7 +530,7 @@ function openSheet(title, html, bind) {
 function closeSheet() { if (sheetEl && sheetEl.classList.contains('open')) { sheetEl.classList.remove('open'); if (!overlay || !overlay.classList.contains('open')) document.body.classList.remove('locked'); } }
 MBG.closeSheet = closeSheet;
 
-function syncSoundButtons() { $$('.snd-toggle').forEach(b => { const on = S.settings.sound || S.settings.voice; b.innerHTML = MBG.icon(on ? 'sound' : 'mute'); b.setAttribute('aria-pressed', on); }); if (active && active._paintSound) active._paintSound(); }
+function syncSoundButtons() { $$('.snd-toggle').forEach(b => { const on = S.settings.sound || S.settings.voice; b.innerHTML = MBG.icon(on ? 'sound' : 'mute'); b.setAttribute('aria-pressed', on); }); if (active && active._paintSound) active._paintSound(); band.sync(); }
 MBG.syncSoundButtons = syncSoundButtons;
 
 MBG.settings = () => {
@@ -524,6 +539,7 @@ MBG.settings = () => {
   openSheet('Settings', `
     <div class="row"><label>Theme</label>${seg('theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']])}</div>
     <div class="row"><label>Sound effects</label>${seg('sound', [[true, 'On'], [false, 'Off']])}</div>
+    <div class="row"><label>Music<small>Plays inside the games</small></label>${seg('music', [['on', 'On'], ['soft', 'Soft'], ['off', 'Off']])}</div>
     <div class="row"><label>Nuri's voice${V.ok ? '' : '<small>Not supported in this browser</small>'}</label>${seg('voice', [[true, 'On'], [false, 'Off']])}</div>
     <div class="row"><label>Voice speed</label>${seg('rate', [['normal', 'Normal'], ['slow', 'Slower']])}</div>
     <div class="row"><label>Text size</label>${seg('size', [['m', 'A'], ['l', 'A+'], ['xl', 'A++']])}</div>

@@ -61,7 +61,7 @@ MBG.register('medical-polo', {
     }
     function map() { const W = 168, H = 268, X = x => W / 2 + x / FX * (W / 2 - 10), Z = z => H / 2 + z / FZ * (H / 2 - 12); mg.clearRect(0, 0, W, H); mg.strokeStyle = 'rgba(255,255,255,.45)'; mg.lineWidth = 2; mg.strokeRect(10, 12, W - 20, H - 24); mg.beginPath(); mg.moveTo(10, H / 2); mg.lineTo(W - 10, H / 2); mg.stroke(); [[-FZ, '#A98BFF'], [FZ, '#5DB7FF']].forEach(([z, c]) => { mg.fillStyle = c; mg.fillRect(X(-GOAL), Z(z) - 4, X(GOAL) - X(-GOAL), 8); }); P.forEach(p => { mg.fillStyle = p === me ? '#FFC91F' : p.team ? '#A98BFF' : '#5DB7FF'; mg.beginPath(); mg.arc(X(p.x), Z(p.z), p === me ? 10 : 8, 0, TAU); mg.fill(); }); mg.fillStyle = '#fff'; mg.strokeStyle = '#D22038'; mg.lineWidth = 5; mg.beginPath(); mg.arc(X(ball.x), Z(ball.z), 7, 0, TAU); mg.fill(); mg.stroke(); }
     paint(); ui.msg('Medical Polo', 'Hit the giant pill between the purple posts', 2200); const cp = v3(0, 12, 26), cl = v3(0, 0, 0);
-    ctx.loop(dt0 => {
+    ctx.tense(() => [left / 30]); ctx.loop(dt0 => {
       if (MBG.adActive) return; let dt = dt0; if (stopT > 0) { stopT -= dt0; dt *= .15; } t += dt; joy = Math.max(0, joy - dt); if (pause > 0) pause -= dt; else if (!over) { left -= dt; if (left <= 0) { left = 0; finish(); } }
       const live = pause <= 0 && !over, bd = Math.hypot(ball.x - me.x, ball.z - me.z);
       if (live) {

@@ -100,7 +100,7 @@ MBG.register('quit-city', {
     const cp = new T.Vector3(P.x, 3, P.z), cl = new T.Vector3(P.x, 1.4, P.z), ease = (v, x, y, z, k) => { v.x += (x - v.x) * k; v.y += (y - v.y) * k; v.z += (z - v.z) * k; };
     findWay(); if (way[0]) { yaw = Math.atan2(-(way[0].x - P.x), -(way[0].z - P.z)); P.r = yaw; cp.set(P.x + Math.sin(yaw) * 3.7, 2.2, P.z + Math.cos(yaw) * 3.7); }
     paint(); job(); ui.msg(`Day ${DAY}`, 'Kevin stopped smoking. Follow the yellow arrows, or press GUIDE and he walks by himself.', 3800); ctx.after(1500, () => { if (state === 'intro') state = 'play'; });
-    ctx.loop(dt => {
+    ctx.tense(() => [1.05 - urge / 100]); ctx.loop(dt => {
       if (MBG.adActive) return; t += dt; const play = state === 'play'; box.classList.toggle('busy', !play && state !== 'intro'); const [lx, ly] = C.turn(); lookT = Math.abs(lx) + Math.abs(ly) > .5 ? 0 : lookT + dt; if (play) { yaw -= lx * .0034; pitch = U.clamp(pitch + ly * .0026, -.25, .75); } breathCd = Math.max(0, breathCd - dt); crash = Math.max(0, crash - dt);
       if (play) {
         clock += dt * 1.5; let [mx, my, ml] = C.move(); if (guide && ml > .25) setGuide(false); if ((wayT -= dt) < 0) { wayT = .5; findWay(); } if (guide && !car && way.length) { while (way.length > 1 && Math.hypot(way[0].x - P.x, way[0].z - P.z) < .9) way.shift(); const w = way[0], a = Math.atan2(-(w.x - P.x), -(w.z - P.z)) - yaw + (stuckT > .5 ? 1.2 : 0); mx = -Math.sin(a); my = -Math.cos(a); ml = 1; if (stuckT > 1.4) stuckT = 0; } const run = C.keys.ShiftLeft || C.keys.ShiftRight || running;

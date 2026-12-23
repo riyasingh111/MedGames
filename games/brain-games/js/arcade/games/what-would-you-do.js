@@ -97,7 +97,7 @@ MBG.register('what-would-you-do', {
         n.addEventListener('click', () => { if (lives > 0) next(); else { n.disabled = true; ctx.revive({ title: 'Out of chances!', text: 'Watch a short ad to get one more life and save the next patient.', yes: () => { lives = 1; next(); }, no: () => finish(false) }); } });
       }
       cs.forEach(b => b.addEventListener('click', () => { const ok = b.dataset.r === '1'; if (!ok) b.classList.add('wrong'); answer(ok); }));
-      const tok = i; ctx.loop(dt => { if (done || i !== tok || !ring.isConnected) return false; if (MBG.adActive) return true; left -= dt; ring.style.strokeDashoffset = 119.4 * (1 - Math.max(0, left / TIME)); const n = Math.ceil(Math.max(0, left)); if (n !== sec) { sec = n; tx.textContent = n; if (n < 5) ctx.sfx('tick'); ring.style.stroke = left < TIME * .3 ? '#FF5A68' : left < TIME * .6 ? '#FFC53D' : ''; } if (left <= 0) answer(false, true); });
+      const tok = i; ctx.tense(() => [left / 20]); ctx.loop(dt => { if (done || i !== tok || !ring.isConnected) return false; if (MBG.adActive) return true; left -= dt; ring.style.strokeDashoffset = 119.4 * (1 - Math.max(0, left / TIME)); const n = Math.ceil(Math.max(0, left)); if (n !== sec) { sec = n; tx.textContent = n; if (n < 5) ctx.sfx('tick'); ring.style.stroke = left < TIME * .3 ? '#FF5A68' : left < TIME * .6 ? '#FFC53D' : ''; } if (left <= 0) answer(false, true); });
     }
     next();
   }

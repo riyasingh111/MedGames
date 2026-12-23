@@ -163,7 +163,7 @@ MBG.register('bubble-pop', {
     cv.addEventListener('pointerup', e => { if (!aiming) return; aiming = false; setAim(e); shoot(); });
     cv.addEventListener('pointercancel', () => { aiming = false; });
     ctx.on(window, 'keydown', e => { if (e.key === 'ArrowLeft') aim = Math.max(-Math.PI + .14, aim - .06); else if (e.key === 'ArrowRight') aim = Math.min(-.14, aim + .06); else if (e.key === ' ' || e.key === 'Enter') { if (e.target.closest && e.target.closest('.ask')) return; e.preventDefault(); shoot(); } });
-    ctx.on(window, 'resize', size); init(); ctx.loop(step);
+    ctx.on(window, 'resize', size); init(); ctx.tense(() => [lives / 5, shots / 18]); ctx.loop(step);
     if (MBG.debug) MBG.debug.bubble = { get s() { return { rows, nuris: [...nuris], lives, shots, saved, over, paused, misses }; }, set shots(n) { shots = n; hud(); }, aim(a) { aim = a; }, shoot, lose };
   }
 });
