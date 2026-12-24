@@ -1278,16 +1278,7 @@
    ],
    "a": 0
   },
-  {
-   "q": "I am full of holes but still hold water. What am I?",
-   "o": [
-    "A net",
-    "A sponge",
-    "A cup",
-    "A sieve"
-   ],
-   "a": 1
-  },
+
   {
    "q": "What goes up when rain comes down?",
    "o": [
@@ -1298,26 +1289,8 @@
    ],
    "a": 1
   },
-  {
-   "q": "What belongs to you, but others use it more?",
-   "o": [
-    "Your phone",
-    "Your name",
-    "Your shoes",
-    "Your bed"
-   ],
-   "a": 1
-  },
-  {
-   "q": "What has hands but cannot clap?",
-   "o": [
-    "A clock",
-    "A baby",
-    "A glove",
-    "A chair"
-   ],
-   "a": 0
-  },
+
+
   {
    "q": "I follow you all day but vanish in the dark. What am I?",
    "o": [

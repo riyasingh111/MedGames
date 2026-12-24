@@ -2,8 +2,9 @@
 (function(){
 const MBG = window.MBG, U = MBG.util, cam = MBG.cam, TAU = Math.PI * 2;
 MBG.register('virus-smash', {
+  twists: [['jars', 'Poison everywhere', 'Every third thing that flies is a poison jar. Look before you punch.'], ['rain', 'It rains viruses', 'All viruses fall from above today.'], ['fragile', 'Only two hearts', 'You start with two hearts. Catch the hearts that fly by.'], ['fast', 'Speed day', 'Most viruses are fast ones. They bring more points.'], ['duel', 'The boss comes first', 'No warm-up today: the giant boss is waiting, and it is stronger.']],
   run(el, ctx) {
-    const L = ctx.level || 1, WAVE = ctx.inRoom ? 60 : 35 + Math.min(20, L * 2); let v, t = 0, obs = [], fx = [], trail = { L: [], R: [], P: [] }, score = 0, hp = 5, combo = 0, best = 0, comboT = 0, next = 0, over = false, count = 3.2, boss = null, smashed = 0, shake = 0, flash = 0;
+    const L = ctx.level || 1, TW = ctx.twist, WAVE = ctx.inRoom ? 60 : TW === 'duel' ? 3 : 35 + Math.min(20, L * 2); let v, t = 0, obs = [], fx = [], trail = { L: [], R: [], P: [] }, score = 0, hp = TW === 'fragile' ? 2 : 5, combo = 0, best = 0, comboT = 0, next = 0, over = false, count = 3.2, boss = null, smashed = 0, shake = 0, flash = 0;
     const W3 = MBG.w3, KM = { germ: 'corona', germ2: 'blue', germ3: 'slime', germ4: 'red', heart: 'heart', flask: 'poison' }; let uid = 0, GX = null;
     cam.open(el, ctx, { title: 'Virus Smash', before: view => MBG.body3(view, ctx, { human: 'hero', packs: ['germs', 'hands'] }), text: 'Viruses fly at you from every side. Punch them, slash them, and beat the giant boss.', onReady(view) {
       v = view; v.box.insertAdjacentHTML('beforeend', `<div class="cam-hud"><span class="cam-chip hearts" id="vsH"></span><span class="cam-chip" id="vsC" hidden></span><span class="cam-chip" id="vsT"></span></div><div class="cam-task" id="vsTask"><b>Fists up!</b><span>${v.mode === 'cam' ? 'Swing your hands fast through the viruses.' : 'Slash through the viruses with your finger or mouse.'} Catch hearts. Do not touch the green poison jars.</span></div>`); GX = MBG.gx.crew(v.box, ctx, ['corona', 'blue', 'red', 'slime', 'boss'], { from: MBG.gx.VIRUS }); hud(); ctx.tense(() => [hp / 5, boss ? .16 : 1]); ctx.loop(tick);
@@ -11,7 +12,7 @@ MBG.register('virus-smash', {
     const hud = () => { U.$('#vsH', el).innerHTML = U.range(5).map(i => MBG.icon(i < hp ? 'heart' : 'heart-off')).join(''); };
     const text = (x, y, s, c = '#FFE08A', k = 1) => fx.push({ txt: s, x, y, t: 0, c, k });
     function spawn() {
-      const side = ctx.rng(), W = v.W, H = v.H, r = ctx.rng(), k = r < .1 ? 'jar' : r < .16 && hp < 5 ? 'heart' : r < .3 && L > 1 ? 'fast' : 'virus', from = side < .4 ? [-60, H * (.15 + ctx.rng() * .5)] : side < .8 ? [W + 60, H * (.15 + ctx.rng() * .5)] : [W * (.2 + ctx.rng() * .6), -60];
+      const side = TW === 'rain' ? .9 : ctx.rng(), W = v.W, H = v.H, r = ctx.rng(), k = { jars: r < .36 && 'jar', fast: r > .3 && 'fast', fragile: r > .1 && r < .25 && hp < 5 && 'heart' }[TW] || (r < .1 ? 'jar' : r < .16 && hp < 5 ? 'heart' : r < .3 && L > 1 ? 'fast' : 'virus'), from = side < .4 ? [-60, H * (.15 + ctx.rng() * .5)] : side < .8 ? [W + 60, H * (.15 + ctx.rng() * .5)] : [W * (.2 + ctx.rng() * .6), -60];
       const to = [W * (.3 + ctx.rng() * .4), H * (.25 + ctx.rng() * .4)], T = (k === 'fast' ? 1.5 : 2.3) * Math.max(.6, 1 - L * .025); obs.push({ id: ++uid, k, x: from[0], y: from[1], x0: from[0], y0: from[1], x1: to[0], y1: to[1], T, t: 0, s: 0, ic: k === 'virus' ? U.pick(['germ', 'germ2', 'germ4'], ctx.rng) : k === 'fast' ? 'germ3' : k === 'heart' ? 'heart' : 'flask', rot: ctx.rng() * 6 }); if (k === 'virus' || k === 'fast') GX.meet(KM[obs[obs.length - 1].ic]);
     }
     const burst = (x, y, col, n = 16) => { for (let i = 0; i < n; i++) fx.push({ x, y, a: Math.random() * TAU, t: 0, s: .6 + Math.random() * 1.2, col, r: v.unit * (.06 + Math.random() * .12) }); };
@@ -28,7 +29,7 @@ MBG.register('virus-smash', {
       if (!v.seen) return;
       t += dt; next -= dt; comboT -= dt; if (comboT < 0) combo = 0; const c = U.$('#vsC', el); c.hidden = combo < 3; if (combo >= 3) c.textContent = 'Combo x' + combo;
       if (t < WAVE) { if (next <= 0) { spawn(); next = Math.max(.32, 1.05 - L * .035 - t / WAVE * .3) * (.7 + ctx.rng() * .6); } U.$('#vsT', el).textContent = Math.ceil(WAVE - t) + 's'; ctx.progress(`${smashed} smashed`); }
-      else if (ctx.inRoom) return finish(); else if (!boss) { boss = { hp: 14 + L * 3, max: 14 + L * 3, x: W / 2, y: -H * .2, t: 0, cd: 2.5, hit: 0 }; ctx.say('The boss is here! Punch it!', 'oops'); ctx.sfx('bad'); U.$('#vsT', el).textContent = 'Boss'; }
+      else if (ctx.inRoom) return finish(); else if (!boss) { const bh = Math.round((14 + Math.min(42, L * 3)) * (TW === 'duel' ? 1.6 : 1)); boss = { hp: bh, max: bh, x: W / 2, y: -H * .2, t: 0, cd: 2.5, hit: 0 }; ctx.say('The boss is here! Punch it!', 'oops'); ctx.sfx('bad'); U.$('#vsT', el).textContent = 'Boss'; }
       g.save(); if (shake > 0) { shake -= dt; g.translate((Math.random() - .5) * u * .4, (Math.random() - .5) * u * .4); }
       if (boss) {
         boss.t += dt; boss.hit -= dt; boss.x = W / 2 + Math.sin(boss.t * .9) * W * .26; boss.y += (H * (.3 + Math.sin(boss.t * 1.4) * .08) - boss.y) * Math.min(1, dt * 2); const s = Math.min(W, H) * .46 * (1 + Math.sin(boss.t * 5) * .03); show.push({ id: 'boss', kind: 'boss', x: boss.x, y: boss.y, size: s * 1.05, rz: Math.sin(boss.t * 3) * .1, ry: Math.sin(boss.t) * .35, hot: boss.hit > 0, z: 600 });

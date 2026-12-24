@@ -7,12 +7,12 @@ MBG.css('iq-puzzles', `
 `);
 MBG.register('iq-puzzles', {
   run(el, ctx) {
-    const N = ctx.quick ? 8 : 16; const qs = U.shuffle(ctx.content.iq, ctx.rng).slice(0, N);
+    const N = ctx.quick ? 8 : 16; const qs = ctx.fresh(ctx.content.iq, N);
     let i = 0, score = 0, right = 0;
     function ask() {
       const q = qs[i]; let hinted = false, answered = false;
       ctx.progress(`Puzzle ${i + 1}/${N}`);
-      el.innerHTML = `<p class="big-q">${U.esc(q.q)}</p>${q.v ? `<div class="iq-vis">${U.esc(q.v)}</div>` : ''}
+      el.innerHTML = `<p class="big-q">${U.esc(q.q)}</p>${q.v ? `<div class="iq-vis" style="white-space:pre-line">${U.esc(q.v)}</div>` : ''}
         <div id="iqAns" style="display:grid;gap:12px;justify-items:center;width:100%"></div>
         <div class="toolbar"><button class="cbtn yellow small" id="iqHint">💡 Hint</button></div>
         <p class="tip" id="iqHintText" aria-live="polite"></p><div class="iq-after" id="iqAfter" hidden></div>`;

@@ -75,7 +75,7 @@ MBG.register('what-would-you-do', {
   setup(el, o) { MBG.heroPicker(el, Object.assign({ plain: true }, o)); },
   run(el, ctx) {
     const L = ctx.level || 1, count = Math.min(12, 5 + Math.floor((L + 1) / 2)), TIME = Math.max(7, 17 - L * .6), hero = MBG.hero();
-    const offset = ((L - 1) * 6) % CASES.length, list = U.shuffle([...CASES.slice(offset), ...CASES.slice(0, offset)].slice(0, Math.max(count, 10)), ctx.rng).slice(0, count);
+    const list = ctx.fresh(CASES.concat(ctx.content.cases || []), count, 'x');
     let i = 0, lives = 3, score = 0, saved = 0, streak = 0; const log = [];
     const hud = () => `<span class="h">${U.range(3).map(k => `<span class="${k < lives ? '' : 'off'}">${MBG.icon('heart')}</span>`).join('')}</span><span class="ww-q" aria-label="Patient ${Math.min(count, log.length + 1)} of ${count}">${U.range(count).map(k => `<i class="${log[k] == null ? k === log.length ? 'c' : '' : log[k] ? 'y' : 'n'}"></i>`).join('')}</span><span class="pill">${streak > 1 ? 'Streak ' + streak : 'Saved ' + saved}</span>`;
     const beat = ok => `<span class="ww-mon"><svg viewBox="0 0 100 34" preserveAspectRatio="none"><polyline points="${ok ? '0,20 18,20 24,8 30,30 36,20 56,20 62,8 68,30 74,20 100,20' : '0,20 100,20'}"/></svg></span>`;

@@ -10,8 +10,9 @@ const SPOTS = [['forehead', '', v => HD(v, 0, -.42)], ['left cheek', '', v => HD
   ['left shoulder', 'L', v => v.ok(11) && v.p[11]], ['right shoulder', 'R', v => v.ok(12) && v.p[12]], ['left arm', 'L', v => M(v, 11, 13, .6)], ['right arm', 'R', v => M(v, 12, 14, .6)], ['left forearm', 'L', v => M(v, 13, 15, .5)], ['right forearm', 'R', v => M(v, 14, 16, .5)], ['left hand', 'L', v => v.ok(15) && v.ok(19) && v.p[19]], ['right hand', 'R', v => v.ok(16) && v.ok(20) && v.p[20]]];
 const KIND = { green: { m: 'corona', c: '#4FAF3C', hp: 1, pts: 20 }, purple: { m: 'bacillus', c: '#7D45C9', hp: 1.5, pts: 35 }, orange: { m: 'slime', c: '#E0862A', hp: 1, pts: 45 }, red: { m: 'boss', c: '#C22742', hp: 3, pts: 80 }, good: { m: 'good', c: '#fff', hp: .8, pts: -40 } };
 MBG.register('germs-on-me', {
+  twists: [['split', 'Germs that split', 'Almost every germ splits in two when you wait too long. Be quick!'], ['friends', 'A crowd of helpers', 'Many smiling white cells land on you today. Leave them alone and wash only the germs.'], ['giants', 'Giant germs', 'Big red germs need a long scrub. You need only half as many.'], ['jump', 'Jumping germs', 'The germs jump to a new place when you are slow.'], ['pairs', 'Always two', 'Germs come in pairs today. Use both hands.']],
   run(el, ctx) {
-    const L = ctx.level || 1, TIME = 60, goal = ctx.inRoom ? 999 : 12 + L * 2, gap = Math.max(.55, 1.5 - L * .06), CAP = Math.min(10, 4 + Math.floor(L / 2)); let v, left = TIME, germs = [], fx = [], score = 0, clean = 0, combo = 0, comboT = 0, next = .6, power = 0, over = false, count = 3.2, washed = 0, bad = 0, uid = 0, GX = null; const sore = new Map();
+    const L = ctx.level || 1, TIME = 60, TW = ctx.twist, goal = ctx.inRoom ? 999 : Math.round((12 + Math.min(22, L * 2)) * ({ giants: .45, friends: .65 }[TW] || 1)), gap = Math.max(.55, 1.5 - L * .06) * (TW === 'pairs' ? 1.7 : 1), CAP = Math.min(10, 4 + Math.floor(L / 2)); let v, left = TIME, germs = [], fx = [], score = 0, clean = 0, combo = 0, comboT = 0, next = .6, power = 0, over = false, count = 3.2, washed = 0, bad = 0, uid = 0, GX = null; const sore = new Map();
     const W3 = MBG.w3;
     cam.open(el, ctx, { title: 'Germs On Me', before: view => MBG.body3(view, ctx, { human: 'captain', packs: ['germs'] }), text: 'Germs land on your face and arms. Scrub them off with your hands before they spread!', onReady(view) {
       v = view; v.box.insertAdjacentHTML('beforeend', `<div class="cam-hud"><span class="cam-chip"><span id="goC">0</span></span><span class="cam-chip" id="goT">60</span></div><div class="cam-task" id="goTask"><b>Get your hands ready</b><span>${v.mode === 'cam' ? 'Scrub a germ with your hand until it pops. Left arm? Use your right hand.' : 'Rub each germ with your finger or mouse until it pops.'} Leave the smiling white cells: they protect you.</span></div><button class="cbtn yellow" id="goP" hidden style="position:absolute;right:12px;bottom:14px;z-index:3">Soap wave</button>`);
@@ -20,7 +21,7 @@ MBG.register('germs-on-me', {
     const spotAt = g => g.spot[2](v) || g.at;
     function spawn(kind, from) {
       const busy = new Set(germs.map(g => g.spot)); const free = SPOTS.filter(s => !busy.has(s) && s[2](v)); if (!free.length) return;
-      const spot = U.pick(free, ctx.rng), k = kind || (ctx.rng() < .14 ? 'good' : L > 5 && ctx.rng() < .12 ? 'red' : L > 1 && ctx.rng() < .28 ? 'orange' : ctx.rng() < .3 ? 'purple' : 'green'), at = spot[2](v);
+      const spot = U.pick(free, ctx.rng), k = kind || { split: ctx.rng() < .8 && 'purple', friends: ctx.rng() < .42 && 'good', giants: ctx.rng() < .85 && 'red', jump: ctx.rng() < .8 && 'orange' }[TW] || (ctx.rng() < .14 ? 'good' : L > 5 && ctx.rng() < .12 ? 'red' : L > 1 && ctx.rng() < .28 ? 'orange' : ctx.rng() < .3 ? 'purple' : 'green'), at = spot[2](v);
       germs.push({ id: ++uid, k, spot, hp: KIND[k].hp, at, t: 0, x: from ? from.x : at.x + (ctx.rng() - .5) * v.W * .7, y: from ? from.y : -v.unit, fly: 0, life: k === 'good' ? 5 : 0 }); W3.voice(KIND[k].m, k === 'good' ? 'hello' : 'laugh', .5); if (k !== 'good') GX.meet(KIND[k].m);
     }
     function pop(g, by) {
@@ -38,7 +39,7 @@ MBG.register('germs-on-me', {
       if (over) return false; v.frame(dt, .05); const { g } = v, u = v.unit, B3 = v.body, show = []; if (B3) { B3.shown = false; B3.sync(dt); if (v.mode !== 'cam') v.act = germs.length > 3 ? 'sick' : ''; }
       if (count > 0) { if (v.seen) count -= dt; g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `800 ${u * 2}px "Saira Condensed",sans-serif`; g.lineWidth = u * .2; g.strokeStyle = 'rgba(9,11,17,.7)'; const s = String(Math.max(1, Math.ceil(count))); g.strokeText(s, v.W / 2, v.H * .42); g.fillText(s, v.W / 2, v.H * .42); if (B3 && v.mode !== 'cam') { B3.germs([]); B3.draw(); g.strokeText(s, v.W / 2, v.H * .42); g.fillText(s, v.W / 2, v.H * .42); } if (count <= 0) { const k = U.$('#goTask', el); if (k) k.remove(); GX.intro(); paint(); ctx.sfx('level'); } return; }
       if (v.seen) { left -= dt; next -= dt; comboT -= dt; if (comboT < 0) combo = 0; }
-      if (next <= 0 && germs.length < CAP) { spawn(); next = gap * (.7 + ctx.rng() * .6); }
+      if (next <= 0 && germs.length < CAP) { spawn(); if (TW === 'pairs') spawn(); next = gap * (.7 + ctx.rng() * .6); }
       if (v.mode === 'cam' && power >= 10 && v.ok(15) && v.ok(16) && v.ok(0) && v.p[15].y < v.p[0].y - u * .5 && v.p[16].y < v.p[0].y - u * .5) wave();
       for (const m of germs.slice()) {
         m.t += dt; m.fly = Math.min(1, m.fly + dt * 2.2); const at = spotAt(m); m.at = at; const e = 1 - (1 - m.fly) ** 3; if (m.fly < 1) { m.x += (at.x - m.x) * e * .35; m.y += (at.y - m.y) * e * .35; } else { m.x = at.x; m.y = at.y; }

@@ -9,7 +9,7 @@ MBG.css('riddles', `
 `);
 MBG.register('riddles', {
   run(el, ctx) {
-    const N = ctx.quick ? 8 : 16, qs = U.shuffle(ctx.content.riddles, ctx.rng).slice(0, N);
+    const N = ctx.quick ? 8 : 16, qs = ctx.fresh(ctx.content.riddles, N);
     let i = 0, score = 0, right = 0, streak = 0, best = 0;
     function ask() {
       const q = qs[i], order = U.shuffle(U.range(q.o.length), ctx.rng); let hinted = false, done = false;

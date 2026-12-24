@@ -13,13 +13,21 @@ const GAMES = D.games, GBY = {};
 GAMES.forEach((g, i) => { g.index = i; GBY[g.id] = g; });
 MBG.meta = id => GBY[id];
 MBG.gameUrl = id => ROOT + 'brain-games/' + (GBY[id] ? GBY[id].slug : id + '.htm');
-const ASSET_V = '20261304';
+const ASSET_V = '20261305';
 const CFG = MBG.cfg = Object.assign({ demo: 'ask', demoRounds: 1 }, window.MBG_CFG || {});
 /* tiny event bus */
 const bus = {};
 MBG.on = (e, f) => { (bus[e] = bus[e] || []).push(f); };
 MBG.emit = (e, d) => { (bus[e] || []).forEach(f => { try { f(d); } catch (err) { console.error(err); } }); };
 
+/** Picks n things this player has not seen yet (remembered on this device). When too few are left, the oldest come back first. */
+MBG.fresh = (key, list, n, id = x => typeof x === 'string' ? x : Array.isArray(x) ? x[0] + '|' + x[1] : (x.q || x.w) + (x.v || '')) => {
+  const H = s => { let a = 7; for (const c of String(s)) a = (a * 31 + c.charCodeAt(0)) | 0; return a; }, seen = S.seen = S.seen || {}, old = seen[key] || [], ids = new Map(list.map(x => [H(id(x)), x]));
+  const pool = U.shuffle([...ids.keys()].filter(k => !old.includes(k))), back = old.filter(k => ids.has(k)), got = pool.concat(back).slice(0, n);
+  seen[key] = old.filter(k => ids.has(k) && !got.includes(k)).concat(got).slice(-Math.max(n, ids.size - 1)); MBG.save(); return U.shuffle(got).map(k => ids.get(k));
+};
+/** Darkens the edges of a 3D picture (night, fog), under the buttons. */
+MBG.gloom = (cv, a = .93) => cv && cv.insertAdjacentHTML('afterend', `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 52%,transparent 0 24%,rgba(4,7,14,${a * .55}) 46%,rgba(4,7,14,${a}) 80%)"></div>`);
 /* ---------- utils ---------- */
 const U = MBG.util = {
   rng(seed) { let a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; },
@@ -247,7 +255,7 @@ const defs = MBG.defs = {}; const waiting = {};
 MBG.register = (id, def) => { defs[id] = def; (waiting[id] || []).forEach(f => f(def)); delete waiting[id]; };
 /* libraries each game needs */
 const W = ['three3d', 'world3d', 'germ-facts'], BODY = [...W, 'camera', 'body3d'];
-const NEEDS = { 'doctor-game': W, 'patient-care': W, 'what-would-you-do': W, 'body-explorer': BODY, 'germs-on-me': BODY, 'virus-smash': BODY, 'body-journey': BODY, 'snap-germs': BODY, 'germ-wars-ar': W, 'code-red': W, 'hidden-virus': W, 'medical-run': W, 'brush-teeth': W, 'germ-hammer': W, 'quit-city': W, 'block-clinic': W, 'hospital-kingdom': W, 'medical-polo': W, 'immune-defense': W, 'cpr-hero': W, 'blood-bank': W }, libs = {};
+const MORE = ['more-content'], NEEDS = { 'trivia-gems': MORE, 'riddles': MORE, 'iq-puzzles': MORE, 'mix-words': MORE, 'word-search': MORE, 'emoji-pix': MORE, 'medical-bingo': MORE, 'doctor-game': W.concat(MORE), 'patient-care': W, 'what-would-you-do': W.concat(MORE), 'body-explorer': BODY, 'germs-on-me': BODY, 'virus-smash': BODY, 'body-journey': BODY, 'snap-germs': BODY, 'germ-wars-ar': W, 'code-red': W, 'hidden-virus': W, 'medical-run': W, 'brush-teeth': W, 'germ-hammer': W, 'quit-city': W, 'block-clinic': W, 'hospital-kingdom': W.concat('hospital-life'), 'medical-polo': W, 'immune-defense': W, 'cpr-hero': W, 'blood-bank': W }, libs = {};
 MBG.assetV = ASSET_V;
 const loadLib = n => libs[n] = libs[n] || new Promise((ok, no) => { const s = document.createElement('script'); s.src = ROOT + 'games/brain-games/js/arcade/' + n + '.js?v=' + ASSET_V; s.onload = ok; s.onerror = () => { libs[n] = null; no(new Error('load')); }; document.head.appendChild(s); });
 /* these draw their patients as 3D pictures, so the people must be here first */
@@ -359,7 +367,13 @@ class Session {
     this.run = { mode: cfg.mode || 'quick', level, seed, goal, t0: Date.now(), p0: performance.now(), freeLife: !this.opts.room };
     this.setScore(0); this.sub.textContent = level ? 'Level ' + level + (goal ? ' · Goal ' + goal.toLocaleString('en-US') : '') : '';
     document.body.classList.add('in-game'); this.toTop();
+    if (MBG.moreContent) MBG.moreContent(D.content);
+    /* from level 4 on, games with special missions change their rules from level to level */
+    const tws = !this.opts.room && level > 3 && this.def.twists, tw = tws ? tws[(level - 4) % tws.length] : null;
     const ctx = {
+      twist: tw ? tw[0] : '',
+      /** n things from a list that this player has not seen yet. Friends in a room or a challenge get the same ones. */
+      fresh(list, n, key) { return self.opts.room || self.opts.link || self.opts.seed ? U.shuffle(list, this.rng).slice(0, n) : MBG.fresh(m.id + (key || ''), list, n); },
       id: m.id, meta: m, mode: this.run.mode, quick: this.run.mode !== 'classic', level, seed, goal, diff: level ? level - 1 : 0, room: this.opts.link || null, inRoom: !!this.opts.room, rng: U.rng(seed),
       content: D.content, stage: this.stage, art: MBG.art, util: U, state: S,
       score(n) { self.setScore(n); self.goalCheck(ctx); }, add(n) { self.setScore(self.score + n); self.goalCheck(ctx); }, getScore() { return self.score; },
@@ -410,8 +424,10 @@ class Session {
     if (!this.opts.room) Nuri.line('start', 'happy');
     MBG.emit('start', { session: this, id: m.id, mode: this.run.mode, level, seed });
     const tuneOpt = { level, room: !!this.opts.room }; ctx.tense = fn => { tuneOpt.tense = fn; if (MBG.music && MBG.music.tense) MBG.music.tense(fn); }; band.start(m.id, tuneOpt);
-    try { this.def.run(this.stage, ctx); }
-    catch (e) { console.error(e); this.stage.innerHTML = '<p class="err">Something went wrong. Please restart the game.</p>'; }
+    const go = () => { try { this.def.run(this.stage, ctx); }
+    catch (e) { console.error(e); this.stage.innerHTML = '<p class="err">Something went wrong. Please restart the game.</p>'; } };
+    if (tw) { this.stage.innerHTML = `<div class="inter pop-in"><h3>${esc(tw[1])}</h3><div class="fact"><b>Special mission</b><p>${esc(tw[2])}</p></div><button class="cbtn green big" id="twGo">Start</button></div>`; const b = $('#twGo', this.stage); b.addEventListener('click', () => { this.stage.innerHTML = ''; sfx('click'); go(); }); b.focus({ preventScroll: true }); return; }
+    go();
     if (this.stage.focus && !this.inline) this.stage.focus({ preventScroll: true });
   }
   /** Endless games stop as soon as the level goal is reached. */

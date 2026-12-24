@@ -9,7 +9,7 @@ MBG.css('trivia-gems', `
 `);
 MBG.register('trivia-gems', {
   run(el, ctx) {
-    const N = ctx.quick ? 8 : 15, qs = U.shuffle(ctx.content.trivia, ctx.rng).slice(0, N);
+    const N = ctx.quick ? 8 : 15, qs = ctx.fresh(ctx.content.trivia, N);
     let i = 0, score = 0, streak = 0, gems = 0, right = 0;
     const mult = () => 1 + Math.floor(streak / 3);
     function ask() {

@@ -6,6 +6,7 @@ MBG.css('emoji-pix', `
 .ep-grid span{aspect-ratio:1;background:var(--card);border-radius:20px;display:grid;place-items:center;font-size:clamp(2.6rem,13vw,4rem);box-shadow:0 5px 0 var(--edge)}
 @media (max-width:480px){.ep-grid{width:min(268px,68vw);gap:8px}}
 `);
+MBG.css('emoji-pix-small', `@media (max-width:480px) and (max-height:670px){.ep-grid{width:min(244px,64vw)}}`);
 const EXTRA = 'ABCDEFGHIKLMNOPRSTUW';
 function start(el, ctx) {
   const P = ctx.content.emojiPix[(ctx.level - 1) % ctx.content.emojiPix.length];

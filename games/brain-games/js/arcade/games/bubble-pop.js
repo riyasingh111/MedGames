@@ -14,10 +14,11 @@ const SYM = ['●', '■', '▲', '★', '◆', '✚'];
 const BOMB = 20, FIRE = 30; // cell codes: 0-5 color, 10-15 candy of that color, 20 bomb
 const img = (mood) => { const i = new Image(); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(MBG.art.nuri({ mood, static: true }).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" ')); return i; };
 MBG.register('bubble-pop', {
+  twists: [['bombs', 'Bomb day', 'Many bombs hide in the wall. Pop next to them for a big bang.'], ['few', 'Few shots', 'Only four colors, but not many shots. Make each one count.'], ['press', 'The ceiling comes down', 'It moves after every second miss. You get more shots.'], ['rescue', 'The big rescue', 'Ten friends are trapped today. Free them all.']],
   run(el, ctx) {
     const L = ctx.level || 1, C = 10;
-    const nColors = Math.min(6, 4 + Math.floor(L / 4)), nRows = Math.min(10, 6 + Math.floor(L / 3)), nNuri = Math.min(8, 3 + Math.floor(L / 3)), nBomb = Math.min(4, Math.floor((L + 2) / 3));
-    const SHOTS = Math.max(20, 14 + nRows + nNuri * 3 - Math.floor(L / 3)), MISS = Math.max(3, 5 - Math.floor(L / 6));
+    const TW = ctx.twist, nColors = TW === 'few' ? 4 : Math.min(6, 4 + Math.floor(L / 4)), nRows = Math.min(10, 6 + Math.floor(L / 3)), nNuri = TW === 'rescue' ? 10 : Math.min(8, 3 + Math.floor(L / 3)), nBomb = TW === 'bombs' ? 8 : Math.min(4, Math.floor((L + 2) / 3));
+    const SHOTS = Math.round(Math.max(20, 14 + nRows + nNuri * 3 - Math.min(10, Math.floor(L / 3))) * (TW === 'few' ? .75 : 1)) + (TW === 'press' ? 10 : 0), MISS = TW === 'press' ? 2 : Math.max(3, 5 - Math.floor(L / 6));
     el.innerHTML = `<div class="bp-hud"><span class="pill hearts" id="bpLives" aria-label="Lives"></span><span class="pill" id="bpShots"></span><span class="pill" id="bpSaved"></span></div>
       <div class="bp-wrap"><canvas id="bpCv" aria-label="Bubble shooter board. Drag to aim, let go to shoot."></canvas></div>
       <p class="fine" id="bpTip">Pop bubbles around the trapped Nuris to set them free. Tap the small bubble to swap.</p>`;

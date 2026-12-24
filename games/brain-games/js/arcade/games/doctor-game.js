@@ -44,7 +44,7 @@ const CASES = [
 MBG.register('doctor-game', {
   run(el, ctx) {
     const L = ctx.level || 1, count = Math.min(6, 2 + Math.ceil(L / 3)), nTools = Math.min(7, 3 + Math.floor(L / 2)), TIME = L < 4 ? 0 : Math.max(22, 50 - L);
-    const pool = L < 4 ? CASES.slice(0, 5 + L * 2) : CASES, list = U.shuffle(pool, ctx.rng).slice(0, count);
+    const pool = L < 4 ? CASES.slice(0, 5 + L * 2) : CASES.concat(ctx.content.clinic || []), list = ctx.fresh(pool, count);
     let idx = 0, lives = 3, score = 0, slips = 0, cured = 0;
     const heart = () => '❤️'.repeat(lives) + '🤍'.repeat(3 - lives);
     function lose(next) {

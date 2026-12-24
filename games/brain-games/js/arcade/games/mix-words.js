@@ -52,7 +52,7 @@ MBG.register('mix-words', {
   run(el, ctx) {
     const N = ctx.level ? 3 : ctx.quick ? 5 : 10; const len = ctx.level ? Math.min(9, 4 + Math.ceil(ctx.level / 4)) : 99;
     const fit = ctx.content.words.filter(w => w.w.length <= len && (!ctx.level || w.w.length >= Math.min(6, len - 3)));
-    const pool = U.shuffle(fit.length >= N ? fit : ctx.content.words, ctx.rng).slice(0, N).sort((a, b) => a.w.length - b.w.length);
+    const pool = ctx.fresh(fit.length >= N ? fit : ctx.content.words, N).sort((a, b) => a.w.length - b.w.length);
     let wi = 0, score = 0, hintTotal = 0;
     function round() {
       const item = pool[wi]; let letters; do { letters = U.shuffle(item.w.split(''), ctx.rng); } while (letters.join('') === item.w);

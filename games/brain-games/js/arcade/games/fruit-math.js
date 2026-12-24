@@ -13,6 +13,7 @@ MBG.css('fruit-math', `
 .fm-area{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center}
 
 @media (min-width:761px) and (max-height:900px){.stage:has(>.fm-card){display:grid;grid-template-columns:minmax(0,520px) minmax(0,300px);justify-content:center;align-content:center;justify-items:center;column-gap:40px}.stage>.fm-card{grid-row:1/span 5}}`);
+MBG.css('fruit-math-small', `@media (max-width:480px) and (max-height:670px){.fm-card{padding:5px 8px;gap:0}.fm-area{gap:8px 14px}}`);
 const FRUITS = ['🍎', '🍌', '🍇', '🍓', '🍊', '🍍', '🍉', '🥝', '🍒', '🍐', '🍋'];
 MBG.register('fruit-math', {
   run(el, ctx) {
